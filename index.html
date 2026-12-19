@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<meta name="description" content="GearMap: ubica las herramientas del Carro Q8 de la Octava Compañía de Bomberos de Concepción.">
+<link rel="icon" type="image/webp" href="img/logo.webp">
+<link rel="apple-touch-icon" href="img/logo.png">
+<title>GearMap · Carro Q8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=EB+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b30d0a;--red-panel:rgba(161,16,16,.96);--wine:#5c0000;--gold:#f5c33b;--yel:#ffe200;--dark:rgba(13,14,15,.92);--ink:#fff;
+--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#050505;color:var(--ink);font-family:'Fira Sans',system-ui,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+#app{position:relative;height:100dvh;max-width:520px;margin:0 auto;overflow:hidden;background:#0d0e10}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
+.screen.on{display:flex;animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.bg{position:absolute;inset:0;background:url(img/fondo.webp) center/cover no-repeat;z-index:0}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2) 40%,rgba(0,0,0,.55))}
+.lista .bg{background-image:url(img/fondo-proc.webp)}
+#procedimientos .bg::after{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.18) 30%,rgba(0,0,0,.55))}
+#ifsta .bg::after{background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.35))}
+.atras{position:absolute;z-index:5;top:calc(var(--safe-t) + 14px);left:14px;width:64px;height:42px;background:url(img/atras.webp) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.atras:active{transform:scale(.92)}
+.press{transition:transform .12s ease}
+.press:active{transform:scale(.97)}
+
+/* inicio */
+#inicio{background:#383838;align-items:center;justify-content:center;padding:32px 28px calc(32px + var(--safe-b))}
+#inicio .logo{width:132px;height:auto;margin-bottom:34px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+#inicio label{align-self:stretch;font-size:22px;font-weight:700;color:var(--yel);letter-spacing:.04em;margin:18px 0 8px}
+#inicio select{align-self:stretch;appearance:none;-webkit-appearance:none;font:inherit;font-size:18px;font-weight:500;color:#fff;background:#a99a34 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") right 16px center no-repeat;border:0;border-radius:12px;padding:15px 44px 15px 16px}
+#inicio select:disabled{opacity:.45}
+#inicio .ingresar{align-self:stretch;margin-top:40px;background:#fff;color:#323232;font-size:20px;font-weight:600;border-radius:12px;padding:16px}
+#inicio .ingresar:disabled{opacity:.4}
+
+/* compañía */
+#octava{align-items:center;padding:calc(var(--safe-t) + 26px) 20px calc(22px + var(--safe-b))}
+#octava > *:not(.bg):not(.atras){position:relative;z-index:1}
+#octava .escudo{width:112px;height:auto;margin-top:6px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+#octava h1{margin:14px 0 0;font-size:31px;font-weight:600;letter-spacing:.03em;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+#octava .sub{margin:4px 0 22px;font-size:18px;font-weight:500;color:var(--gold);letter-spacing:.03em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cards{display:flex;flex-direction:column;gap:14px;width:100%;flex:1;justify-content:center;max-height:640px}
+.card{display:block;width:100%;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.card img{display:block;width:100%;height:auto}
+
+/* listas de documentos */
+.lista{padding:calc(var(--safe-t) + 74px) 18px 0;align-items:center}
+.lista > *:not(.bg):not(.atras){position:relative;z-index:1}
+.lista .titulo{width:min(82%,380px);height:auto;margin-bottom:18px}
+.lista h2{margin:4px 0 20px;font-family:'EB Garamond',serif;font-size:40px;font-weight:700;color:#6a0000;letter-spacing:.01em;text-align:center;text-shadow:0 1px 0 rgba(255,190,90,.25)}
+#procedimientos h2{color:#8e0d03}
+.scroll{flex:1;width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;padding-bottom:16px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.scroll a{display:block;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45);flex:none}
+.scroll a img{display:block;width:100%;height:auto}
+.tomos{display:flex;flex-direction:column;gap:22px;width:100%;align-items:center;margin-top:20px}
+.tomos a{display:block;width:min(86%,380px)}
+.tomos img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.lista .pie{flex:none;width:46px;height:auto;margin:10px 0 calc(12px + var(--safe-b));opacity:.9}
+.nota{font-size:13px;color:rgba(255,255,255,.7);text-align:center;margin:12px 8px 0}
+
+/* carro */
+#carro{background:linear-gradient(180deg,#86aed3 0%,#c3d6e6 52%,#dde1e4 100%)}
+#visor{position:absolute;inset:0;touch-action:none}
+#visor canvas{display:block;width:100%;height:100%}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;background:rgba(13,14,15,.86);border:1px solid rgba(255,255,255,.18);box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.tag.door{background:var(--red);border-color:rgba(255,255,255,.35);font-size:13px;padding:6px 10px}
+.tag.sel{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+.top{position:absolute;z-index:4;top:calc(var(--safe-t) + 14px);left:0;right:0;display:flex;justify-content:flex-end;align-items:center;padding:0 14px;pointer-events:none}
+.top > *{pointer-events:auto}
+#btnTest{background:rgba(179,13,10,.96);font-size:18px;font-weight:600;padding:11px 20px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#btnTest[aria-pressed=true]{background:#2a2c30}
+#lugar{position:absolute;z-index:3;top:calc(var(--safe-t) + 72px);left:50%;transform:translateX(-50%);max-width:calc(100% - 28px);text-align:center;font-size:15px;font-weight:600;background:rgba(13,14,15,.82);border-radius:12px;padding:7px 14px;pointer-events:none}
+#lugar small{display:block;font-weight:400;font-size:12.5px;opacity:.8}
+.comps{position:absolute;z-index:3;left:0;right:0;bottom:calc(14px + var(--safe-b));display:flex;gap:8px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.comps::-webkit-scrollbar{display:none}
+.comps button{flex:none;min-width:54px;height:46px;padding:0 14px;border-radius:12px;background:rgba(13,14,15,.86);border:1px solid rgba(255,255,255,.16);font-size:16px;font-weight:600}
+.comps button.on{background:var(--red);border-color:var(--red)}
+#info{position:absolute;z-index:6;left:0;right:0;bottom:0;background:url(img/panel.webp) center/cover,#5c0000;border-radius:22px 22px 0 0;border-top:2px solid rgba(245,195,59,.55);padding:20px 22px calc(18px + var(--safe-b));text-align:center;box-shadow:0 -6px 30px rgba(0,0,0,.45);transform:translateY(120%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-height:62%;overflow-y:auto}
+#info.on{transform:none}
+#info .k{font-size:12.5px;font-weight:500;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+#info h3{margin:4px 0 8px;font-family:'EB Garamond',serif;font-size:32px;font-weight:700;line-height:1.1}
+#info .usos{display:inline-block;font-size:13px;font-weight:600;color:var(--gold);background:rgba(0,0,0,.3);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+#info p{margin:0 0 16px;font-family:'EB Garamond',serif;font-size:19px;font-weight:600;line-height:1.38;text-align:left;hyphens:auto}
+#info p.pend{opacity:.85;font-style:italic}
+#info .acc{display:flex;gap:10px;flex-wrap:wrap}
+#info .acc a,#info .acc button{flex:1 1 auto;text-align:center;text-decoration:none;font-size:16px;font-weight:600;border-radius:12px;padding:13px 14px}
+#info .video{background:#fff;color:#323232;font-size:18px!important}
+#info .doc{background:rgba(0,0,0,.3);color:#fff}
+#info .cerrar{background:rgba(255,255,255,.14);flex:0 0 auto!important}
+#test{position:absolute;z-index:5;left:10px;right:10px;top:calc(var(--safe-t) + 66px);background:var(--dark);border-radius:16px;padding:12px 16px 12px;display:none;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#test .prog{display:flex;justify-content:space-between;font-size:14px;opacity:.85}
+#test .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.14);margin:8px 0 10px;overflow:hidden}
+#test .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#test .q{font-size:15px;opacity:.85}
+#test .h{font-size:24px;font-weight:700;margin:2px 0 4px}
+#test .fb{font-size:14px;min-height:20px;opacity:.9}
+#test .fb.ok{color:#7be08f;opacity:1}#test .fb.no{color:#ff8a7a;opacity:1}
+#resultado{position:absolute;z-index:8;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55);padding:20px}
+#resultado .box{width:100%;background:var(--dark);border-radius:20px;padding:24px 20px;text-align:center}
+#resultado .big{font-size:56px;font-weight:700;line-height:1}
+#resultado .big small{font-size:22px;opacity:.7}
+#resultado .s{margin:6px 0 4px;font-size:18px}
+#resultado .m{font-size:14px;opacity:.75}
+#resultado ul{list-style:none;padding:0;margin:14px 0 0;font-size:15px;text-align:left}
+#resultado li{padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}
+#resultado .acc{display:flex;gap:10px;margin-top:18px}
+#resultado .acc button{flex:1;padding:14px;border-radius:12px;font-size:16px;font-weight:600;background:rgba(255,255,255,.12)}
+#resultado .acc button.pri{background:var(--red)}
+#load{position:absolute;z-index:9;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:#0d0e10;text-align:center;font-size:15px}
+#load img{width:96px}
+#load .lb{width:200px;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#load .lb i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+#hint{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(74px + var(--safe-b));white-space:nowrap;font-size:14px;background:rgba(13,14,15,.72);border-radius:999px;padding:7px 14px;pointer-events:none;transition:opacity .3s}
+@media (min-width:521px){#app{box-shadow:0 0 0 1px #1d1f22}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app">
+
+<section class="screen" id="inicio" aria-label="Inicio">
+  <img class="logo" src="img/logo.webp" alt="GearMap">
+  <label for="selComuna">COMUNA</label>
+  <select id="selComuna"><option value="">Seleccione comuna...</option><option>Concepción</option></select>
+  <label for="selCia">COMPAÑÍA</label>
+  <select id="selCia" disabled><option value="">Seleccione compañía...</option></select>
+  <button class="ingresar press" id="btnIngresar" disabled>Ingresar</button>
+</section>
+
+<section class="screen" id="octava" aria-label="Octava Compañía">
+  <div class="bg"></div>
+  <button class="atras" data-go="inicio" data-reset aria-label="Cambiar de compañía"></button>
+  <img class="escudo" src="img/escudo.webp" alt="Escudo de la Octava Compañía de Bomberos de Concepción">
+  <h1>OCTAVA COMPAÑÍA</h1>
+  <div class="sub">Concepción · Chile</div>
+  <div class="cards">
+    <button class="card press" data-go="carro"><img src="img/menu-q8.webp" alt="Carro Q8, unidad portaescalas"></button>
+    <button class="card press" data-go="procedimientos"><img src="img/menu-procedimientos.webp" alt="Procedimientos, protocolos operativos"></button>
+    <button class="card press" data-go="ifsta"><img src="img/menu-ifsta.webp" alt="Manual IFSTA"></button>
+  </div>
+</section>
+
+<section class="screen" id="carro" aria-label="Carro Q8">
+  <div id="visor"></div>
+  <div id="tags"></div>
+  <button class="atras" id="carroAtras" aria-label="Volver"></button>
+  <div class="top"><button id="btnTest" class="press" aria-pressed="false">Modo Test</button></div>
+  <div id="lugar"></div>
+  <div id="hint">Toca una puerta para abrir el compartimento</div>
+  <div class="comps" id="comps"></div>
+  <div id="test" aria-live="polite">
+    <div class="prog"><span id="tProg">0/10</span><span id="tOk"></span></div>
+    <div class="bar"><i id="tBar"></i></div>
+    <div class="q">Ubica la herramienta</div>
+    <div class="h" id="tH"></div>
+    <div class="fb" id="tFb">Abre el compartimento y toca la herramienta.</div>
+  </div>
+  <div id="info" role="dialog" aria-label="Ficha de herramienta"></div>
+  <div id="resultado"><div class="box" id="rBox"></div></div>
+  <div id="load"><img src="img/logo.webp" alt=""><div>Cargando el carro Q8</div><div class="lb"><i id="lbar"></i></div><small id="lpct">0%</small></div>
+</section>
+
+<section class="screen lista" id="procedimientos" aria-label="Procedimientos">
+  <div class="bg"></div>
+  <button class="atras" data-go="octava" aria-label="Volver"></button>
+  <h2>PROCEDIMIENTOS</h2>
+  <div class="scroll" id="listaProc"></div>
+  <img class="pie" src="img/logo.webp" alt="">
+</section>
+
+<section class="screen lista" id="ifsta" aria-label="Manual IFSTA">
+  <div class="bg"></div>
+  <button class="atras" data-go="octava" aria-label="Volver"></button>
+  <h2>MANUAL IFSTA</h2>
+  <div class="tomos" id="listaIfsta"></div>
+  <p class="nota">7ª edición · se abre en el Drive de la compañía</p>
+  <div style="flex:1"></div>
+  <img class="pie" src="img/logo.webp" alt="">
+</section>
+
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D = id => 'https://drive.google.com/file/d/' + id + '/view';
+
+// ---------- documentos (los mismos enlaces que usa la app Unity) ----------
+const PROCS = [
+  { id: 'itoc-006', t: 'Búsqueda y rescate', img: 'p-busqueda', u: D('1GMPrH8IzS1s3V2CGwpQGJqJ_O934Pi_L') },
+  { id: 'poc-006', t: 'Incendios estructurales', img: 'p-incendios', u: D('1Mee6Ca4bRwz6OBxxnFVVrDn_bInO4z8G') },
+  { id: 'claves', t: 'Claves radiales', img: 'p-clavesRadiales', u: D('17PR4tlA6Y7n123XEXXOKkcjbbAfemuiY') },
+  { id: 'poc-002', t: 'Mando y control de incidentes', img: 'p-mandoYcontrol', u: D('1IADF_YT85RepVanIuV5kK02r9mwzFiOn') },
+  { id: 'poc-003', t: 'Comunicaciones en emergencia', img: 'p-comunicaciones', u: D('1MQQiTWL02IEdj8iKnWeusGYeTwgFOjX1') },
+  { id: 'poc-004', t: 'Puesto de comando', img: 'p-puestoComando', u: D('1aCLZUtAdOzbo5-MaszsimeuKg1MKz04M') },
+  { id: 'poc-005', t: 'Evaluación de incidentes', img: 'p-evaluacion', u: D('1mheFU1kWnvGEQA2YJK78ka02HMGq-FdD') },
+  { id: 'poc-012', t: 'Oficial de seguridad', img: 'p-oficialSeguridad', u: D('1NBZsdu7Ne0lI7cblnobpjafi_wuKN3kV') }
+];
+const PROC = Object.fromEntries(PROCS.map(p => [p.id, p]));
+$('listaProc').innerHTML = PROCS.map(p => '<a class="press" href="' + esc(p.u) + '" target="_blank" rel="noopener"><img loading="lazy" src="img/' + p.img + '.webp" alt="' + esc(p.t) + '"></a>').join('');
+$('listaIfsta').innerHTML = [['tomo1', 'Tomo I', '1EGxmU4fNjXhXNEvmTM5EmS26UpFWoRH6'], ['tomo2', 'Tomo II', '1PuVcDNtnriB-Tzm25H7nA2xRtZZjCsKA']]
+  .map(([i, t, id]) => '<a class="press" href="' + D(id) + '" target="_blank" rel="noopener"><img src="img/' + i + '.webp" alt="' + t + '"></a>').join('');
+
+// ---------- pantallas ----------
+const SCREENS = ['inicio', 'octava', 'carro', 'procedimientos', 'ifsta'];
+const SAVED = 'gearmap-compania';
+let current = null;
+function show(name) {
+  if (!SCREENS.includes(name)) name = 'inicio';
+  if (name !== 'inicio' && !localStorage.getItem(SAVED)) name = 'inicio';
+  for (const s of SCREENS) $(s).classList.toggle('on', s === name);
+  const was = current; current = name;
+  if (name === 'carro') { startModel(); requestAnimationFrame(resize); }
+  else if (was === 'carro') leaveCarro();
+}
+function go(name, replace) {
+  const h = '#' + name;
+  if (replace) history.replaceState(null, '', h); else if (location.hash !== h) history.pushState(null, '', h);
+  show(name);
+}
+addEventListener('popstate', () => show(location.hash.slice(1)));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  if (b.hasAttribute('data-reset')) { try { localStorage.removeItem(SAVED); } catch (x) {} resetInicio(); }
+  go(b.dataset.go);
+});
+// inicio: como MainMenu de Unity (comuna -> compañía -> ingresar, y recuerda la elección)
+const COMUNAS = { 'Concepción': ['Octava'] };
+const sc = $('selComuna'), sk = $('selCia'), bi = $('btnIngresar');
+function resetInicio() { sc.value = ''; sk.innerHTML = '<option value="">Seleccione compañía...</option>'; sk.disabled = true; bi.disabled = true; }
+sc.onchange = () => {
+  const l = COMUNAS[sc.value];
+  sk.innerHTML = '<option value="">Seleccione compañía...</option>' + (l || []).map(c => '<option>' + esc(c) + '</option>').join('');
+  sk.disabled = !l; if (l && l.length === 1) sk.value = l[0];
+  bi.disabled = !sk.value;
+};
+sk.onchange = () => { bi.disabled = !sk.value; };
+bi.onclick = () => { try { localStorage.setItem(SAVED, sc.value + '|' + sk.value); } catch (x) {} go('octava'); };
+$('carroAtras').onclick = () => { if (state.open) closeComp(); else if (history.length > 1 && location.hash === '#carro') history.back(); else go('octava'); };
+
+// ---------- 3D ----------
+const visor = $('visor');
+let renderer, scene, camera, controls, floor;
+const state = { mode: 'exp', open: null, sel: null, cam: null, test: null };
+let DATA = null, comps = {}, tools = [], blockers = [];
+const doorOf = new Map(), toolOf = new Map();
+let started = false, ready = false;
+function resize() {
+  if (!renderer) return;
+  const w = visor.clientWidth || 1, h = visor.clientHeight || 1;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+function startModel() {
+  if (started) { if (ready) renderer.setAnimationLoop(tick); return; }
+  started = true;
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  visor.prepend(renderer.domElement);
+  scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.minDistance = 1.6; controls.maxDistance = 40; controls.maxPolarAngle = Math.PI * 0.49;
+  controls.enablePan = false; controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.5;
+  controls.addEventListener('start', () => { controls.autoRotate = false; });
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(6, 12, 8); scene.add(sun);
+  {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'); const gr = g.createRadialGradient(128,128,10,128,128,128);
+    gr.addColorStop(0,'rgba(0,0,0,.5)'); gr.addColorStop(.6,'rgba(0,0,0,.18)'); gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0,0,256,256);
+    floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+    floor.rotation.x = -Math.PI / 2; floor.visible = false; scene.add(floor);
+  }
+  new ResizeObserver(resize).observe(visor);
+  bindPicking();
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  Promise.all([
+    fetch('carro-q8.json').then(r => r.json()),
+    (async () => {
+      const r = await fetch('carro-q8.glb'); if (!r.ok) throw new Error('modelo ' + r.status);
+      const total = +r.headers.get('content-length') || 4078556; const rd = r.body.getReader(); const parts = []; let got = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length;
+        const p = Math.min(99, Math.round(got / total * 100)); $('lbar').style.width = p + '%'; $('lpct').textContent = p + '%'; }
+      return loader.parseAsync(await new Blob(parts).arrayBuffer(), '');
+    })()
+  ]).then(([data, gltf]) => build(data, gltf)).catch(e => {
+    $('load').innerHTML = '<div>No se pudo cargar el carro.</div><small>' + esc(e.message || e) + '</small>';
+  });
+}
+function leaveCarro() {
+  if (!ready) return;
+  if (state.mode === 'test') setMode('exp');
+  if (state.open) closeComp();
+  closeInfo(); renderer.setAnimationLoop(null);
+}
+
+function build(data, gltf) {
+  DATA = data;
+  const root = gltf.scene; scene.add(root); root.updateMatrixWorld(true);
+  // glTF names can repeat ("Camera", "CarroQ8"); three renames repeats, so read the original names from the file
+  const json = gltf.parser.json, assoc = gltf.parser.associations;
+  const nameOf = o => { const a = assoc.get(o); return a && a.nodes !== undefined ? json.nodes[a.nodes].name : o.name; };
+  const byPath = new Map();
+  (function walk(o, path) { for (const ch of o.children) { const p = path ? path + '/' + nameOf(ch) : nameOf(ch); if (!byPath.has(p)) byPath.set(p, ch); walk(ch, p); } })(root, '');
+  const node = p => byPath.get(p) || null;
+  const carro = node('CarroRotate') || root;
+  // objects that are switched off or duplicated in the Unity scene
+  const hide = ['CarroRotate/Estructura', 'CarroRotate/carro/CarroQ8', 'CarroRotate/CarroQ8/piloto', 'CarroRotate/CarroQ8/copiloto', 'CarroRotate/CarroQ8/trasera',
+    'CarroRotate/carro/Izquierda1', 'CarroRotate/carro/Izquierda2', 'CarroRotate/carro/Izquierda3', 'CarroRotate/carro/Izquierda4',
+    'CarroRotate/carro/Derecha2', 'CarroRotate/carro/Derecha3', 'CarroRotate/carro/Derecha4', 'CarroRotate/carro/PuertaFaltante', 'CarroRotate/carro/PuertaTrasera'];
+  for (const p of hide) { const n = node(p); if (n) n.visible = false; }
+  root.traverse(o => { if (o.isMesh) { o.frustumCulled = true; if (o.material && o.material.isMeshBasicMaterial === false && o.material.envMapIntensity !== undefined) o.material.envMapIntensity = .9; } });
+  // whole truck bounds (visible parts only)
+  const all = new THREE.Box3(); root.traverseVisible(o => { if (o.isMesh) all.expandByObject(o); });
+  TRUCK.box = all; TRUCK.ctr = all.getCenter(new THREE.Vector3()); TRUCK.size = all.getSize(new THREE.Vector3());
+  floor.scale.set(TRUCK.size.x * 1.25, TRUCK.size.z * 2.2, 1); floor.position.set(TRUCK.ctr.x, all.min.y + .003, TRUCK.ctr.z); floor.visible = true;
+  // tools: every mesh under the tool's node belongs to it; clone materials so one tool can glow
+  for (const t of data.herramientas) {
+    const g = node(t.ruta); if (!g) continue;
+    const mats = [];
+    g.traverse(o => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone(); [].concat(o.material).forEach(m => m.emissive && mats.push(m)); toolOf.set(o, null); } });
+    const tt = { ...t, g, mats }; g.traverse(o => { if (o.isMesh) toolOf.set(o, tt); });
+    tools.push(tt);
+  }
+  // compartments: camera from the Unity camera node, door rolls up from its top edge
+  const M = carro.matrixWorld;
+  for (const c of data.compartimentos) {
+    const door = node(c.puerta); if (!door) continue;
+    const b = new THREE.Box3().setFromObject(door), ctr = b.getCenter(new THREE.Vector3());
+    const camN = node(c.cam);
+    const camPos = camN ? new THREE.Vector3().setFromMatrixPosition(camN.matrixWorld) : null;
+    const at = new THREE.Vector3().fromArray(c.mira).applyMatrix4(M);
+    let dir = camPos ? camPos.clone().sub(at) : null;
+    if (!dir || dir.lengthSq() < 1e-4) dir = new THREE.Vector3(c.lado === 'atras' ? -1 : 0, 0, c.lado === 'piloto' ? -1 : 1);
+    dir.y = 0; dir.normalize();
+    const pivot = new THREE.Group(); pivot.position.set(ctr.x, b.max.y, ctr.z); root.add(pivot);
+    pivot.attach(door); pivot.updateMatrixWorld(true);
+    door.traverse(o => { if (o.isMesh) doorOf.set(o, c.id); });
+    // the compartment's contents: tools listed for it plus the door opening
+    const inner = b.clone(); for (const t of tools) if (t.comp === c.id) inner.expandByObject(t.g);
+    comps[c.id] = { ...c, pivot, box: b, inner, ctr, dir, k: 1, kTo: 1 };
+  }
+  root.updateMatrixWorld(true);
+  root.traverseVisible(o => { if (o.isMesh) blockers.push(o); });
+  // tag anchors: top of each tool
+  for (const t of tools) { const bb = new THREE.Box3(); t.g.traverseVisible(o => { if (o.isMesh) bb.expandByObject(o); }); t.anchor = new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y + .05, (bb.min.z + bb.max.z) / 2); }
+  controls.maxDistance = Math.max(20, TRUCK.size.length() * 3);
+  buildChips(); buildTags();
+  resize(); overview(true); ui();
+  $('load').style.display = 'none'; ready = true;
+  if (current === 'carro') renderer.setAnimationLoop(tick);
+}
+const TRUCK = {};
+
+// ---------- camera ----------
+function fitDist(halfW, halfH) {
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  return Math.max(halfH / t, halfW / (t * camera.aspect));
+}
+function camFor(id) {
+  const c = comps[id], s = c.inner.getSize(new THREE.Vector3()), ctr = c.inner.getCenter(new THREE.Vector3());
+  const across = Math.abs(c.dir.x) > Math.abs(c.dir.z) ? s.z : s.x;  // width seen from the camera
+  const dist = Math.max(2.4, fitDist(across / 2 + .35, s.y / 2 + .3) + .3);
+  const tgt = ctr.clone(); tgt.y -= .05;
+  const pos = tgt.clone().addScaledVector(c.dir, dist); pos.y += dist * .18;
+  return { pos, tgt };
+}
+function overview(now) {
+  const s = TRUCK.size, ctr = TRUCK.ctr.clone(); ctr.y = TRUCK.box.min.y + s.y * .42;
+  const dir = new THREE.Vector3(.62, .42, .66).normalize();   // front three-quarter, passenger side
+  const dist = fitDist(s.length() * .44, s.y * .8);
+  fly(ctr.clone().addScaledVector(dir, dist), ctr, now);
+}
+function fly(pos, tgt, now) {
+  if (now || reduce) { camera.position.copy(pos); controls.target.copy(tgt); state.cam = null; controls.update(); return; }
+  state.cam = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, t: 0 };
+}
+
+
+// ---------- abrir / cerrar compartimentos ----------
+function openComp(id, keepInfo) {
+  if (state.open && state.open !== id) comps[state.open].kTo = 1;
+  state.open = id; comps[id].kTo = .06; controls.autoRotate = false;
+  const v = camFor(id); fly(v.pos, v.tgt);
+  if (!keepInfo) { closeInfo(); select(null); }
+  ui();
+}
+function closeComp() {
+  if (state.open) comps[state.open].kTo = 1;
+  state.open = null; select(null); closeInfo(); overview(); ui();
+}
+
+// ---------- ficha (panel rojo como en Unity) ----------
+function select(t) {
+  for (const x of tools) for (const m of x.mats) m.emissive.setHex(0x000000);
+  state.sel = t;
+  if (t) for (const x of tools) if (x.id === t.id) for (const m of x.mats) m.emissive.setHex(0x6b5200);
+  updateTags();
+}
+function info(t) {
+  const c = comps[t.comp], p = PROC[t.proc];
+  const lado = c.lado === 'atras' ? 'Compartimento trasero' : 'Compartimento ' + c.nombre + ' · lado ' + c.lado;
+  $('info').innerHTML = '<div class="k">' + esc(lado) + '</div><h3>' + esc(t.nombre) + '</h3>' +
+    (t.usos ? '<div class="usos">' + esc(t.usos) + '</div>' : '') +
+    (t.descripcion ? '<p>' + esc(t.descripcion) + '</p>' : '<p class="pend">Ficha por validar con la compañía.</p>') +
+    '<div class="acc">' + (t.video ? '<a class="video press" href="' + esc(t.video) + '" target="_blank" rel="noopener">Ver video</a>' : '') +
+    (p ? '<a class="doc press" href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.t) + '</a>' : '') +
+    '<button class="cerrar press" id="iClose" aria-label="Cerrar ficha">Cerrar</button></div>';
+  $('info').classList.add('on');
+  $('iClose').onclick = () => { closeInfo(); select(null); };
+}
+function closeInfo() { $('info').classList.remove('on'); }
+
+// ---------- etiquetas sobre el modelo ----------
+let tagEls = [];
+function buildTags() {
+  const box = $('tags');
+  const doors = Object.values(comps).map(c => ({ kind: 'door', id: c.id, label: c.nombre, p: c.ctr.clone().addScaledVector(c.dir, .12) }));
+  const tl = tools.map(t => ({ kind: 'tool', t, p: t.anchor }));
+  tagEls = [...doors, ...tl].map(d => {
+    const el = document.createElement('button'); el.className = 'tag' + (d.kind === 'door' ? ' door' : '');
+    el.textContent = d.kind === 'door' ? d.label : d.t.nombre;
+    el.onclick = e => { e.stopPropagation(); if (d.kind === 'door') { if (state.open !== d.id) openComp(d.id); } else pickTool(d.t); };
+    box.append(el); return { ...d, el };
+  });
+}
+function updateTags() { for (const d of tagEls) d.el.classList.toggle('sel', d.kind === 'tool' && state.sel && state.sel.id === d.t.id); }
+const v3 = new THREE.Vector3();
+function placeTags() {
+  const w = visor.clientWidth, h = visor.clientHeight;
+  for (const d of tagEls) {
+    let show;
+    if (d.kind === 'door') show = !state.open && !state.cam;
+    else show = state.mode === 'exp' && state.open === d.t.comp && !state.cam && comps[d.t.comp].k < .2;
+    if (show) { v3.copy(d.p).project(camera); show = v3.z < 1 && Math.abs(v3.x) < 1.02 && Math.abs(v3.y) < 1.02; }
+    d.el.style.display = show ? '' : 'none';
+    if (show) d.el.style.transform = `translate(${(v3.x + 1) / 2 * w}px,${(1 - v3.y) / 2 * h}px) translate(-50%,${d.kind === 'door' ? '-50%' : '-100%'})`;
+  }
+}
+
+// ---------- barra de compartimentos ----------
+function buildChips() {
+  $('comps').innerHTML = Object.values(comps).map(c => `<button class="press" data-c="${esc(c.id)}">${esc(c.nombre)}</button>`).join('');
+  $('comps').onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.c; state.open === id ? closeComp() : openComp(id); };
+}
+function ui() {
+  for (const b of $('comps').children) b.classList.toggle('on', b.dataset.c === state.open);
+  const c = state.open && comps[state.open];
+  const n = c ? tools.filter(t => t.comp === c.id).length : 0;
+  $('lugar').style.display = state.mode === 'exp' ? '' : 'none';
+  $('lugar').innerHTML = c ? esc(c.nombre === 'Trasera' ? 'Compartimento trasero' : 'Compartimento ' + c.nombre) + '<small>' + (n === 1 ? '1 herramienta' : n + ' herramientas') + '</small>' : 'Carro Q8<small>Unidad portaescalas</small>';
+  $('hint').style.opacity = state.open || state.mode !== 'exp' ? 0 : 1;
+  $('btnTest').setAttribute('aria-pressed', state.mode === 'test');
+  $('btnTest').textContent = state.mode === 'test' ? 'Salir del test' : 'Modo Test';
+}
+
+// ---------- toques sobre el modelo ----------
+function bindPicking() {
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+  renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8 || !ready) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(blockers, false)[0]; if (!hit) return;
+    const t = toolOf.get(hit.object), d = doorOf.get(hit.object);
+    if (t) pickTool(t); else if (d && comps[d].k > .5) openComp(d);
+  });
+}
+function pickTool(t) {
+  if (state.open !== t.comp) { openComp(t.comp); return; }
+  if (state.mode === 'test') { answer(t); return; }
+  select(t); info(t);
+}
+
+// ---------- modo test (10 preguntas, como TestModeManager) ----------
+function setMode(m) {
+  state.mode = m;
+  closeInfo(); select(null);
+  $('resultado').style.display = 'none';
+  $('test').style.display = m === 'test' ? 'block' : 'none';
+  if (state.open) closeComp();
+  if (m === 'test') startTest(); else state.test = null;
+  ui();
+}
+$('btnTest').onclick = () => { if (ready) setMode(state.mode === 'test' ? 'exp' : 'test'); };
+function startTest() {
+  const pool = [...new Map(tools.filter(t => !t.pendiente).map(t => [t.nombre, t])).values()];
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  state.test = { q: pool.slice(0, 10), i: 0, ok: 0, log: [], t0: performance.now(), busy: false };
+  showQ();
+}
+function showQ() {
+  const T = state.test, t = T.q[T.i];
+  $('tProg').textContent = (T.i + 1) + '/' + T.q.length;
+  $('tOk').textContent = T.ok + (T.ok === 1 ? ' correcta' : ' correctas');
+  $('tH').textContent = t.nombre;
+  $('tBar').style.width = (T.i / T.q.length * 100) + '%';
+  $('tFb').className = 'fb'; $('tFb').textContent = 'Abre el compartimento y toca la herramienta.';
+  T.t0 = performance.now(); T.busy = false;
+}
+function answer(t) {
+  const T = state.test; if (!T || T.busy) return;
+  const q = T.q[T.i], good = t.nombre === q.nombre, s = (performance.now() - T.t0) / 1000;
+  T.busy = true; T.log.push({ q, good, s }); if (good) T.ok++;
+  select(t);
+  try { navigator.vibrate && navigator.vibrate(good ? 40 : [60, 40, 60]); } catch (e) {}
+  $('tFb').className = 'fb ' + (good ? 'ok' : 'no');
+  $('tFb').textContent = good ? '¡Correcto! ' + s.toFixed(1) + ' s' : 'No. ' + q.nombre + ' está en ' + (comps[q.comp].nombre === 'Trasera' ? 'el compartimento trasero' : comps[q.comp].nombre);
+  setTimeout(() => {
+    select(null); if (state.mode !== 'test') return;
+    T.i++; if (state.open) closeComp();
+    if (T.i >= T.q.length) finish(); else showQ();
+  }, 1500);
+}
+function finish() {
+  const T = state.test, avg = T.log.reduce((a, x) => a + x.s, 0) / T.log.length;
+  $('tBar').style.width = '100%';
+  let best = null; try { best = JSON.parse(localStorage.getItem('gearmap-q8-mejor') || 'null'); } catch (e) {}
+  const rec = { ok: T.ok, n: T.q.length, avg };
+  if (!best || rec.ok > best.ok || (rec.ok === best.ok && rec.avg < best.avg)) { try { localStorage.setItem('gearmap-q8-mejor', JSON.stringify(rec)); } catch (e) {} }
+  const miss = T.log.filter(x => !x.good);
+  $('rBox').innerHTML = '<div class="big">' + T.ok + '<small>/' + T.q.length + '</small></div><div class="s">correctas</div>' +
+    '<div class="m">Promedio: ' + avg.toFixed(1) + ' s por herramienta' + (best ? ' · Mejor anterior: ' + best.ok + '/' + best.n : '') + '</div>' +
+    (miss.length ? '<ul>' + miss.map(x => '<li><b>' + esc(x.q.nombre) + '</b> · ' + esc(comps[x.q.comp].nombre) + '</li>').join('') + '</ul>' : '') +
+    '<div class="acc"><button id="rExp" class="press">Salir</button><button class="pri press" id="rAgain">Repetir</button></div>';
+  $('resultado').style.display = 'grid';
+  $('rAgain').onclick = () => { $('resultado').style.display = 'none'; startTest(); };
+  $('rExp').onclick = () => setMode('exp');
+}
+
+// ---------- loop ----------
+const clock = new THREE.Clock();
+function tick() {
+  const dt = Math.min(clock.getDelta(), .05);
+  if (state.cam) {
+    const c = state.cam; c.t = Math.min(1, c.t + dt / .85); const e = c.t < .5 ? 4 * c.t ** 3 : 1 - (-2 * c.t + 2) ** 3 / 2;
+    camera.position.lerpVectors(c.p0, c.p1, e); controls.target.lerpVectors(c.t0, c.t1, e);
+    if (c.t >= 1) state.cam = null;
+  }
+  for (const c of Object.values(comps)) {
+    if (Math.abs(c.k - c.kTo) > .001) { c.k += (c.kTo - c.k) * Math.min(1, dt * (reduce ? 60 : 7)); c.pivot.scale.y = c.k; }
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  placeTags();
+}
+
+// ---------- inicio ----------
+show(location.hash.slice(1) || (localStorage.getItem(SAVED) ? 'octava' : 'inicio'));
+if (!location.hash) history.replaceState(null, '', '#' + current);
+}
+</script>
+</body>
+</html>

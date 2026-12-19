@@ -1,0 +1,474 @@
+{
+ "vehiculo": "Q8",
+ "compania": "8ª Compañía de Bomberos de Concepción",
+ "fuente": "Escena Assets/Scenes/OctavaCcp/CarroQ8.unity del proyecto Unity del 21-05-2026 (E:\\trabajos\\Unity\\CarroBombaAR), exportada el 19-12-2026 con glTFast 6.14.1.",
+ "compartimentos": [
+  {
+   "id": "P1",
+   "nombre": "P1",
+   "lado": "piloto",
+   "puerta": "CarroRotate/Puertas/piloto1",
+   "cam": "CarroRotate/Puertas/piloto1/Cam1",
+   "mira": [
+    1.9989,
+    0.657,
+    1.2807
+   ]
+  },
+  {
+   "id": "P2",
+   "nombre": "P2",
+   "lado": "piloto",
+   "puerta": "CarroRotate/Puertas/piloto2",
+   "cam": "CarroRotate/Puertas/piloto2/Camera",
+   "mira": [
+    2.398,
+    0.637,
+    -0.0708
+   ]
+  },
+  {
+   "id": "P3",
+   "nombre": "P3",
+   "lado": "piloto",
+   "puerta": "CarroRotate/Puertas/piloto3",
+   "cam": "CarroRotate/Puertas/piloto3/Camera",
+   "mira": [
+    2.9738,
+    1.1399,
+    -1.4733
+   ]
+  },
+  {
+   "id": "P4",
+   "nombre": "P4",
+   "lado": "piloto",
+   "puerta": "CarroRotate/Puertas/piloto4",
+   "cam": "CarroRotate/Puertas/piloto4/Camera",
+   "mira": [
+    4.1054,
+    0.682,
+    -2.6227
+   ]
+  },
+  {
+   "id": "C1",
+   "nombre": "C1",
+   "lado": "copiloto",
+   "puerta": "CarroRotate/Puertas/copiloto1",
+   "cam": "CarroRotate/Puertas/copiloto1/Camera",
+   "mira": [
+    -2.003,
+    0.65,
+    -0.8128
+   ]
+  },
+  {
+   "id": "C2",
+   "nombre": "C2",
+   "lado": "copiloto",
+   "puerta": "CarroRotate/Puertas/copiloto2",
+   "cam": "CarroRotate/Puertas/copiloto2/Camera",
+   "mira": [
+    -1.4175,
+    0.642,
+    -2.1447
+   ]
+  },
+  {
+   "id": "C3",
+   "nombre": "C3",
+   "lado": "copiloto",
+   "puerta": "CarroRotate/Puertas/copiloto3",
+   "cam": "CarroRotate/Puertas/copiloto3/Camera",
+   "mira": [
+    -0.521,
+    0.664,
+    -3.3775
+   ]
+  },
+  {
+   "id": "C4",
+   "nombre": "C4",
+   "lado": "copiloto",
+   "puerta": "CarroRotate/Puertas/copiloto4",
+   "cam": "CarroRotate/Puertas/copiloto4/Camera",
+   "mira": [
+    -0.2321,
+    0.651,
+    -4.9822
+   ]
+  },
+  {
+   "id": "T",
+   "nombre": "Trasera",
+   "lado": "atras",
+   "puerta": "CarroRotate/Puertas/trasera",
+   "cam": "CarroRotate/Puertas/trasera/Camera",
+   "mira": [
+    2.4955,
+    0.733,
+    -5.0642
+   ]
+  }
+ ],
+ "herramientas": [
+  {
+   "id": "era-p1",
+   "nombre": "ERA",
+   "comp": "P1",
+   "usos": "",
+   "descripcion": "Permite al bombero respirar en ambientes con humo, gases tóxicos o poco oxígeno. Incluye máscara, válvula, arnés y bombona. Es clave en incendios estructurales y espacios confinados.",
+   "video": "https://www.youtube.com/watch?v=l9PyRcfuwC4",
+   "ruta": "CarroRotate/Herramientas/P1/ERA_IZQ",
+   "cam": "CarroRotate/Herramientas/P1/ERA_IZQ/Camera",
+   "mira": [
+    0.2371,
+    0.4527,
+    0.0294
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "extintor-de-agua-foco",
+   "nombre": "Extintor de agua + foco",
+   "comp": "P1",
+   "usos": "Fuego Clase A / Visibilidad",
+   "descripcion": "Control de fuegos incipientes sin riesgo eléctrico. Foco portátil para evaluación de escenas con baja visibilidad",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/P1/Extintor",
+   "cam": "CarroRotate/Herramientas/P1/Extintor/Camera",
+   "mira": [
+    -0.1095,
+    0.5758,
+    0.946
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "pcone2",
+   "nombre": "Cono",
+   "comp": "P1",
+   "usos": "",
+   "descripcion": "",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/P1/Cono/pCone2",
+   "cam": "CarroRotate/Herramientas/P1/Cono/Camera",
+   "mira": [
+    -0.0733,
+    0.0733,
+    0.4178
+   ],
+   "pendiente": true,
+   "proc": null
+  },
+  {
+   "id": "maleta-puesto-de-comando",
+   "nombre": "Maleta puesto de comando",
+   "comp": "P1",
+   "usos": "Gestión de incidentes / Contabilidad",
+   "descripcion": "Kit administrativo para organizar la emergencia. Incluye tableros de control, formularios y chalecos de mando",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/P1/PuestoDeComando",
+   "cam": "CarroRotate/Herramientas/P1/PuestoDeComando/Camera",
+   "mira": [
+    0.8429,
+    -0.457,
+    0.9778
+   ],
+   "pendiente": false,
+   "proc": "poc-004"
+  },
+  {
+   "id": "mochila-osi",
+   "nombre": "Mochila OSI",
+   "comp": "P1",
+   "usos": "",
+   "descripcion": "Mochila que tiene implentos para el oficial de seguridad, como casco y chaleco",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/P1/BolsaOsi/pSphere1",
+   "cam": "CarroRotate/Herramientas/P1/BolsaOsi/Camera",
+   "mira": [
+    0.46,
+    -0.4962,
+    -0.0337
+   ],
+   "pendiente": false,
+   "proc": "poc-012"
+  },
+  {
+   "id": "focos-electricos",
+   "nombre": "Carrete eléctrico",
+   "comp": "P2",
+   "usos": "",
+   "descripcion": "Permite extender la alimentación eléctrica desde el generador a distintos puntos de trabajo. Es esencial para operar herramientas eléctricas o luces en zonas alejadas o con acceso limitado a enchufes. Su formato enrollable facilita el transporte y evita enredos.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/P2/Carrete eléctrico ",
+   "cam": "CarroRotate/Herramientas/P2/Carrete eléctrico /enchufe",
+   "mira": [
+    1.1972,
+    0.724,
+    -0.4952
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "aire-comprimido-p2",
+   "nombre": "Cilindros de aire comprimido",
+   "comp": "P2",
+   "usos": "",
+   "descripcion": "Contienen aire respirable, no oxígeno puro, ya que este es altamente reactivo. Están fabricadas en fibra de carbono para reducir peso y facilitar el desplazamiento durante las emergencias.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/P2/AireComprimidoIzq",
+   "cam": "CarroRotate/Herramientas/P2/AireComprimidoIzq/aire",
+   "mira": [
+    0.8548,
+    -0.0185,
+    -0.9514
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "herramientas-electricas",
+   "nombre": "Herramientas eléctricas",
+   "comp": "P2",
+   "usos": "",
+   "descripcion": "Equipos portátiles que funcionan con energía eléctrica, usados en distintas labores operativas como corte, apertura o apoyo en rescates.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/P2/Herramientas Electricas",
+   "cam": "CarroRotate/Herramientas/P2/Herramientas Electricas/HerramientasElecticas",
+   "mira": [
+    1.4135,
+    -0.6032,
+    -0.4043
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "generador-p3",
+   "nombre": "Generador",
+   "comp": "P3",
+   "usos": "",
+   "descripcion": "Suministra energía eléctrica en zonas sin acceso a la red. Es esencial para operar luces, herramientas eléctricas y equipos de ventilación durante emergencias.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/P3/Generador Azul",
+   "cam": "CarroRotate/Herramientas/P3/Generador Azul/generador",
+   "mira": [
+    2.2824,
+    0.5798,
+    -2.0747
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "ventilador",
+   "nombre": "Ventilador",
+   "comp": "P4",
+   "usos": "",
+   "descripcion": "Se emplea para desplazar gases, humo y calor al exterior durante incendios. Fundamental en ventilación forzada positiva para mejorar visibilidad y condiciones de trabajo.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/P4/Ventilador",
+   "cam": "CarroRotate/Herramientas/P4/Ventilador/Camera",
+   "mira": [
+    3.551,
+    -0.2544,
+    -2.8731
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "bolso-de-rescate",
+   "nombre": "Bolso de rescate",
+   "comp": "C1",
+   "usos": "Soporte Vital / Trauma",
+   "descripcion": "Kit portátil para atención prehospitalaria. Contiene insumos para inmovilización, control de hemorragias y manejo de vía aérea.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C1/BolsodeRescate",
+   "cam": "CarroRotate/Herramientas/C1/BolsodeRescate/bolsorescate",
+   "mira": [
+    -1.0852,
+    0.3654,
+    0.1758
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "tronzadora",
+   "nombre": "Tronzadora",
+   "comp": "C1",
+   "usos": "Ventilación / Entrada Forzada Pesada",
+   "descripcion": "Equipo motorizado para materiales de mayor espesor. Corta elementos densos (hormigón, acero) en ventilación táctica.estructural.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C1/Tronzadora",
+   "cam": "CarroRotate/Herramientas/C1/Tronzadora/Camera",
+   "mira": [
+    -0.8914,
+    -0.6015,
+    -0.1748
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "era-c1",
+   "nombre": "ERA",
+   "comp": "C1",
+   "usos": "",
+   "descripcion": "Permite al bombero respirar en ambientes con humo, gases tóxicos o poco oxígeno. Incluye máscara, válvula, arnés y bombona. Es clave en incendios estructurales y espacios confinados.",
+   "video": "https://www.youtube.com/watch?v=l9PyRcfuwC4",
+   "ruta": "CarroRotate/Herramientas/C1/ERA_Der",
+   "cam": "CarroRotate/Herramientas/C1/ERA_Der/Camera",
+   "mira": [
+    -0.4521,
+    0.2809,
+    -0.4942
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "hacha-bomberil",
+   "nombre": "Hacha bomberil",
+   "comp": "C2",
+   "usos": "Entrada Forzada / Ventilación",
+   "descripcion": "Herramienta de corte e impacto para abrir accesos. Fundamental para tantear el piso y crear vías de aire.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C2/Hachas",
+   "cam": "CarroRotate/Herramientas/C2/Hachas/Hachas/Camera",
+   "mira": [
+    -0.1899,
+    -0.7515,
+    -1.7258
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "herramientas-de-entrada-forzada",
+   "nombre": "Herramientas de entrada forzada",
+   "comp": "C2",
+   "usos": "Entrada Forzada / Corte / Palanca",
+   "descripcion": "Arsenal manual completo para vencer resistencias. Incluye corte de candados (Napoleón), herramientas multipropósito (TNT) y palancas de alto torque.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C2/HerramientasCortas",
+   "cam": "CarroRotate/Herramientas/C2/HerramientasCortas/Camera",
+   "mira": [
+    -0.3194,
+    -0.2237,
+    -1.6985
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "motosierra",
+   "nombre": "Motosierra",
+   "comp": "C2",
+   "usos": "Ventilación Vertical / Despeje",
+   "descripcion": "Corte motorizado adaptable. Cadena diamantada y cubresierra para ventilación en estructuras (techos) y estándar para madera o vegetación.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C2/Motosierra",
+   "cam": "CarroRotate/Herramientas/C2/Motosierra/Camera",
+   "mira": [
+    0.0862,
+    0.7432,
+    -0.956
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "bolsauniforme",
+   "nombre": "Bolsa de uniforme",
+   "comp": "C3",
+   "usos": "",
+   "descripcion": "",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C3/BolsaUniforme",
+   "cam": "CarroRotate/Herramientas/C3/BolsaUniforme/uniforme",
+   "mira": [
+    0.3936,
+    0.2533,
+    -2.9031
+   ],
+   "pendiente": true,
+   "proc": null
+  },
+  {
+   "id": "aire-comprimido-c3",
+   "nombre": "Cilindros de aire comprimido",
+   "comp": "C3",
+   "usos": "",
+   "descripcion": "Contienen aire respirable, no oxígeno puro, ya que este es altamente reactivo. Están fabricadas en fibra de carbono para reducir peso y facilitar el desplazamiento durante las emergencias.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C3/AireComprimidoDer",
+   "cam": "CarroRotate/Herramientas/C3/AireComprimidoDer/aire",
+   "mira": [
+    0.8778,
+    0.739,
+    -3.2158
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "generador-c4",
+   "nombre": "Generador",
+   "comp": "C4",
+   "usos": "",
+   "descripcion": "Suministra energía eléctrica en zonas sin acceso a la red. Es esencial para operar luces, herramientas eléctricas y equipos de ventilación durante emergencias.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C4/Generador",
+   "cam": "CarroRotate/Herramientas/C4/Generador/generador",
+   "mira": [
+    0.6811,
+    -0.3951,
+    -4.3826
+   ],
+   "pendiente": false,
+   "proc": null
+  },
+  {
+   "id": "cajasizq",
+   "nombre": "Cajas de herramientas",
+   "comp": "C4",
+   "usos": "",
+   "descripcion": "",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C4/CajasIzq",
+   "cam": "CarroRotate/Herramientas/C4/CajasIzq/cajasizq",
+   "mira": [
+    0.88,
+    0.4416,
+    -4.4638
+   ],
+   "pendiente": true,
+   "proc": null
+  },
+  {
+   "id": "escala",
+   "nombre": "Escalas",
+   "comp": "T",
+   "usos": "",
+   "descripcion": "",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/Trasera/escala",
+   "cam": "CarroRotate/Herramientas/Trasera/escala/escala",
+   "mira": [
+    2.1912,
+    0.374,
+    -4.5341
+   ],
+   "pendiente": false,
+   "proc": null
+  }
+ ]
+}
