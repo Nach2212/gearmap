@@ -20,6 +20,13 @@
   - Canal oficial de Bomberos de Chile / Academia Nacional de Bomberos (ANB): https://www.youtube.com/@BomberosdeChileOFICIAL (buscar: *ERA*, *Escalas*, *Control de incendios*).
   - Canal oficial de IFSTA: https://www.youtube.com/@ifstafpp y catálogo *Essentials of Fire Fighting* en https://www.ifsta.org (demostraciones de entrada forzada, escalas y ventilación).
 
+## Fase 3 — Modo Misión (`public/misiones.json`)
+
+- **Misiones de ejemplo incluidas (`"estado": "ejemplo"`):**
+  - `entrada-forzada` (*Entrada forzada*): `ERA`, `Herramientas de entrada forzada`, `Hacha bomberil`, `Tronzadora`.
+  - `busqueda-rescate` (*Búsqueda y rescate*): `ERA`, `Hacha bomberil`, `Extintor de agua + foco`, `Bolso de rescate`.
+- **Por validar con la compañía:** Revisar si las listas de herramientas requeridas coinciden con los procedimientos internos de la 8ª Compañía.
+- **Cómo agregar más misiones:** Editar `public/misiones.json` agregando objetos al arreglo `misiones` con `id`, `titulo`, `contexto`, `requeridas` (nombres exactos de herramientas en `carro-q8.json`) y `estado`.
+
 ## Próximas fases (por completar)
-- **Fase 3:** Modo Misión (simulación "Entrada forzada" y "Búsqueda y rescate").
 - **Fase 4:** Prototipo de procedimiento interactivo 2D ("Búsqueda primaria").

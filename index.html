@@ -78,9 +78,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .tag{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;background:rgba(13,14,15,.86);border:1px solid rgba(255,255,255,.18);box-shadow:0 3px 10px rgba(0,0,0,.4)}
 .tag.door{background:var(--red);border-color:rgba(255,255,255,.35);font-size:13px;padding:6px 10px}
 .tag.sel{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
-.top{position:absolute;z-index:4;top:calc(var(--safe-t) + 14px);left:0;right:0;display:flex;justify-content:flex-end;align-items:center;padding:0 14px;pointer-events:none}
+.top{position:absolute;z-index:4;top:calc(var(--safe-t) + 14px);left:0;right:0;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:0 14px;pointer-events:none}
 .top > *{pointer-events:auto}
-#btnTest{background:rgba(179,13,10,.96);font-size:18px;font-weight:600;padding:11px 20px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#btnMision{background:rgba(13,14,15,.88);border:1px solid rgba(255,255,255,.16);font-size:15px;font-weight:600;padding:10px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#btnMision[aria-pressed=true]{background:#2a2c30;border-color:transparent}
+#btnTest{background:rgba(179,13,10,.96);font-size:15px;font-weight:600;padding:10px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #btnTest[aria-pressed=true]{background:#2a2c30}
 #lugar{position:absolute;z-index:3;top:calc(var(--safe-t) + 72px);left:50%;transform:translateX(-50%);max-width:calc(100% - 28px);text-align:center;font-size:15px;font-weight:600;background:rgba(13,14,15,.82);border-radius:12px;padding:7px 14px;pointer-events:none}
 #lugar small{display:block;font-weight:400;font-size:12.5px;opacity:.8}
@@ -111,6 +113,31 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 #test .h{font-size:24px;font-weight:700;margin:2px 0 4px}
 #test .fb{font-size:14px;min-height:20px;opacity:.9}
 #test .fb.ok{color:#7be08f;opacity:1}#test .fb.no{color:#ff8a7a;opacity:1}
+#misionHud{position:absolute;z-index:5;left:10px;right:10px;top:calc(var(--safe-t) + 66px);background:var(--dark);border-radius:16px;padding:11px 14px;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#misionHud .mh-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#misionHud .mh-tit{font-size:17px;font-weight:700}
+#misionHud .mh-meta{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85;white-space:nowrap}
+#misionHud .mh-ej{font-size:11.5px;opacity:.65}
+#misionHud .mh-ctx{margin:4px 0 0;font-size:13.5px;line-height:1.35;opacity:.9}
+#mochila{position:absolute;z-index:4;left:10px;right:10px;bottom:calc(68px + var(--safe-b));background:var(--dark);border-radius:14px;padding:8px 10px;display:none;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.42)}
+#mBagList{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+#mBagList::-webkit-scrollbar{display:none}
+#mBagList .vacio{font-size:13px;opacity:.7;white-space:nowrap;padding:0 4px}
+#mBagList .mchip{flex:none;background:rgba(245,195,59,.18);color:var(--gold);border:1px solid rgba(245,195,59,.4);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+#btnMisionListo{flex:none;background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px}
+#btnMisionListo:disabled{opacity:.4}
+#misionPick{position:absolute;z-index:8;top:0;right:0;bottom:0;left:0;display:none;place-items:center;background:rgba(0,0,0,.55);padding:20px}
+#misionPick .box{width:100%;background:var(--dark);border-radius:20px;padding:22px 18px}
+#misionPick h3{margin:0;font-size:22px;font-weight:700;text-align:center}
+#misionPick .m-ej{text-align:center;font-size:12px;opacity:.65;margin:4px 0 14px}
+#mPickList{display:flex;flex-direction:column;gap:10px}
+#mPickList .mopt{display:flex;flex-direction:column;text-align:left;background:rgba(255,255,255,.08);border-radius:14px;padding:13px 14px}
+#mPickList .mopt b{font-size:16px;font-weight:700}
+#mPickList .mopt small{font-size:13px;opacity:.82;margin-top:3px;line-height:1.35}
+#mPickList .mopt span{font-size:12px;color:var(--gold);margin-top:6px;font-weight:600}
+#mPickCancel{width:100%;margin-top:12px;padding:13px;border-radius:12px;background:rgba(255,255,255,.12);font-size:15px;font-weight:600}
+#resultado .m-nota{margin-top:10px;font-size:12px;opacity:.65}
+#resultado li.ok b{color:#7be08f}#resultado li.no b{color:#ff8a7a}#resultado li.ex b{color:var(--gold)}
 #resultado{position:absolute;z-index:8;top:0;right:0;bottom:0;left:0;display:none;place-items:center;background:rgba(0,0,0,.55);padding:20px}
 #resultado .box{width:100%;background:var(--dark);border-radius:20px;padding:24px 20px;text-align:center}
 #resultado .big{font-size:56px;font-weight:700;line-height:1}
@@ -165,7 +192,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   <div id="visor"></div>
   <div id="tags"></div>
   <button class="atras" id="carroAtras" aria-label="Volver"></button>
-  <div class="top"><button id="btnTest" class="press" aria-pressed="false">Modo Test</button></div>
+  <div class="top">
+    <button id="btnMision" class="press" aria-pressed="false">Modo Misión</button>
+    <button id="btnTest" class="press" aria-pressed="false">Modo Test</button>
+  </div>
   <div id="lugar"></div>
   <div id="hint">Toca una puerta para abrir el compartimento</div>
   <div class="comps" id="comps"></div>
@@ -175,6 +205,22 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     <div class="q">Ubica la herramienta</div>
     <div class="h" id="tH"></div>
     <div class="fb" id="tFb">Abre el compartimento y toca la herramienta.</div>
+  </div>
+  <div id="misionHud" aria-live="polite">
+    <div class="mh-top"><span class="mh-tit" id="mTit"></span><span class="mh-meta"><span class="mh-ej">Contenido de ejemplo</span><span id="mTime">0:00</span></span></div>
+    <p class="mh-ctx" id="mCtx"></p>
+  </div>
+  <div id="mochila">
+    <div id="mBagList"></div>
+    <button type="button" id="btnMisionListo" class="press" disabled>Listo</button>
+  </div>
+  <div id="misionPick" role="dialog" aria-label="Elegir misión">
+    <div class="box">
+      <h3>Modo Misión</h3>
+      <div class="m-ej">Contenido de ejemplo</div>
+      <div id="mPickList"></div>
+      <button type="button" id="mPickCancel" class="press">Cancelar</button>
+    </div>
   </div>
   <div id="info" role="dialog" aria-label="Ficha de herramienta"></div>
   <div id="resultado"><div class="box" id="rBox"></div></div>

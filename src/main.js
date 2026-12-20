@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { createMissionController } from './mision.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -161,8 +162,27 @@ let started = false;
 let ready = false;
 const TRUCK = {};
 let tagEls = [];
+let selectedNames = new Set();
 const v3 = new THREE.Vector3();
 const clock = new THREE.Clock();
+
+const missionCtrl = createMissionController({
+  $,
+  esc,
+  storage,
+  getComps: () => comps,
+  getTools: () => tools,
+  closeComp: () => closeComp(),
+  setSelectedNames: (names) => {
+    selectedNames = new Set(names);
+    for (const x of tools) {
+      const on = selectedNames.has(x.nombre);
+      for (const m of x.mats) m.emissive.setHex(on ? 0x6b5200 : 0x000000);
+    }
+    updateTags();
+  },
+  onExit: () => setMode('exp')
+});
 
 function resize() {
   if (!renderer) return;
@@ -304,7 +324,7 @@ function startModel() {
 
 function leaveCarro() {
   if (!ready) return;
-  if (state.mode === 'test') setMode('exp');
+  if (state.mode !== 'exp') setMode('exp');
   if (state.open) closeComp();
   closeInfo();
   renderer.setAnimationLoop(null);
@@ -581,7 +601,10 @@ function buildTags() {
 
 function updateTags() {
   for (const d of tagEls) {
-    d.el.classList.toggle('sel', d.kind === 'tool' && state.sel && state.sel.id === d.t.id);
+    const isSel =
+      d.kind === 'tool' &&
+      ((state.sel && state.sel.id === d.t.id) || (state.mode === 'mission' && selectedNames.has(d.t.nombre)));
+    d.el.classList.toggle('sel', Boolean(isSel));
   }
 }
 
@@ -593,7 +616,7 @@ function placeTags() {
     if (d.kind === 'door') {
       show = !state.open && !state.cam;
     } else {
-      show = state.mode === 'exp' && state.open === d.t.comp && !state.cam && comps[d.t.comp].k < 0.2;
+      show = (state.mode === 'exp' || state.mode === 'mission') && state.open === d.t.comp && !state.cam && comps[d.t.comp].k < 0.2;
     }
     if (show) {
       v3.copy(d.p).project(camera);
@@ -629,6 +652,8 @@ function ui() {
       `<small>${n === 1 ? '1 herramienta' : n + ' herramientas'}</small>`
     : 'Carro Q8<small>Unidad portaescalas</small>';
   $('hint').style.opacity = state.open || state.mode !== 'exp' ? 0 : 1;
+  $('btnMision').setAttribute('aria-pressed', state.mode === 'mission');
+  $('btnMision').textContent = state.mode === 'mission' ? 'Salir de misión' : 'Modo Misión';
   $('btnTest').setAttribute('aria-pressed', state.mode === 'test');
   $('btnTest').textContent = state.mode === 'test' ? 'Salir del test' : 'Modo Test';
 }
@@ -664,25 +689,35 @@ function pickTool(t) {
     answer(t);
     return;
   }
+  if (state.mode === 'mission') {
+    missionCtrl.toggleTool(t);
+    return;
+  }
   select(t);
   info(t);
 }
 
-// ---------- modo test ----------
+// ---------- modo test & modo misión ----------
 function setMode(m) {
   state.mode = m;
   closeInfo();
   select(null);
+  missionCtrl.cleanup();
   $('resultado').style.display = 'none';
   $('test').style.display = m === 'test' ? 'block' : 'none';
   if (state.open) closeComp();
   if (m === 'test') startTest();
   else state.test = null;
+  if (m === 'mission') missionCtrl.openPicker();
   ui();
 }
 
 $('btnTest').onclick = () => {
   if (ready) setMode(state.mode === 'test' ? 'exp' : 'test');
+};
+
+$('btnMision').onclick = () => {
+  if (ready) setMode(state.mode === 'mission' ? 'exp' : 'mission');
 };
 
 function startTest() {

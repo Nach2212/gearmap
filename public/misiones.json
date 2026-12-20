@@ -1,0 +1,28 @@
+{
+  "misiones": [
+    {
+      "id": "entrada-forzada",
+      "titulo": "Entrada forzada",
+      "contexto": "Incendio en vivienda con puerta metálica cerrada y candado. Debes abrir el acceso para la línea de ataque.",
+      "requeridas": [
+        "ERA",
+        "Herramientas de entrada forzada",
+        "Hacha bomberil",
+        "Tronzadora"
+      ],
+      "estado": "ejemplo"
+    },
+    {
+      "id": "busqueda-rescate",
+      "titulo": "Búsqueda y rescate",
+      "contexto": "Humo denso en primer piso con posible víctima en el interior. Debes ingresar, orientarte y evacuar.",
+      "requeridas": [
+        "ERA",
+        "Hacha bomberil",
+        "Extintor de agua + foco",
+        "Bolso de rescate"
+      ],
+      "estado": "ejemplo"
+    }
+  ]
+}
