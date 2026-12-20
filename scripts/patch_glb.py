@@ -197,6 +197,15 @@ def main():
 
     gltf["meshes"][11]["primitives"][0]["material"] = 1  # Escudo
 
+    # 4. Fix Halligan (mat[25]) which had no baseColorFactor or texture (rendered stark white)
+    halligan_mat = gltf["materials"][25]
+    assert halligan_mat.get("name") == "Halligan"
+    halligan_mat["pbrMetallicRoughness"] = {
+        "baseColorFactor": [0.35, 0.37, 0.40, 1.0],
+        "metallicFactor": 0.85,
+        "roughnessFactor": 0.42,
+    }
+
     # Pack new GLB
     json_bytes = json.dumps(gltf, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     while len(json_bytes) % 4 != 0:
