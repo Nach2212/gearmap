@@ -269,7 +269,7 @@ function startModel() {
       if (!r.body || !r.body.getReader) {
         return loader.parseAsync(await r.arrayBuffer(), '');
       }
-      const total = +r.headers.get('content-length') || 4078388;
+      const total = +r.headers.get('content-length') || 4078404;
       const rd = r.body.getReader();
       const parts = [];
       let got = 0;
@@ -336,9 +336,6 @@ function build(data, gltf) {
   const hide = [
     'CarroRotate/Estructura',
     'CarroRotate/carro/CarroQ8',
-    'CarroRotate/CarroQ8/piloto',
-    'CarroRotate/CarroQ8/copiloto',
-    'CarroRotate/CarroQ8/trasera',
     'CarroRotate/carro/Izquierda1',
     'CarroRotate/carro/Izquierda2',
     'CarroRotate/carro/Izquierda3',
