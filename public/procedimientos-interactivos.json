@@ -1,0 +1,92 @@
+{
+  "procedimientos": [
+    {
+      "id": "busqueda-primaria",
+      "titulo": "Búsqueda primaria",
+      "subtitulo": "Búsqueda y rescate · Orientada por muro",
+      "estado": "ejemplo",
+      "pdfId": "itoc-006",
+      "plano": {
+        "viewBox": "0 0 340 264",
+        "entrada": { "x": 170, "y": 248 },
+        "muros": [
+          [24, 24, 316, 24],
+          [24, 24, 24, 226],
+          [316, 24, 316, 226],
+          [24, 226, 152, 226],
+          [188, 226, 316, 226],
+          [120, 24, 120, 122],
+          [218, 24, 218, 122],
+          [24, 122, 80, 122],
+          [112, 122, 154, 122],
+          [186, 122, 228, 122],
+          [260, 122, 316, 122]
+        ],
+        "etiquetas": [
+          { "texto": "Dormitorio 1", "x": 72, "y": 74 },
+          { "texto": "Dormitorio 2", "x": 169, "y": 74 },
+          { "texto": "Cocina", "x": 267, "y": 74 },
+          { "texto": "Living", "x": 170, "y": 178 }
+        ]
+      },
+      "pasos": [
+        {
+          "id": 1,
+          "titulo": "Entrada y control de acceso",
+          "tecnica": "Control de puerta y punto de referencia",
+          "texto": "Evalúa temperatura en la puerta, ingresa agachado bajo el plano neutro y fija el acceso como referencia de salida.",
+          "ruta": [[178, 250], [178, 212]],
+          "rutaIzq": [[162, 250], [162, 212]]
+        },
+        {
+          "id": 2,
+          "titulo": "Orientación por muro",
+          "tecnica": "Búsqueda orientada por muro",
+          "texto": "Apoya la mano guía en la pared elegida y mantén el contacto continuo para no desorientarte con humo denso.",
+          "ruta": [[178, 212], [240, 212]],
+          "rutaIzq": [[162, 212], [100, 212]]
+        },
+        {
+          "id": 3,
+          "titulo": "Recorrido por el perímetro",
+          "tecnica": "Barrido con herramienta",
+          "texto": "Avanza pegado al muro extendiendo la pierna o una herramienta hacia el centro para ampliar el alcance del barrido.",
+          "ruta": [[240, 212], [302, 212], [302, 136], [246, 136]],
+          "rutaIzq": [[100, 212], [38, 212], [38, 136], [90, 136]]
+        },
+        {
+          "id": 4,
+          "titulo": "Revisión de primera pieza",
+          "tecnica": "Entrada y barrido de habitación",
+          "texto": "Ingresa siguiendo el mismo muro, revisa detrás de la puerta, esquinas y bajo muebles antes de salir por el mismo vano.",
+          "ruta": [[246, 136], [246, 108], [302, 108], [302, 38], [232, 38], [232, 136]],
+          "rutaIzq": [[90, 136], [90, 108], [38, 108], [38, 38], [106, 38], [106, 136]]
+        },
+        {
+          "id": 5,
+          "titulo": "Revisión de segunda pieza",
+          "tecnica": "Continuidad y reporte",
+          "texto": "Retoma la pared del pasillo sin soltar la guía, barre la pieza central completa y reporta condiciones al equipo.",
+          "ruta": [[232, 136], [176, 136], [176, 108], [204, 108], [204, 38], [134, 38], [134, 108], [164, 108], [164, 136]],
+          "rutaIzq": [[106, 136], [164, 136], [164, 108], [134, 108], [134, 38], [204, 38], [204, 108], [176, 108], [176, 136]]
+        },
+        {
+          "id": 6,
+          "titulo": "Revisión de tercera pieza",
+          "tecnica": "Cierre del perímetro",
+          "texto": "Completa la última habitación y continúa pegado al muro exterior regresando hacia el frente de la vivienda.",
+          "ruta": [[164, 136], [102, 136], [102, 108], [106, 108], [106, 38], [38, 38], [38, 108], [90, 108], [90, 136], [38, 136], [38, 212]],
+          "rutaIzq": [[176, 136], [234, 136], [234, 108], [232, 108], [232, 38], [302, 38], [302, 108], [248, 108], [248, 136], [302, 136], [302, 212]]
+        },
+        {
+          "id": 7,
+          "titulo": "Salida por el acceso inicial",
+          "tecnica": "Retorno garantizado",
+          "texto": "Vuelve exactamente al punto de entrada original y comunica al puesto de comando que la búsqueda primaria finalizó.",
+          "ruta": [[38, 212], [162, 212], [162, 250]],
+          "rutaIzq": [[302, 212], [178, 212], [178, 250]]
+        }
+      ]
+    }
+  ]
+}

@@ -28,5 +28,8 @@
 - **Por validar con la compañía:** Revisar si las listas de herramientas requeridas coinciden con los procedimientos internos de la 8ª Compañía.
 - **Cómo agregar más misiones:** Editar `public/misiones.json` agregando objetos al arreglo `misiones` con `id`, `titulo`, `contexto`, `requeridas` (nombres exactos de herramientas en `carro-q8.json`) y `estado`.
 
-## Próximas fases (por completar)
-- **Fase 4:** Prototipo de procedimiento interactivo 2D ("Búsqueda primaria").
+## Fase 4 — Procedimientos interactivos (`public/procedimientos-interactivos.json`)
+
+- **Prototipo incluido (`"estado": "ejemplo"`):** *Búsqueda primaria* (búsqueda orientada por muro con `Mano derecha` y `Mano izquierda`, 7 pasos basados en IFSTA).
+- **Por validar con instructores de la compañía:** Revisar la secuencia de pasos, terminología local y coherencia con el documento `itoc-006` (*Búsqueda y rescate*).
+- **Extensibilidad:** La estructura de `public/procedimientos-interactivos.json` permite agregar nuevos procedimientos visuales (ej. *Puesto de comando*, *Evaluación de incidentes*) definiendo su `plano` y `pasos` en JSON sin modificar el visor.
