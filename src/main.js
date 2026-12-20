@@ -522,16 +522,23 @@ function select(t) {
   updateTags();
 }
 
+function isLocalVideo(url) {
+  if (!url) return false;
+  return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || !/^https?:\/\//i.test(url);
+}
+
 function info(t) {
   const c = comps[t.comp];
   const p = PROC[t.proc];
   const lado = c.lado === 'atras' ? 'Compartimento trasero' : `Compartimento ${c.nombre} · lado ${c.lado}`;
+  const localVid = isLocalVideo(t.video);
   $('info').innerHTML =
     `<div class="k">${esc(lado)}</div><h3>${esc(t.nombre)}</h3>` +
     (t.usos ? `<div class="usos">${esc(t.usos)}</div>` : '') +
     (t.descripcion ? `<p>${esc(t.descripcion)}</p>` : '<p class="pend">Ficha por validar con la compañía.</p>') +
+    (localVid ? `<video class="ficha-vid" controls playsinline preload="metadata" src="${esc(t.video)}"></video>` : '') +
     '<div class="acc">' +
-    (t.video ? `<a class="video press" href="${esc(t.video)}" target="_blank" rel="noopener">Ver video</a>` : '') +
+    (t.video && !localVid ? `<a class="video press" href="${esc(t.video)}" target="_blank" rel="noopener">Ver video</a>` : '') +
     (p ? `<a class="doc press" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>` : '') +
     '<button class="cerrar press" id="iClose" aria-label="Cerrar ficha">Cerrar</button></div>';
   $('info').classList.add('on');

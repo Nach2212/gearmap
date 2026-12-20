@@ -117,7 +117,7 @@
    "id": "era-p1",
    "nombre": "ERA",
    "comp": "P1",
-   "usos": "",
+   "usos": "Protección respiratoria / Incendios estructurales y espacios confinados",
    "descripcion": "Permite al bombero respirar en ambientes con humo, gases tóxicos o poco oxígeno. Incluye máscara, válvula, arnés y bombona. Es clave en incendios estructurales y espacios confinados.",
    "video": "https://www.youtube.com/watch?v=l9PyRcfuwC4",
    "ruta": "CarroRotate/Herramientas/P1/ERA_IZQ",
@@ -128,7 +128,8 @@
     0.0294
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "extintor-de-agua-foco",
@@ -151,8 +152,8 @@
    "id": "pcone2",
    "nombre": "Cono",
    "comp": "P1",
-   "usos": "",
-   "descripcion": "",
+   "usos": "Señalización / Seguridad vial en la escena",
+   "descripcion": "Delimita la zona de trabajo y advierte al tránsito en emergencias en vía pública. Permite resguardar al personal y ordenar el perímetro alrededor del carro.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/P1/Cono/pCone2",
    "cam": "CarroRotate/Herramientas/P1/Cono/Camera",
@@ -161,8 +162,9 @@
     0.0733,
     0.4178
    ],
-   "pendiente": true,
-   "proc": null
+   "pendiente": false,
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "maleta-puesto-de-comando",
@@ -185,7 +187,7 @@
    "id": "mochila-osi",
    "nombre": "Mochila OSI",
    "comp": "P1",
-   "usos": "",
+   "usos": "Seguridad en la escena / Oficial de seguridad",
    "descripcion": "Mochila que tiene implentos para el oficial de seguridad, como casco y chaleco",
    "video": "",
    "ruta": "CarroRotate/Herramientas/P1/BolsaOsi/pSphere1",
@@ -196,13 +198,14 @@
     -0.0337
    ],
    "pendiente": false,
-   "proc": "poc-012"
+   "proc": "poc-012",
+   "estado": "ejemplo"
   },
   {
    "id": "focos-electricos",
    "nombre": "Carrete eléctrico",
    "comp": "P2",
-   "usos": "",
+   "usos": "Alimentación eléctrica / Iluminación y herramientas",
    "descripcion": "Permite extender la alimentación eléctrica desde el generador a distintos puntos de trabajo. Es esencial para operar herramientas eléctricas o luces en zonas alejadas o con acceso limitado a enchufes. Su formato enrollable facilita el transporte y evita enredos.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/P2/Carrete eléctrico ",
@@ -213,13 +216,14 @@
     -0.4952
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "aire-comprimido-p2",
    "nombre": "Cilindros de aire comprimido",
    "comp": "P2",
-   "usos": "",
+   "usos": "Recambio de ERA / Autonomía respiratoria",
    "descripcion": "Contienen aire respirable, no oxígeno puro, ya que este es altamente reactivo. Están fabricadas en fibra de carbono para reducir peso y facilitar el desplazamiento durante las emergencias.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/P2/AireComprimidoIzq",
@@ -230,13 +234,14 @@
     -0.9514
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "herramientas-electricas",
    "nombre": "Herramientas eléctricas",
    "comp": "P2",
-   "usos": "",
+   "usos": "Corte, perforación y apoyo en rescate",
    "descripcion": "Equipos portátiles que funcionan con energía eléctrica, usados en distintas labores operativas como corte, apertura o apoyo en rescates.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/P2/Herramientas Electricas",
@@ -247,13 +252,14 @@
     -0.4043
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "generador-p3",
    "nombre": "Generador",
    "comp": "P3",
-   "usos": "",
+   "usos": "Energía portátil / Iluminación y equipos eléctricos",
    "descripcion": "Suministra energía eléctrica en zonas sin acceso a la red. Es esencial para operar luces, herramientas eléctricas y equipos de ventilación durante emergencias.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/P3/Generador Azul",
@@ -264,13 +270,14 @@
     -2.0747
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "ventilador",
    "nombre": "Ventilador",
    "comp": "P4",
-   "usos": "",
+   "usos": "Ventilación forzada positiva / Control de humo",
    "descripcion": "Se emplea para desplazar gases, humo y calor al exterior durante incendios. Fundamental en ventilación forzada positiva para mejorar visibilidad y condiciones de trabajo.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/P4/Ventilador",
@@ -281,7 +288,8 @@
     -2.8731
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "bolso-de-rescate",
@@ -321,7 +329,7 @@
    "id": "era-c1",
    "nombre": "ERA",
    "comp": "C1",
-   "usos": "",
+   "usos": "Protección respiratoria / Incendios estructurales y espacios confinados",
    "descripcion": "Permite al bombero respirar en ambientes con humo, gases tóxicos o poco oxígeno. Incluye máscara, válvula, arnés y bombona. Es clave en incendios estructurales y espacios confinados.",
    "video": "https://www.youtube.com/watch?v=l9PyRcfuwC4",
    "ruta": "CarroRotate/Herramientas/C1/ERA_Der",
@@ -332,7 +340,8 @@
     -0.4942
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "hacha-bomberil",
@@ -389,8 +398,8 @@
    "id": "bolsauniforme",
    "nombre": "Bolsa de uniforme",
    "comp": "C3",
-   "usos": "",
-   "descripcion": "",
+   "usos": "Transporte de EPP / Uniforme estructural",
+   "descripcion": "Bolso para guardar y trasladar el uniforme estructural y el equipo de protección personal del voluntario, manteniéndolo ordenado y protegido.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/C3/BolsaUniforme",
    "cam": "CarroRotate/Herramientas/C3/BolsaUniforme/uniforme",
@@ -399,14 +408,15 @@
     0.2533,
     -2.9031
    ],
-   "pendiente": true,
-   "proc": null
+   "pendiente": false,
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "aire-comprimido-c3",
    "nombre": "Cilindros de aire comprimido",
    "comp": "C3",
-   "usos": "",
+   "usos": "Recambio de ERA / Autonomía respiratoria",
    "descripcion": "Contienen aire respirable, no oxígeno puro, ya que este es altamente reactivo. Están fabricadas en fibra de carbono para reducir peso y facilitar el desplazamiento durante las emergencias.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/C3/AireComprimidoDer",
@@ -417,13 +427,14 @@
     -3.2158
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "generador-c4",
    "nombre": "Generador",
    "comp": "C4",
-   "usos": "",
+   "usos": "Energía portátil / Iluminación y equipos eléctricos",
    "descripcion": "Suministra energía eléctrica en zonas sin acceso a la red. Es esencial para operar luces, herramientas eléctricas y equipos de ventilación durante emergencias.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/C4/Generador",
@@ -434,14 +445,15 @@
     -4.3826
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "cajasizq",
    "nombre": "Cajas de herramientas",
    "comp": "C4",
-   "usos": "",
-   "descripcion": "",
+   "usos": "Herramientas manuales / Mantenimiento y apoyo en escena",
+   "descripcion": "Cajas con herramientas manuales básicas como llaves, alicates y destornilladores para ajustes rápidos, desconexiones y apoyo operativo en emergencias.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/C4/CajasIzq",
    "cam": "CarroRotate/Herramientas/C4/CajasIzq/cajasizq",
@@ -450,15 +462,16 @@
     0.4416,
     -4.4638
    ],
-   "pendiente": true,
-   "proc": null
+   "pendiente": false,
+   "proc": null,
+   "estado": "ejemplo"
   },
   {
    "id": "escala",
    "nombre": "Escalas",
    "comp": "T",
-   "usos": "",
-   "descripcion": "",
+   "usos": "Acceso en altura / Rescate y ventilación en techos",
+   "descripcion": "Escalas portátiles para acceder a niveles superiores, ingresar o evacuar por ventanas y alcanzar techumbres durante incendios estructurales y rescates.",
    "video": "",
    "ruta": "CarroRotate/Herramientas/Trasera/escala",
    "cam": "CarroRotate/Herramientas/Trasera/escala/escala",
@@ -468,7 +481,8 @@
     -4.5341
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "estado": "ejemplo"
   }
  ]
 }

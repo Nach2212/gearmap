@@ -10,7 +10,16 @@
   - **Gris/metal de origen en Unity (intencional, sin textura bitmap):** Carrete eléctrico (P2), Cilindros de aire comprimido (P2, C3), Escalas (Trasera). *Consultar si más adelante conviene agregar detalles/etiquetas de color (ej. franjas o manómetros en cilindros, cables amarillos/naranjos en carretes).*
   - **Objetos visibles sin ficha en `carro-q8.json`:** En P3 hay dos bolsos/cojines azules junto al generador, en P4 hay un carrete en la repisa superior, y en C1 hay una tabla espinal/rescate naranja junto al bolso. *Validar con el maquinista si deben agregarse como herramientas o son parte del mobiliario.*
 
+## Fase 2 — Fichas de herramientas y videos
+
+- **Textos de ejemplo por validar con la compañía (`"estado": "ejemplo"` en `public/carro-q8.json`):**
+  - 4 descripciones + usos nuevos: `Cono` (P1), `Bolsa de uniforme` (C3), `Cajas de herramientas` (C4), `Escalas` (Trasera).
+  - 10 fichas con `usos` agregados (descripción original intacta): `ERA` (P1 y C1), `Mochila OSI` (P1), `Carrete eléctrico` (P2), `Cilindros de aire comprimido` (P2 y C3), `Herramientas eléctricas` (P2), `Generador` (P3 y C4), `Ventilador` (P4).
+- **Videos propios:** La ficha soporta enlaces de YouTube y archivos locales (`.mp4`/`.webm`/`.mov` dentro de `public/video/`, por ejemplo `"video": "video/hacha.mp4"`). Actualmente solo las dos fichas de `ERA` tienen video.
+- **Fuentes públicas sugeridas para referencia (no incluidas en la app hasta aprobación de la compañía):**
+  - Canal oficial de Bomberos de Chile / Academia Nacional de Bomberos (ANB): https://www.youtube.com/@BomberosdeChileOFICIAL (buscar: *ERA*, *Escalas*, *Control de incendios*).
+  - Canal oficial de IFSTA: https://www.youtube.com/@ifstafpp y catálogo *Essentials of Fire Fighting* en https://www.ifsta.org (demostraciones de entrada forzada, escalas y ventilación).
+
 ## Próximas fases (por completar)
-- **Fase 2:** Redactar descripciones faltantes (`Cono`, `Bolsa de uniforme`, `Cajas de herramientas`, `Escalas`) y `usos` para las 21 herramientas, y proponer videos de referencia públicos.
 - **Fase 3:** Modo Misión (simulación "Entrada forzada" y "Búsqueda y rescate").
 - **Fase 4:** Prototipo de procedimiento interactivo 2D ("Búsqueda primaria").
