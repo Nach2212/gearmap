@@ -16,6 +16,11 @@
           "id": "veis",
           "titulo": "V.E.I.S. (búsqueda dirigida)",
           "subtitulo": "Ventilar, entrar, aislar, buscar"
+        },
+        {
+          "id": "busqueda-cuerda",
+          "titulo": "Búsqueda con cuerda en estructura extensa",
+          "subtitulo": "Equipo de 4 · Cuerda de 50 m"
         }
       ]
     },

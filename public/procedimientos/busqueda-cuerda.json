@@ -1,0 +1,193 @@
+{
+  "id": "busqueda-cuerda",
+  "titulo": "Búsqueda con cuerda",
+  "subtitulo": "Estructura extensa · equipo de 4",
+  "fuente": "ITOC-006",
+  "estado": "por-validar",
+  "tipo": "escena",
+  "video": null,
+  "plano": {
+    "viewBox": "0 0 340 380",
+    "fondo": [
+      { "x": 16, "y": 16, "w": 308, "h": 300, "fill": "rgba(255,255,255,0.035)" }
+    ],
+    "entrada": { "x": 228, "y": 362, "texto": "ACCESO GALPÓN" },
+    "muros": [
+      [16, 16, 324, 16],
+      [16, 16, 16, 316],
+      [324, 16, 324, 316],
+      [16, 316, 196, 316],
+      [260, 316, 324, 316],
+      [16, 148, 164, 148],
+      [164, 148, 164, 244]
+    ],
+    "etiquetas": [
+      { "texto": "Galpón · estructura extensa", "x": 170, "y": 42, "size": 14 },
+      { "texto": "Esquina interior", "x": 90, "y": 196, "size": 13 },
+      { "texto": "Exterior", "x": 92, "y": 344, "size": 13.5 }
+    ],
+    "elementos": {
+      "humo1": { "tipo": "humo", "x": 274, "y": 150, "escala": 1.3, "inicial": "activo" },
+      "humo2": { "tipo": "humo", "x": 112, "y": 82, "escala": 1.25, "inicial": "activo" },
+      "cuerda": {
+        "tipo": "cuerda",
+        "inicial": "oculto",
+        "tramos": {
+          "paso2": [[214, 332], [214, 256]],
+          "paso3": [[214, 332], [214, 172]],
+          "paso4": [[214, 332], [214, 136]],
+          "paso6": [[214, 332], [214, 104], [64, 104]],
+          "paso7": [[214, 332], [214, 290]]
+        },
+        "anclajes": {
+          "paso2": [[214, 332]],
+          "paso3": [[214, 332]],
+          "paso4": [[214, 332]],
+          "paso6": [[214, 332], [214, 104]],
+          "paso7": [[214, 332]]
+        }
+      },
+      "cintas": {
+        "tipo": "cintas",
+        "inicial": "oculto",
+        "tramos": {
+          "abiertos": [
+            [[214, 168], [180, 168]],
+            [[214, 198], [262, 198]]
+          ]
+        }
+      },
+      "silencio": { "tipo": "escucha", "x": 214, "y": 168, "inicial": "oculto" }
+    }
+  },
+  "actores": [
+    {
+      "id": "lider",
+      "numero": "L",
+      "nombre": "Líder",
+      "titulo": "Líder",
+      "color": "#b30d0a",
+      "equipo": "Cámara termal y cuerda de búsqueda (bolso con 50 m)"
+    },
+    {
+      "id": "b1",
+      "numero": "1",
+      "nombre": "Bom. 1",
+      "titulo": "Bombero 1",
+      "color": "#c4881b",
+      "equipo": "Halligan"
+    },
+    {
+      "id": "b2",
+      "numero": "2",
+      "nombre": "Bom. 2",
+      "titulo": "Bombero 2",
+      "color": "#3b82c4",
+      "equipo": "Hacha"
+    },
+    {
+      "id": "b3",
+      "numero": "3",
+      "nombre": "Bom. 3",
+      "titulo": "Bombero 3",
+      "color": "#4f9a65",
+      "equipo": "Bolso con ERA y herramientas de apoyo para entrada forzada"
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": "Equipo mínimo: 4 bomberos",
+      "texto": "Se requiere un equipo de 4 bomberos: Líder con cámara termal y cuerda de 50 m, Bombero 1 con Halligan, Bombero 2 con hacha y Bombero 3 con bolso ERA.",
+      "rutas": {
+        "lider": [[228, 332]],
+        "b1": [[242, 342]],
+        "b2": [[228, 350]],
+        "b3": [[244, 358]]
+      }
+    },
+    {
+      "titulo": "Anclar afuera",
+      "texto": "El líder ancla la cuerda a un punto firme en el exterior y avanza hacia adentro manteniéndola tensa en todo momento.",
+      "rutas": {
+        "lider": [[228, 332], [230, 256]],
+        "b1": [[242, 342], [232, 326]],
+        "b2": [[228, 350], [232, 340]],
+        "b3": [[244, 358], [232, 354]]
+      },
+      "elementos": {
+        "cuerda": "paso2"
+      }
+    },
+    {
+      "titulo": "Avanzar en hilera",
+      "texto": "Todos avanzan en hilera por el mismo lado de la cuerda, dejando al menos 1 metro de separación entre cada integrante.",
+      "rutas": {
+        "lider": [[230, 256], [232, 172]],
+        "b1": [[232, 326], [232, 200]],
+        "b2": [[232, 340], [232, 228]],
+        "b3": [[232, 354], [232, 256]]
+      },
+      "elementos": {
+        "cuerda": "paso3"
+      }
+    },
+    {
+      "titulo": "Buscar a ambos lados",
+      "texto": "Bomberos 1 y 2 se ponen a lados distintos sin soltar la cuerda. Para cubrir más área se abren con su cinta: mosquetón a la cuerda y otro extremo en la muñeca.",
+      "rutas": {
+        "lider": [[232, 172], [214, 136]],
+        "b1": [[232, 200], [180, 168]],
+        "b2": [[232, 228], [262, 198]],
+        "b3": [[232, 256], [232, 228]]
+      },
+      "elementos": {
+        "cuerda": "paso4",
+        "cintas": "abiertos"
+      }
+    },
+    {
+      "titulo": "Silencio",
+      "texto": "Cada cierto rato el equipo se detiene y guarda silencio absoluto para escuchar gritos, quejidos o golpes de posibles víctimas.",
+      "rutas": {
+        "lider": [[214, 136]],
+        "b1": [[180, 168]],
+        "b2": [[262, 198]],
+        "b3": [[232, 228]]
+      },
+      "elementos": {
+        "silencio": "activo"
+      }
+    },
+    {
+      "titulo": "Cambio de dirección",
+      "texto": "Al girar se hace un anclaje para que la cuerda no pierda tensión: puede ser humano (Bombero 2 o 3) o a una estructura fija o herramienta.",
+      "rutas": {
+        "lider": [[214, 136], [214, 92], [64, 92]],
+        "b1": [[180, 168], [202, 132], [202, 92], [104, 92]],
+        "b2": [[262, 198], [236, 152], [236, 92], [144, 92]],
+        "b3": [[232, 228], [226, 114]]
+      },
+      "elementos": {
+        "silencio": "oculto",
+        "cintas": "oculto",
+        "cuerda": "paso6"
+      }
+    },
+    {
+      "titulo": "Salir",
+      "texto": "Giran 180° y siguen la cuerda en orden inverso, buscando al salir. El líder sale último y la recoge; si entra otro equipo, queda tensa y anclada adentro.",
+      "rutas": {
+        "b3": [[226, 114], [236, 362]],
+        "b2": [[144, 92], [236, 92], [236, 348]],
+        "b1": [[104, 92], [228, 92], [228, 334]],
+        "lider": [[64, 92], [218, 92], [218, 326]]
+      },
+      "cambio": {
+        "en": 0.8,
+        "elementos": {
+          "cuerda": "paso7"
+        }
+      }
+    }
+  ]
+}

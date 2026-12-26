@@ -122,6 +122,12 @@ export function renderSimbolosDefs() {
       <path d="M-22 -20 A26 26 0 0 1 22 -20" fill="none" stroke="#f5c33b" stroke-width="2" stroke-dasharray="4 3"/>
       <circle cx="0" cy="-28" r="7" fill="none" stroke="#f5c33b" stroke-width="1.6"/>
     </g>
+    <g id="sym-escucha">
+      <circle cx="0" cy="0" r="18" fill="none" stroke="rgba(245,195,59,0.55)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle cx="0" cy="0" r="34" fill="none" stroke="rgba(245,195,59,0.38)" stroke-width="1.4" stroke-dasharray="5 5"/>
+      <circle cx="0" cy="0" r="52" fill="none" stroke="rgba(245,195,59,0.22)" stroke-width="1.2" stroke-dasharray="6 6"/>
+      <text y="68" text-anchor="middle" fill="#f5c33b" font-size="11.5" font-weight="700" font-family="Fira Sans, sans-serif">SILENCIO · ESCUCHAR</text>
+    </g>
   </defs>`;
 }
 
@@ -146,6 +152,7 @@ const SYMBOL_BY_TYPE = {
   'flujo-cortado': { activo: 'sym-flujo-cortado', visible: 'sym-flujo-cortado' },
   'camara-termal': { activo: 'sym-camara-termal', visible: 'sym-camara-termal' },
   gancho: { activo: 'sym-gancho-barrido', visible: 'sym-gancho-barrido' },
+  escucha: { activo: 'sym-escucha', visible: 'sym-escucha' },
   victima: { activo: 'sym-victima', visible: 'sym-victima' },
   anclaje: { activo: 'sym-anclaje', visible: 'sym-anclaje' },
   bomba: { activo: 'sym-carro-bomba', visible: 'sym-carro-bomba' },
@@ -173,6 +180,16 @@ export function renderElemento(id, def, estado) {
       `<polyline points="${ptsStr}" fill="none" stroke="${escAttr(def.color || '#f5c33b')}" stroke-width="${def.grosor || 2.5}" stroke-dasharray="${escAttr(def.dash || '5 3')}" stroke-linecap="round" stroke-linejoin="round"/>` +
       anclajes +
       `</g>`;
+  }
+
+  if (def.tipo === 'cintas') {
+    const pares = (def.tramos && def.tramos[key]) || [];
+    if (!pares.length) return '';
+    const svgPares = pares.map(([[x1, y1], [x2, y2]]) =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${escAttr(def.color || '#f5c33b')}" stroke-width="2" stroke-linecap="round"/>` +
+      `<circle cx="${x1}" cy="${y1}" r="3.5" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.6"/>`
+    ).join('');
+    return `<g data-el="${escAttr(id)}">${svgPares}</g>`;
   }
 
   const map = SYMBOL_BY_TYPE[def.tipo];
