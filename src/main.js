@@ -36,14 +36,16 @@ let procIndex = [];
 function renderProcList(items) {
   procIndex = items;
   $('listaProc').innerHTML = items.map((item) => {
-    const img = `<img loading="lazy" src="img/${esc(item.portada)}.webp" alt="${esc(item.titulo)}">`;
+    const cover = item.portada
+      ? `<img loading="lazy" src="img/${esc(item.portada)}.webp" alt="${esc(item.titulo)}">`
+      : `<span class="proc-cover" style="background-image:url(${esc(item.fondo || 'img/fondo-proc.webp')})"><span>${esc(item.titulo)}</span></span>`;
     if (Array.isArray(item.guias) && item.guias.length) {
-      return `<button type="button" class="proc-card press" data-proc-group="${esc(item.id)}">${img}</button>`;
+      return `<button type="button" class="proc-card press" data-proc-group="${esc(item.id)}">${cover}</button>`;
     }
     if (item.guia) {
-      return `<button type="button" class="proc-card press" data-proc-open="${esc(item.guia)}">${img}</button>`;
+      return `<button type="button" class="proc-card press" data-proc-open="${esc(item.guia)}">${cover}</button>`;
     }
-    return `<a class="proc-card press" href="${esc(item.pdf)}" target="_blank" rel="noopener">${img}</a>`;
+    return `<a class="proc-card press" href="${esc(item.pdf)}" target="_blank" rel="noopener">${cover}</a>`;
   }).join('');
 }
 loadProcIndex().then(renderProcList).catch(console.error);

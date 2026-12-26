@@ -33,6 +33,21 @@
       "guia": "incendios"
     },
     {
+      "id": "anb-07",
+      "titulo": "Ventilación",
+      "portada": null,
+      "fondo": "img/fondo-proc.webp",
+      "fuente": "ANB, Guía N° 7",
+      "pdf": null,
+      "guias": [
+        {
+          "id": "ventilacion-positiva",
+          "titulo": "Presión positiva",
+          "subtitulo": "Salida previa · Ventilador Q8 (P4)"
+        }
+      ]
+    },
+    {
       "id": "claves",
       "titulo": "Claves radiales",
       "portada": "p-clavesRadiales",

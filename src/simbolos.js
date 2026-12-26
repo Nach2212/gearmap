@@ -145,6 +145,24 @@ export function renderSimbolosDefs() {
     <g id="sym-rit">
       <rect x="-20" y="-11" width="40" height="22" rx="11" fill="#4f9a65" stroke="#ffffff" stroke-width="1.8"/>
     </g>
+    <g id="sym-ventilador-off">
+      <rect x="-15" y="-11" width="30" height="22" rx="4" fill="#2c3036" stroke="#cfd3d8" stroke-width="1.8"/>
+      <circle cx="0" cy="0" r="8" fill="#181a1d" stroke="#f5c33b" stroke-width="1.4"/>
+      <line x1="-5" y1="0" x2="5" y2="0" stroke="#cfd3d8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="0" y2="5" stroke="#cfd3d8" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="sym-ventilador-on">
+      <polygon points="0,-10 -24,-62 24,-62" fill="rgba(110,193,245,0.16)" stroke="rgba(110,193,245,0.5)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <rect x="-15" y="-11" width="30" height="22" rx="4" fill="#b30d0a" stroke="#f5c33b" stroke-width="2"/>
+      <circle cx="0" cy="0" r="8" fill="#181a1d" stroke="#6ec1f5" stroke-width="1.6"/>
+      <line x1="-5.5" y1="-3" x2="5.5" y2="3" stroke="#6ec1f5" stroke-width="2" stroke-linecap="round"/>
+      <line x1="-5.5" y1="3" x2="5.5" y2="-3" stroke="#6ec1f5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="sym-viento">
+      <line x1="0" y1="18" x2="0" y2="-10" stroke="#6ec1f5" stroke-width="2.4" stroke-linecap="round"/>
+      <polyline points="-6,-4 0,-12 6,-4" fill="none" stroke="#6ec1f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text y="32" text-anchor="middle" fill="#6ec1f5" font-size="11" font-weight="700" font-family="Fira Sans, sans-serif">Viento</text>
+    </g>
   </defs>`;
 }
 
@@ -176,10 +194,12 @@ const SYMBOL_BY_TYPE = {
   portaescala: { activo: 'sym-carro-portaescala', visible: 'sym-carro-portaescala' },
   q8: { activo: 'sym-q8', visible: 'sym-q8' },
   rit: { activo: 'sym-rit', visible: 'sym-rit' },
-  grifo: { activo: 'sym-grifo', visible: 'sym-grifo' }
+  grifo: { activo: 'sym-grifo', visible: 'sym-grifo' },
+  ventilador: { apagado: 'sym-ventilador-off', encendido: 'sym-ventilador-on', activo: 'sym-ventilador-on' },
+  viento: { activo: 'sym-viento', visible: 'sym-viento' }
 };
 
-export const CUSTOM_ELEMENT_TYPES = new Set(['cuerda', 'cintas', 'manguera', 'cota', 'sectores']);
+export const CUSTOM_ELEMENT_TYPES = new Set(['cuerda', 'cintas', 'manguera', 'cota', 'sectores', 'flujo-aire']);
 
 let cachedSymbolIds = null;
 export function getDefinedSymbolIds() {
@@ -213,6 +233,35 @@ export function renderElemento(id, def, estado) {
 
   if (def.tipo === 'humo' && key === 'disipando') {
     return `<g data-el="${escAttr(id)}" transform="translate(${def.x ?? 0},${def.y ?? 0}) scale(${def.escala ?? 1})"><g class="humo-disipa"><use href="#sym-humo"/></g></g>`;
+  }
+
+  if (def.tipo === 'humo' && key === 'disipando-arriba') {
+    return `<g data-el="${escAttr(id)}" transform="translate(${def.x ?? 0},${def.y ?? 0}) scale(${def.escala ?? 1})"><g class="humo-disipa-up"><use href="#sym-humo"/></g></g>`;
+  }
+
+  if (def.tipo === 'humo' && key === 'entrando') {
+    return `<g data-el="${escAttr(id)}" transform="translate(${def.x ?? 0},${def.y ?? 0}) scale(${def.escala ?? 1})"><g class="humo-entra"><use href="#sym-humo"/></g></g>`;
+  }
+
+  if (def.tipo === 'flujo-aire') {
+    if (key === 'salida') {
+      return `<g data-el="${escAttr(id)}">` +
+        `<polyline class="veis-stream" points="170,322 170,224 238,164 252,112 252,22" fill="none" stroke="#6ec1f5" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<polyline points="244,30 252,18 260,30" fill="none" stroke="#6ec1f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<polyline points="163,258 170,246 177,258" fill="none" stroke="#6ec1f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `</g>`;
+    }
+    if (key === 'sin-salida') {
+      return `<g data-el="${escAttr(id)}">` +
+        `<polyline class="veis-stream" points="170,322 170,210 106,164 90,104" fill="none" stroke="#e67e22" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<polyline class="veis-stream" points="170,226 68,226" fill="none" stroke="#e67e22" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<polyline points="82,112 90,100 98,112" fill="none" stroke="#e67e22" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<polyline points="78,218 66,226 78,234" fill="none" stroke="#e67e22" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<line x1="234" y1="54" x2="270" y2="30" stroke="#ff8a7a" stroke-width="2.8" stroke-linecap="round"/>` +
+        `<line x1="234" y1="30" x2="270" y2="54" stroke="#ff8a7a" stroke-width="2.8" stroke-linecap="round"/>` +
+        `</g>`;
+    }
+    return '';
   }
 
   if (def.tipo === 'cuerda') {

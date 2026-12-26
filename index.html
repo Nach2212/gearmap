@@ -141,6 +141,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .scroll .proc-card{display:block;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45);flex:none}
 .scroll .proc-card+.proc-card{margin-top:12px}
 .scroll .proc-card img{display:block;width:100%;height:auto}
+.scroll .proc-cover{position:relative;display:flex;align-items:flex-end;width:100%;aspect-ratio:820/365;padding:0 5.6% 6.8%;background:center 66%/cover no-repeat;text-align:left}
+.scroll .proc-cover::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(8,6,5,.72)}
+.scroll .proc-cover span{position:relative;z-index:1;font-family:'EB Garamond',serif;font-size:clamp(26px,8.2vw,36px);font-weight:600;color:#fff;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.65)}
 #procGrupo{position:absolute;z-index:8;top:0;right:0;bottom:0;left:0;display:none;place-items:center;background:rgba(0,0,0,.55);padding:20px}
 #procGrupo.on{display:grid}
 #procGrupo .box{width:100%;background:var(--dark);border-radius:20px;padding:22px 18px}
@@ -168,13 +171,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 #pvEquipo{flex:none;min-height:40px;display:flex;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:7px 11px;font-size:15px;line-height:1.28}
 #pvEquipo[hidden]{display:none}
 #pvVideo[hidden]{display:none}
-#procPlano{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.pv-stage{position:relative;flex:1;min-height:0;display:flex}
+#procPlano{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 #procPlano svg{width:100%;height:100%;display:block}
+.pv-alt{position:absolute;z-index:3;left:8px;bottom:8px;min-height:44px;padding:8px 13px;border-radius:12px;background:var(--wine);border:1.5px solid var(--gold);color:#fff;font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.pv-alt[aria-pressed=true]{background:var(--red)}
+.pv-alt[hidden]{display:none}
 @keyframes veisFlow{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
 #procPlano .veis-stream{animation:veisFlow .75s linear infinite}
 @keyframes humoSale{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(0,82px) scale(.85)}}
 #procPlano .humo-disipa{animation:humoSale 1.6s ease-out forwards}
-@media (prefers-reduced-motion:reduce){#procPlano .veis-stream{animation:none}#procPlano .humo-disipa{animation:none;opacity:0}}
+@keyframes humoSaleUp{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(0,-76px) scale(.85)}}
+@keyframes humoInvade{0%{opacity:0;transform:scale(.45)}100%{opacity:1;transform:scale(1.25)}}
+#procPlano .humo-disipa-up{animation:humoSaleUp 1.7s ease-out forwards}
+#procPlano .humo-entra{animation:humoInvade 1.3s ease-out forwards}
+@media (prefers-reduced-motion:reduce){#procPlano .veis-stream{animation:none}#procPlano .humo-disipa,#procPlano .humo-disipa-up{animation:none;opacity:0}#procPlano .humo-entra{animation:none;opacity:1}}
 #procPaso{flex:none;height:236px;display:flex;flex-direction:column;background:var(--dark);border-radius:18px;border-top:2px solid rgba(245,195,59,.45);padding:10px 14px 12px}
 @media (max-height:700px){#procPaso{height:226px}}
 #procPaso .pv-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:7px;flex:none}
@@ -310,7 +321,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   <div id="pvVideo" class="pv-video" hidden></div>
   <div id="pvActores" class="pv-actores" hidden></div>
   <div id="pvEquipo" class="pv-equipo" hidden></div>
-  <div id="procPlano"></div>
+  <div class="pv-stage">
+    <div id="procPlano"></div>
+    <button type="button" id="pvAlt" class="pv-alt press" hidden></button>
+  </div>
   <div id="procPaso">
     <div class="pv-bar"><i id="pvBar"></i></div>
     <div class="pv-meta"><span class="pv-num" id="pvNum">Paso 1/5</span><span class="pv-tec" id="pvTec"></span><a class="pv-pdf" id="pvPdf" href="#" target="_blank" rel="noopener">Ver PDF completo</a></div>

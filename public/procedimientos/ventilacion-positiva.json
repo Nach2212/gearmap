@@ -1,0 +1,158 @@
+{
+  "id": "ventilacion-positiva",
+  "titulo": "Presión positiva",
+  "subtitulo": "Ventilador Q8 (P4)",
+  "fuente": "ANB, Guía N° 7",
+  "estado": "por-validar",
+  "tipo": "escena",
+  "video": null,
+  "plano": {
+    "viewBox": "0 0 340 400",
+    "fondo": [
+      { "x": 24, "y": 42, "w": 292, "h": 244, "fill": "rgba(255,255,255,0.035)" },
+      { "x": 188, "y": 42, "w": 128, "h": 122, "fill": "rgba(217,56,30,0.09)" }
+    ],
+    "entrada": { "x": 170, "y": 298, "texto": "ENTRADA" },
+    "muros": [
+      [24, 42, 232, 42],
+      [272, 42, 316, 42],
+      [24, 42, 24, 286],
+      [316, 42, 316, 286],
+      [24, 286, 150, 286],
+      [190, 286, 316, 286],
+      [188, 42, 188, 164],
+      [24, 164, 88, 164],
+      [124, 164, 220, 164],
+      [256, 164, 316, 164],
+      [116, 164, 116, 208],
+      [116, 244, 116, 286]
+    ],
+    "etiquetas": [
+      { "texto": "Dormitorio 1", "x": 106, "y": 106, "size": 12.5 },
+      { "texto": "Fuego", "x": 222, "y": 82, "size": 12.5 },
+      { "texto": "Pieza 2", "x": 70, "y": 228, "size": 12.5 },
+      { "texto": "Living", "x": 244, "y": 236, "size": 14 }
+    ],
+    "zonas": {
+      "salida": { "x": 226, "y": 30, "w": 52, "h": 24, "rx": 4 },
+      "entrada_zona": { "x": 146, "y": 286, "w": 48, "h": 72, "rx": 6 }
+    },
+    "elementos": {
+      "fuego": { "tipo": "fuego", "x": 286, "y": 76, "escala": 1.1, "inicial": "activo" },
+      "humo_fuego": { "tipo": "humo", "x": 252, "y": 114, "escala": 1.35, "inicial": "activo" },
+      "humo_living": { "tipo": "humo", "x": 186, "y": 202, "escala": 1.3, "inicial": "activo" },
+      "humo_dorm1": { "tipo": "humo", "x": 86, "y": 118, "escala": 1.25, "inicial": "oculto" },
+      "humo_dorm2": { "tipo": "humo", "x": 68, "y": 226, "escala": 1.2, "inicial": "oculto" },
+      "salida_ventana": { "tipo": "ventana", "x": 252, "y": 42, "inicial": "intacta" },
+      "puerta_dorm1": { "tipo": "puerta", "x": 106, "y": 164, "inicial": "abierta" },
+      "puerta_dorm2": { "tipo": "puerta", "x": 116, "y": 226, "rot": 90, "inicial": "abierta" },
+      "linea_agua": { "tipo": "manguera", "color": "#4f8ed1", "grosor": 3, "puntos": [[30, 368], [86, 368], [134, 316]], "inicial": "oculto" },
+      "ventilador": { "tipo": "ventilador", "x": 170, "y": 342, "inicial": "oculto" },
+      "cota_vent": { "tipo": "cota", "x1": 206, "y1": 286, "x2": 206, "y2": 342, "dx": 42, "texto": "1,3 – 1,8 m", "inicial": "oculto" },
+      "viento": { "tipo": "viento", "x": 118, "y": 346, "inicial": "oculto" },
+      "flujo_aire": { "tipo": "flujo-aire", "inicial": "oculto" }
+    }
+  },
+  "actores": [
+    { "id": "b1", "numero": "1", "nombre": "Bombero 1", "color": "#b30d0a" },
+    { "id": "b2", "numero": "2", "nombre": "Bombero 2 (ataque)", "color": "#c4881b" }
+  ],
+  "pasos": [
+    {
+      "titulo": "Antes de ventilar",
+      "texto": "Lo ordena el comandante del incidente, coordinado con el equipo de ataque. Meter aire sin ataque coordinado acelera el fuego.",
+      "rutas": {
+        "b1": [[144, 364]],
+        "b2": [[128, 336]]
+      }
+    },
+    {
+      "titulo": "Línea de agua lista",
+      "texto": "Antes de iniciar la ventilación, debe haber una línea de agua cargada y lista en el exterior.",
+      "rutas": {
+        "b1": [[144, 364], [286, 364]],
+        "b2": [[128, 336], [134, 316]]
+      },
+      "elementos": {
+        "linea_agua": "activo"
+      }
+    },
+    {
+      "titulo": "Abrir la salida",
+      "texto": "Abre la salida lo más cerca posible del fuego y de tamaño equivalente a la entrada, siempre antes de encender el ventilador.",
+      "rutas": {
+        "b1": [[286, 364], [328, 364], [328, 22], [280, 22]],
+        "b2": [[134, 316]]
+      },
+      "cambio": {
+        "en": 0.78,
+        "elementos": {
+          "salida_ventana": "rota"
+        }
+      },
+      "resaltar": "salida"
+    },
+    {
+      "titulo": "Ubicar el ventilador",
+      "texto": "Ventilador del Q8 (P4) afuera de la entrada, a favor del viento, entre 1,3 y 1,8 m de la abertura.",
+      "rutas": {
+        "b1": [[280, 22], [328, 22], [328, 342], [194, 342]],
+        "b2": [[134, 316]]
+      },
+      "elementos": {
+        "ventilador": "apagado",
+        "cota_vent": "activo",
+        "viento": "activo"
+      },
+      "resaltar": "entrada_zona"
+    },
+    {
+      "titulo": "Cerrar las demás puertas",
+      "texto": "Cerrar las demás puertas interiores para guiar el flujo de aire directo hacia la salida.",
+      "rutas": {
+        "b1": [[194, 342]],
+        "b2": [[134, 316], [170, 316], [170, 226], [130, 226], [150, 180], [122, 180]]
+      },
+      "cambios": [
+        { "en": 0.55, "elementos": { "puerta_dorm2": "cerrada" } },
+        { "en": 0.85, "elementos": { "puerta_dorm1": "cerrada" } }
+      ]
+    },
+    {
+      "titulo": "Encender el ventilador",
+      "texto": "Al encender, el aire empuja humo y calor afuera despejando la casa. Se mantiene informado al comandante del incidente.",
+      "rutas": {
+        "b1": [[194, 342]],
+        "b2": [[122, 180], [170, 180], [170, 316], [134, 316]]
+      },
+      "elementos": {
+        "ventilador": "encendido",
+        "flujo_aire": "salida"
+      },
+      "cambio": {
+        "en": 0.25,
+        "elementos": {
+          "humo_fuego": "disipando-arriba",
+          "humo_living": "disipando-arriba"
+        }
+      },
+      "alternativa": {
+        "boton": "¿Y si no hay salida?",
+        "botonVolver": "Ver con salida abierta",
+        "titulo": "Sin salida abierta",
+        "texto": "Sin salida abierta o con puertas sin cerrar, el aire a presión reparte el humo y el calor hacia las demás piezas de la casa.",
+        "elementos": {
+          "salida_ventana": "intacta",
+          "puerta_dorm1": "abierta",
+          "puerta_dorm2": "abierta",
+          "ventilador": "encendido",
+          "flujo_aire": "sin-salida",
+          "humo_fuego": "activo",
+          "humo_living": "activo",
+          "humo_dorm1": "entrando",
+          "humo_dorm2": "entrando"
+        }
+      }
+    }
+  ]
+}

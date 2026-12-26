@@ -247,7 +247,7 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
 
   function renderPlan() {
     if (!active) return;
-    const { proc, stepIdx, hand } = active;
+    const { proc, stepIdx, hand, altOn } = active;
     const { plano, pasos } = proc;
     const step = pasos[stepIdx];
     const actors = getActors(proc);
@@ -262,9 +262,15 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
       .map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cfd3d8" stroke-width="3" stroke-linecap="square"/>`)
       .join('');
 
-    const cambios = stepCambios(step);
+    const useAlt = Boolean(altOn && step.alternativa);
+    const cambios = useAlt ? [] : stepCambios(step);
     const hasCambio = cambios.length > 0;
-    const statesStart = resolveElementStates(plano, pasos, stepIdx, !hasCambio || reduce ? 1 : 0);
+    const statesStart = resolveElementStates(plano, pasos, stepIdx, useAlt ? 0 : (!hasCambio || reduce ? 1 : 0));
+    if (useAlt && step.alternativa.elementos) {
+      for (const [id, st] of Object.entries(step.alternativa.elementos)) {
+        statesStart[id] = st;
+      }
+    }
     const elemsSvg = `<g id="procElems">${renderElementosMap(plano, statesStart)}</g>`;
 
     const resaltarSvg = renderResaltar(plano, step.resaltar);
@@ -394,9 +400,10 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
 
   function renderStep() {
     if (!active) return;
-    const { proc, stepIdx, hand, pdfUrl } = active;
+    const { proc, stepIdx, hand, pdfUrl, altOn } = active;
     const step = proc.pasos[stepIdx];
     const total = proc.pasos.length;
+    const useAlt = Boolean(altOn && step.alternativa);
 
     $('pvTit').textContent = proc.titulo;
 
@@ -427,6 +434,20 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     $('pvHandDer').setAttribute('aria-pressed', String(hand === 'der'));
     $('pvHandIzq').setAttribute('aria-pressed', String(hand === 'izq'));
 
+    const altBtn = $('pvAlt');
+    if (altBtn) {
+      if (step.alternativa) {
+        altBtn.hidden = false;
+        altBtn.textContent = useAlt
+          ? (step.alternativa.botonVolver || 'Ver procedimiento correcto')
+          : step.alternativa.boton;
+        altBtn.setAttribute('aria-pressed', String(useAlt));
+      } else {
+        altBtn.hidden = true;
+        altBtn.textContent = '';
+      }
+    }
+
     $('pvBar').style.width = `${((stepIdx + 1) / total) * 100}%`;
     $('pvNum').textContent = `Paso ${stepIdx + 1}/${total}`;
     const tecEl = $('pvTec');
@@ -434,8 +455,8 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
       tecEl.textContent = step.tecnica || '';
       tecEl.style.display = step.tecnica ? '' : 'none';
     }
-    $('pvPasoTit').textContent = step.titulo;
-    $('pvTxt').textContent = step.texto;
+    $('pvPasoTit').textContent = useAlt ? (step.alternativa.titulo || step.titulo) : step.titulo;
+    $('pvTxt').textContent = useAlt ? step.alternativa.texto : step.texto;
     $('pvPrev').disabled = stepIdx === 0;
     $('pvNext').textContent = stepIdx === total - 1 ? 'Reiniciar' : 'Siguiente';
 
@@ -473,9 +494,19 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     });
   }
 
+  const altBtnEl = $('pvAlt');
+  if (altBtnEl) {
+    altBtnEl.onclick = () => {
+      if (!active || !active.proc.pasos[active.stepIdx]?.alternativa) return;
+      active.altOn = !active.altOn;
+      renderStep();
+    };
+  }
+
   $('pvPrev').onclick = () => {
     if (!active || active.stepIdx === 0) return;
     active.stepIdx--;
+    active.altOn = false;
     renderStep();
   };
 
@@ -491,6 +522,7 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     if (!active) return;
     const total = active.proc.pasos.length;
     active.stepIdx = active.stepIdx >= total - 1 ? 0 : active.stepIdx + 1;
+    active.altOn = false;
     renderStep();
   };
 
@@ -498,6 +530,7 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     if (!active || active.hand === 'der') return;
     active.hand = 'der';
     active.stepIdx = 0;
+    active.altOn = false;
     renderStep();
   };
 
@@ -505,6 +538,7 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     if (!active || active.hand === 'izq') return;
     active.hand = 'izq';
     active.stepIdx = 0;
+    active.altOn = false;
     renderStep();
   };
 
@@ -525,7 +559,8 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
         hand: 'der',
         animId: null,
         pdfUrl: findPdfForProc(index, proc.id),
-        actorSel: null
+        actorSel: null,
+        altOn: false
       };
       renderStep();
     } finally {
