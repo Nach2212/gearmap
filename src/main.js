@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { createMissionController } from './mision.js';
-import { createProcViewer } from './procedimiento-visor.js';
+import { createProcViewer, loadProcIndex } from './procedimiento-visor.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -32,16 +32,21 @@ const PROCS = [
 ];
 const PROC = Object.fromEntries(PROCS.map((p) => [p.id, p]));
 
-$('listaProc').innerHTML =
-  '<button type="button" class="proc-int press" data-proc-int="busqueda-primaria">' +
-  '<div><div class="pi-k">Guía interactiva · Contenido de ejemplo</div>' +
-  '<div class="pi-t">Búsqueda primaria</div>' +
-  '<div class="pi-s">Recorrido paso a paso orientado por muro</div></div>' +
-  '<span class="pi-go">Abrir</span>' +
-  '</button>' +
-  PROCS.map(
-    (p) => `<a class="press" href="${esc(p.u)}" target="_blank" rel="noopener"><img loading="lazy" src="img/${p.img}.webp" alt="${esc(p.t)}"></a>`
-  ).join('');
+let procIndex = [];
+function renderProcList(items) {
+  procIndex = items;
+  $('listaProc').innerHTML = items.map((item) => {
+    const img = `<img loading="lazy" src="img/${esc(item.portada)}.webp" alt="${esc(item.titulo)}">`;
+    if (Array.isArray(item.guias) && item.guias.length) {
+      return `<button type="button" class="proc-card press" data-proc-group="${esc(item.id)}">${img}</button>`;
+    }
+    if (item.guia) {
+      return `<button type="button" class="proc-card press" data-proc-open="${esc(item.guia)}">${img}</button>`;
+    }
+    return `<a class="proc-card press" href="${esc(item.pdf)}" target="_blank" rel="noopener">${img}</a>`;
+  }).join('');
+}
+loadProcIndex().then(renderProcList).catch(console.error);
 
 $('listaIfsta').innerHTML = [
   ['tomo1', 'Tomo I', '1EGxmU4fNjXhXNEvmTM5EmS26UpFWoRH6'],
@@ -85,17 +90,47 @@ const procViewer = createProcViewer({
   $,
   esc,
   reduce,
-  procLinks: PROC,
   onBack: () => {
     if (history.length > 1 && location.hash === '#procVisor') history.back();
     else go('procedimientos');
   }
 });
 
-$('listaProc').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-proc-int]');
+function openProcGroup(group) {
+  $('pgTit').textContent = group.titulo;
+  $('pgList').innerHTML = (group.guias || []).map(
+    (g) => `<button type="button" class="pg-opt press" data-proc-open="${esc(g.id)}"><b>${esc(g.titulo)}</b>${g.subtitulo ? `<small>${esc(g.subtitulo)}</small>` : ''}</button>`
+  ).join('');
+  $('procGrupo').classList.add('on');
+}
+
+function closeProcGroup() {
+  $('procGrupo').classList.remove('on');
+}
+
+$('pgCerrar').addEventListener('click', closeProcGroup);
+$('procGrupo').addEventListener('click', (e) => {
+  if (e.target === $('procGrupo')) {
+    closeProcGroup();
+    return;
+  }
+  const b = e.target.closest('[data-proc-open]');
   if (!b) return;
-  procViewer.open(b.dataset.procInt).catch(console.error);
+  closeProcGroup();
+  procViewer.open(b.dataset.procOpen).catch(console.error);
+  go('procVisor');
+});
+
+$('listaProc').addEventListener('click', (e) => {
+  const grpBtn = e.target.closest('[data-proc-group]');
+  if (grpBtn) {
+    const grp = procIndex.find((item) => item.id === grpBtn.dataset.procGroup);
+    if (grp) openProcGroup(grp);
+    return;
+  }
+  const b = e.target.closest('[data-proc-open]');
+  if (!b) return;
+  procViewer.open(b.dataset.procOpen).catch(console.error);
   go('procVisor');
 });
 
@@ -112,7 +147,7 @@ function show(name) {
     leaveCarro();
   }
   if (name === 'procVisor' && was !== 'procVisor') {
-    procViewer.open('busqueda-primaria').catch(console.error);
+    procViewer.ensureOpen('busqueda-primaria').catch(console.error);
   } else if (was === 'procVisor' && name !== 'procVisor') {
     procViewer.stopAnim();
   }

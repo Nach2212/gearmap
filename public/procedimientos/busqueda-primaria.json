@@ -1,0 +1,113 @@
+{
+  "id": "busqueda-primaria",
+  "titulo": "Búsqueda primaria convencional",
+  "subtitulo": "Búsqueda rápida en pareja",
+  "fuente": "ITOC-006",
+  "estado": "por-validar",
+  "tipo": "escena",
+  "video": null,
+  "plano": {
+    "viewBox": "0 0 340 264",
+    "fondo": [
+      { "x": 24, "y": 24, "w": 292, "h": 202 }
+    ],
+    "entrada": { "x": 170, "y": 248, "texto": "ENTRADA" },
+    "muros": [
+      [24, 24, 316, 24],
+      [24, 24, 24, 226],
+      [316, 24, 316, 226],
+      [24, 226, 152, 226],
+      [188, 226, 316, 226],
+      [120, 24, 120, 122],
+      [218, 24, 218, 122],
+      [24, 122, 80, 122],
+      [112, 122, 154, 122],
+      [186, 122, 228, 122],
+      [260, 122, 316, 122]
+    ],
+    "etiquetas": [
+      { "texto": "Dormitorio 1", "x": 72, "y": 74 },
+      { "texto": "Dormitorio 2", "x": 169, "y": 74 },
+      { "texto": "Cocina", "x": 267, "y": 74 },
+      { "texto": "Living", "x": 170, "y": 178 }
+    ],
+    "zonas": {
+      "afectada": { "x": 218, "y": 24, "w": 98, "h": 98 }
+    },
+    "elementos": {
+      "humo_cocina": { "tipo": "humo", "x": 267, "y": 54, "inicial": "activo" },
+      "fuego_cocina": { "tipo": "fuego", "x": 292, "y": 46, "inicial": "activo" }
+    }
+  },
+  "actores": [
+    { "id": "b1", "numero": "1", "nombre": "Bombero 1", "color": "#b30d0a" },
+    { "id": "b2", "numero": "2", "nombre": "Bombero 2", "color": "#c4881b" }
+  ],
+  "pasos": [
+    {
+      "titulo": "Búsqueda en pareja",
+      "texto": "Es una búsqueda rápida entre dos o más bomberos. Avanzan juntos: el segundo sigue al primero.",
+      "rutas": {
+        "b1": [[178, 254], [178, 238]],
+        "b2": [[178, 260], [178, 254]]
+      },
+      "rutasIzq": {
+        "b1": [[162, 254], [162, 238]],
+        "b2": [[162, 260], [162, 254]]
+      }
+    },
+    {
+      "titulo": "Orden de prioridad",
+      "texto": "Primero los espacios más afectados por fuego o humo, luego posibles refugios y al final las zonas de bajo riesgo.",
+      "rutas": {
+        "b1": [[178, 238]],
+        "b2": [[178, 254]]
+      },
+      "rutasIzq": {
+        "b1": [[162, 238]],
+        "b2": [[162, 254]]
+      },
+      "resaltar": "afectada"
+    },
+    {
+      "titulo": "Antes de entrar",
+      "texto": "Evaluar estructura, fase del incendio y entrar con personal entrenado. Si hay duda, actuar como si hubiera víctimas.",
+      "rutas": {
+        "b1": [[178, 238], [178, 212], [240, 212]],
+        "b2": [[178, 254], [178, 212], [218, 212]]
+      },
+      "rutasIzq": {
+        "b1": [[162, 238], [162, 212], [100, 212]],
+        "b2": [[162, 254], [162, 212], [122, 212]]
+      }
+    },
+    {
+      "titulo": "Eje sin soltar",
+      "texto": "Se usa un eje que no se suelta: se entra por la izquierda y se sale por la derecha, o al revés, para revisar toda la zona.",
+      "rutas": {
+        "b1": [[240, 212], [302, 212], [302, 136], [246, 136], [246, 108], [302, 108], [302, 38], [232, 38], [232, 136], [176, 136], [176, 108], [204, 108], [204, 38], [134, 38], [134, 108], [164, 108], [164, 136], [102, 136], [102, 108], [106, 108], [106, 38], [38, 38], [38, 108], [90, 108], [90, 136], [38, 136], [38, 212]],
+        "b2": [[218, 212], [240, 212], [302, 212], [302, 136], [246, 136], [246, 108], [302, 108], [302, 38], [232, 38], [232, 136], [176, 136], [176, 108], [204, 108], [204, 38], [134, 38], [134, 108], [164, 108], [164, 136], [102, 136], [102, 108], [106, 108], [106, 38], [38, 38], [38, 108], [90, 108], [90, 136], [38, 136], [38, 190]]
+      },
+      "rutasIzq": {
+        "b1": [[100, 212], [38, 212], [38, 136], [90, 136], [90, 108], [38, 108], [38, 38], [106, 38], [106, 136], [164, 136], [164, 108], [134, 108], [134, 38], [204, 38], [204, 108], [176, 108], [176, 136], [234, 136], [234, 108], [232, 108], [232, 38], [302, 38], [302, 108], [248, 108], [248, 136], [302, 136], [302, 212]],
+        "b2": [[122, 212], [100, 212], [38, 212], [38, 136], [90, 136], [90, 108], [38, 108], [38, 38], [106, 38], [106, 136], [164, 136], [164, 108], [134, 108], [134, 38], [204, 38], [204, 108], [176, 108], [176, 136], [234, 136], [234, 108], [232, 108], [232, 38], [302, 38], [302, 108], [248, 108], [248, 136], [302, 136], [302, 190]]
+      }
+    },
+    {
+      "titulo": "Cierre y búsqueda secundaria",
+      "texto": "La búsqueda secundaria se hace después de extinguir y ventilar, más lenta y minuciosa, idealmente con otro grupo.",
+      "rutas": {
+        "b1": [[38, 212], [162, 212], [162, 254]],
+        "b2": [[38, 190], [38, 212], [162, 212], [162, 236]]
+      },
+      "rutasIzq": {
+        "b1": [[302, 212], [178, 212], [178, 254]],
+        "b2": [[302, 190], [302, 212], [178, 212], [178, 236]]
+      },
+      "elementos": {
+        "fuego_cocina": "oculto",
+        "humo_cocina": "oculto"
+      }
+    }
+  ]
+}

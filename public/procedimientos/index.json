@@ -1,0 +1,74 @@
+{
+  "procedimientos": [
+    {
+      "id": "itoc-006",
+      "titulo": "Búsqueda y rescate",
+      "portada": "p-busqueda",
+      "fuente": "ITOC-006",
+      "pdf": "https://drive.google.com/file/d/1GMPrH8IzS1s3V2CGwpQGJqJ_O934Pi_L/view",
+      "guias": [
+        {
+          "id": "busqueda-primaria",
+          "titulo": "Búsqueda primaria convencional",
+          "subtitulo": "Búsqueda rápida en pareja · Eje por muro"
+        }
+      ]
+    },
+    {
+      "id": "poc-006",
+      "titulo": "Incendios estructurales",
+      "portada": "p-incendios",
+      "fuente": "POC-008",
+      "pdf": "https://drive.google.com/file/d/1Mee6Ca4bRwz6OBxxnFVVrDn_bInO4z8G/view",
+      "guia": null
+    },
+    {
+      "id": "claves",
+      "titulo": "Claves radiales",
+      "portada": "p-clavesRadiales",
+      "fuente": null,
+      "pdf": "https://drive.google.com/file/d/17PR4tlA6Y7n123XEXXOKkcjbbAfemuiY/view",
+      "guia": null
+    },
+    {
+      "id": "poc-002",
+      "titulo": "Mando y control de incidentes",
+      "portada": "p-mandoYcontrol",
+      "fuente": "POC-002",
+      "pdf": "https://drive.google.com/file/d/1IADF_YT85RepVanIuV5kK02r9mwzFiOn/view",
+      "guia": null
+    },
+    {
+      "id": "poc-003",
+      "titulo": "Comunicaciones en emergencia",
+      "portada": "p-comunicaciones",
+      "fuente": "POC-003",
+      "pdf": "https://drive.google.com/file/d/1MQQiTWL02IEdj8iKnWeusGYeTwgFOjX1/view",
+      "guia": null
+    },
+    {
+      "id": "poc-004",
+      "titulo": "Puesto de comando",
+      "portada": "p-puestoComando",
+      "fuente": "POC-004",
+      "pdf": "https://drive.google.com/file/d/1aCLZUtAdOzbo5-MaszsimeuKg1MKz04M/view",
+      "guia": null
+    },
+    {
+      "id": "poc-005",
+      "titulo": "Evaluación de incidentes",
+      "portada": "p-evaluacion",
+      "fuente": "POC-005",
+      "pdf": "https://drive.google.com/file/d/1mheFU1kWnvGEQA2YJK78ka02HMGq-FdD/view",
+      "guia": null
+    },
+    {
+      "id": "poc-012",
+      "titulo": "Oficial de seguridad",
+      "portada": "p-oficialSeguridad",
+      "fuente": "POC-012",
+      "pdf": "https://drive.google.com/file/d/1NBZsdu7Ne0lI7cblnobpjafi_wuKN3kV/view",
+      "guia": null
+    }
+  ]
+}
