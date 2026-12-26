@@ -122,7 +122,7 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     return [{ id: 'b1', numero: '1', nombre: 'Bombero 1', color: '#b30d0a' }];
   }
 
-  function resolveElementStates(plano, pasos, stepIdx) {
+  function resolveElementStates(plano, pasos, stepIdx, includeCurrentCambio = true) {
     const states = {};
     const defs = plano.elementos || {};
     for (const [id, def] of Object.entries(defs)) {
@@ -130,12 +130,23 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     }
     for (let i = 0; i <= stepIdx; i++) {
       const overrides = pasos[i]?.elementos;
-      if (!overrides) continue;
-      for (const [id, st] of Object.entries(overrides)) {
-        states[id] = st;
+      if (overrides) {
+        for (const [id, st] of Object.entries(overrides)) states[id] = st;
+      }
+      if (i < stepIdx || includeCurrentCambio) {
+        const cambio = pasos[i]?.cambio?.elementos;
+        if (cambio) {
+          for (const [id, st] of Object.entries(cambio)) states[id] = st;
+        }
       }
     }
     return states;
+  }
+
+  function renderElementosMap(plano, states) {
+    return Object.entries(plano.elementos || {})
+      .map(([id, def]) => renderElemento(id, def, states[id]))
+      .join('');
   }
 
   function renderFondo(fondo) {
@@ -240,10 +251,9 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
       .map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cfd3d8" stroke-width="3" stroke-linecap="square"/>`)
       .join('');
 
-    const states = resolveElementStates(plano, pasos, stepIdx);
-    const elemsSvg = Object.entries(plano.elementos || {})
-      .map(([id, def]) => renderElemento(id, def, states[id]))
-      .join('');
+    const hasCambio = Boolean(step.cambio && step.cambio.elementos);
+    const statesStart = resolveElementStates(plano, pasos, stepIdx, !hasCambio || reduce);
+    const elemsSvg = `<g id="procElems">${renderElementosMap(plano, statesStart)}</g>`;
 
     const resaltarSvg = renderResaltar(plano, step.resaltar);
 
@@ -316,7 +326,7 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
 
     const maxLen = animated.reduce((m, t) => Math.max(m, t.len), 0);
 
-    if (reduce || maxLen === 0) {
+    if (reduce || (maxLen === 0 && !hasCambio)) {
       for (const t of animated) {
         if (!t.curRoute.length) continue;
         const end = t.curRoute[t.curRoute.length - 1];
@@ -326,8 +336,14 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
       return;
     }
 
+    const afterElemsHtml = hasCambio
+      ? renderElementosMap(plano, resolveElementStates(plano, pasos, stepIdx, true))
+      : '';
+    let cambioApplied = !hasCambio;
+    const cambioAt = step.cambio?.en ?? 0.75;
     const t0 = performance.now();
-    const dur = Math.min(3200, Math.max(500, maxLen * 3.2));
+    const minDur = hasCambio ? 2100 : 550;
+    const dur = Math.min(4800, Math.max(minDur, maxLen * 3.4));
     function frame(now) {
       if (!active) return;
       const raw = Math.min(1, (now - t0) / dur);
@@ -338,6 +354,11 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
         const partial = partialPolyline(t.curRoute, ease);
         if (t.pathEl) t.pathEl.setAttribute('points', ptsToStr(partial));
         if (t.dotEl) t.dotEl.setAttribute('transform', `translate(${pos[0].toFixed(1)},${pos[1].toFixed(1)})`);
+      }
+      if (!cambioApplied && raw >= cambioAt) {
+        cambioApplied = true;
+        const elGroup = $('procElems');
+        if (elGroup) elGroup.innerHTML = afterElemsHtml;
       }
       if (raw < 1) active.animId = requestAnimationFrame(frame);
       else active.animId = null;

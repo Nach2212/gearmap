@@ -11,6 +11,11 @@
           "id": "busqueda-primaria",
           "titulo": "Búsqueda primaria convencional",
           "subtitulo": "Búsqueda rápida en pareja · Eje por muro"
+        },
+        {
+          "id": "veis",
+          "titulo": "V.E.I.S. (búsqueda dirigida)",
+          "subtitulo": "Ventilar, entrar, aislar, buscar"
         }
       ]
     },
