@@ -1,4 +1,4 @@
-import { renderSimbolosDefs, renderElemento } from './simbolos.js';
+import { renderSimbolosDefs, renderElemento, resolveSymbolId } from './simbolos.js';
 
 let indexCache = null;
 const procCache = new Map();
@@ -309,9 +309,10 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
       const hit = actor.equipo ? `<circle r="22" fill="transparent" style="cursor:pointer" data-actor="${esc(actor.id)}"/>` : '';
       const attrs = `id="procDot-${esc(actor.id)}" transform="translate(${startPt[0]},${startPt[1]})"${actor.equipo ? ` data-actor="${esc(actor.id)}" style="cursor:pointer"` : ''}`;
       if (actor.simbolo) {
-        return `<g ${attrs}>` +
-          `<use href="#sym-${esc(actor.simbolo)}"${actor.rot ? ` transform="rotate(${actor.rot})"` : ''}/>` +
-          label +
+        const symId = resolveSymbolId(actor.simbolo) || `sym-${actor.simbolo}`;
+        return `<g ${attrs} style="color:${esc(color)}">` +
+          `<use href="#${esc(symId)}"${actor.rot ? ` transform="rotate(${actor.rot})"` : ''}/>` +
+          (actor.numero ? `<text y="0.5" text-anchor="middle" dominant-baseline="central" fill="#ffffff" stroke="rgba(0,0,0,0.65)" stroke-width="2" paint-order="stroke" font-size="8.5" font-weight="700" font-family="Fira Sans, sans-serif">${esc(actor.numero)}</text>` : '') +
           hit +
           `</g>`;
       }

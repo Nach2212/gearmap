@@ -67,9 +67,9 @@ export function renderSimbolosDefs() {
       <circle cx="0" cy="0" r="2" fill="#f5c33b"/>
     </g>
     <g id="sym-carro-bomba">
-      <rect x="-24" y="-10" width="48" height="20" rx="3" fill="#b30d0a" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-24" y="-10" width="48" height="20" rx="3" fill="currentColor" stroke="#ffffff" stroke-width="1.5"/>
       <rect x="11" y="-8" width="9" height="16" rx="1.5" fill="#d9e2ec"/>
-      <rect x="-20" y="-7" width="26" height="14" rx="1" fill="#8e0d03"/>
+      <rect x="-20" y="-7" width="26" height="14" rx="1" fill="rgba(0,0,0,0.28)"/>
       <line x1="-14" y1="-7" x2="-14" y2="7" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
       <line x1="-6" y1="-7" x2="-6" y2="7" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
     </g>
@@ -125,8 +125,9 @@ export function renderSimbolosDefs() {
     <g id="sym-escucha">
       <circle cx="0" cy="0" r="18" fill="none" stroke="rgba(245,195,59,0.55)" stroke-width="1.5" stroke-dasharray="4 4"/>
       <circle cx="0" cy="0" r="34" fill="none" stroke="rgba(245,195,59,0.38)" stroke-width="1.4" stroke-dasharray="5 5"/>
-      <circle cx="0" cy="0" r="52" fill="none" stroke="rgba(245,195,59,0.22)" stroke-width="1.2" stroke-dasharray="6 6"/>
-      <text y="68" text-anchor="middle" fill="#f5c33b" font-size="11.5" font-weight="700" font-family="Fira Sans, sans-serif">SILENCIO · ESCUCHAR</text>
+      <circle cx="0" cy="0" r="50" fill="none" stroke="rgba(245,195,59,0.22)" stroke-width="1.2" stroke-dasharray="6 6"/>
+      <rect x="-74" y="-96" width="148" height="22" rx="6" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.4"/>
+      <text y="-81" text-anchor="middle" fill="#f5c33b" font-size="11.5" font-weight="700" font-family="Fira Sans, sans-serif">SILENCIO · ESCUCHAR</text>
     </g>
     <g id="sym-q8">
       <line x1="-22" y1="-15" x2="-22" y2="15" stroke="#f5c33b" stroke-width="2" stroke-linecap="round"/>
@@ -178,6 +179,33 @@ const SYMBOL_BY_TYPE = {
   grifo: { activo: 'sym-grifo', visible: 'sym-grifo' }
 };
 
+export const CUSTOM_ELEMENT_TYPES = new Set(['cuerda', 'cintas', 'manguera', 'cota', 'sectores']);
+
+let cachedSymbolIds = null;
+export function getDefinedSymbolIds() {
+  if (cachedSymbolIds) return cachedSymbolIds;
+  const ids = new Set();
+  const defs = renderSimbolosDefs();
+  for (const m of defs.matchAll(/id="(sym-[^"]+)"/g)) {
+    ids.add(m[1]);
+  }
+  cachedSymbolIds = ids;
+  return ids;
+}
+
+export function resolveSymbolId(tipoOrId, estado = 'activo') {
+  if (!tipoOrId) return null;
+  const map = SYMBOL_BY_TYPE[tipoOrId];
+  if (map) {
+    return map[estado] || map.activo || null;
+  }
+  const defs = getDefinedSymbolIds();
+  if (defs.has(tipoOrId)) return tipoOrId;
+  const withPrefix = `sym-${tipoOrId}`;
+  if (defs.has(withPrefix)) return withPrefix;
+  return null;
+}
+
 export function renderElemento(id, def, estado) {
   if (!def || !estado || estado === 'oculto' || estado === false) return '';
 
@@ -219,40 +247,47 @@ export function renderElemento(id, def, estado) {
 
   if (def.tipo === 'cota') {
     const { x1, y1, x2, y2, texto } = def;
-    const mx = (x1 + x2) / 2;
-    const my = (y1 + y2) / 2;
+    const label = texto || '15 m';
+    const horiz = Math.abs(x2 - x1) >= Math.abs(y2 - y1);
+    const mx = (x1 + x2) / 2 + (def.dx || 0);
+    const my = (y1 + y2) / 2 + (def.dy || 0);
+    const pw = def.ancho || Math.max(38, label.length * 7.2 + 12);
     const color = def.color || '#f5c33b';
+    const ticks = horiz
+      ? `<line x1="${x1}" y1="${y1 - 5}" x2="${x1}" y2="${y1 + 5}" stroke="${escAttr(color)}" stroke-width="1.8"/>` +
+        `<line x1="${x2}" y1="${y2 - 5}" x2="${x2}" y2="${y2 + 5}" stroke="${escAttr(color)}" stroke-width="1.8"/>`
+      : `<line x1="${x1 - 5}" y1="${y1}" x2="${x1 + 5}" y2="${y1}" stroke="${escAttr(color)}" stroke-width="1.8"/>` +
+        `<line x1="${x2 - 5}" y1="${y2}" x2="${x2 + 5}" y2="${y2}" stroke="${escAttr(color)}" stroke-width="1.8"/>`;
     return `<g data-el="${escAttr(id)}">` +
       `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${escAttr(color)}" stroke-width="1.6" stroke-dasharray="3 3"/>` +
-      `<line x1="${x1}" y1="${y1 - 5}" x2="${x1}" y2="${y1 + 5}" stroke="${escAttr(color)}" stroke-width="1.8"/>` +
-      `<line x1="${x2}" y1="${y2 - 5}" x2="${x2}" y2="${y2 + 5}" stroke="${escAttr(color)}" stroke-width="1.8"/>` +
-      `<rect x="${mx - 19}" y="${my - 10}" width="38" height="17" rx="4" fill="#0d0e10"/>` +
-      `<text x="${mx}" y="${my + 2.5}" text-anchor="middle" fill="${escAttr(color)}" font-size="11.5" font-weight="700" font-family="Fira Sans, sans-serif">${escAttr(texto || '15 m')}</text>` +
+      ticks +
+      `<rect x="${mx - pw / 2}" y="${my - 9}" width="${pw}" height="18" rx="4" fill="#0d0e10"/>` +
+      `<text x="${mx}" y="${my + 3.5}" text-anchor="middle" fill="${escAttr(color)}" font-size="11.5" font-weight="700" font-family="Fira Sans, sans-serif">${escAttr(label)}</text>` +
       `</g>`;
   }
 
   if (def.tipo === 'sectores') {
     if (def.modo === 'exterior') {
       return `<g data-el="${escAttr(id)}" font-family="Fira Sans, sans-serif" font-weight="700" font-size="11" text-anchor="middle">` +
-        `<rect x="142" y="166" width="60" height="20" rx="5" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.4"/><text x="172" y="180" fill="#f5c33b">Lado 1</text>` +
-        `<rect x="52" y="98" width="58" height="20" rx="5" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.4"/><text x="81" y="112" fill="#f5c33b">Lado 2</text>` +
-        `<rect x="142" y="30" width="60" height="20" rx="5" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.4"/><text x="172" y="44" fill="#f5c33b">Lado 3</text>` +
-        `<rect x="234" y="98" width="58" height="20" rx="5" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.4"/><text x="263" y="112" fill="#f5c33b">Lado 4</text>` +
-        `<path d="M118 172 A12 12 0 0 1 92 150" fill="none" stroke="rgba(245,195,59,0.6)" stroke-width="1.5"/>` +
-        `<path d="M92 66 A12 12 0 0 1 118 42" fill="none" stroke="rgba(245,195,59,0.6)" stroke-width="1.5"/>` +
-        `<path d="M226 42 A12 12 0 0 1 252 66" fill="none" stroke="rgba(245,195,59,0.6)" stroke-width="1.5"/>` +
+        `<rect x="140" y="172" width="60" height="20" rx="5" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.4"/><text x="170" y="186" fill="#f5c33b">Lado 1</text>` +
+        `<rect x="26" y="90" width="60" height="20" rx="5" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.4"/><text x="56" y="104" fill="#f5c33b">Lado 2</text>` +
+        `<rect x="140" y="8" width="60" height="20" rx="5" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.4"/><text x="170" y="22" fill="#f5c33b">Lado 3</text>` +
+        `<rect x="254" y="90" width="60" height="20" rx="5" fill="#0d0e10" stroke="#f5c33b" stroke-width="1.4"/><text x="284" y="104" fill="#f5c33b">Lado 4</text>` +
+        `<path d="M120 182 A44 44 0 0 1 68 124" fill="none" stroke="rgba(245,195,59,0.55)" stroke-width="1.5"/>` +
+        `<path d="M68 76 A44 44 0 0 1 120 20" fill="none" stroke="rgba(245,195,59,0.55)" stroke-width="1.5"/>` +
+        `<path d="M220 20 A44 44 0 0 1 272 76" fill="none" stroke="rgba(245,195,59,0.55)" stroke-width="1.5"/>` +
         `</g>`;
     }
     if (def.modo === 'interior') {
       return `<g data-el="${escAttr(id)}" font-family="Fira Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle">` +
-        `<line x1="172" y1="56" x2="172" y2="160" stroke="rgba(245,195,59,0.55)" stroke-width="1.4" stroke-dasharray="4 3"/>` +
-        `<line x1="116" y1="108" x2="228" y2="108" stroke="rgba(245,195,59,0.55)" stroke-width="1.4" stroke-dasharray="4 3"/>` +
-        `<rect x="150" y="90" width="44" height="36" rx="4" fill="#181a1d" stroke="#f5c33b" stroke-width="1.6"/>` +
-        `<text x="142" y="140" fill="#f5c33b">A</text>` +
-        `<text x="142" y="84" fill="#f5c33b">B</text>` +
-        `<text x="202" y="84" fill="#f5c33b">C</text>` +
-        `<text x="202" y="140" fill="#f5c33b">D</text>` +
-        `<text x="172" y="113" fill="#ffffff">E</text>` +
+        `<line x1="170" y1="34" x2="170" y2="166" stroke="rgba(245,195,59,0.55)" stroke-width="1.4" stroke-dasharray="4 3"/>` +
+        `<line x1="96" y1="100" x2="244" y2="100" stroke="rgba(245,195,59,0.55)" stroke-width="1.4" stroke-dasharray="4 3"/>` +
+        `<rect x="146" y="80" width="48" height="40" rx="4" fill="#181a1d" stroke="#f5c33b" stroke-width="1.6"/>` +
+        `<text x="124" y="142" fill="#f5c33b">A</text>` +
+        `<text x="124" y="68" fill="#f5c33b">B</text>` +
+        `<text x="216" y="68" fill="#f5c33b">C</text>` +
+        `<text x="216" y="142" fill="#f5c33b">D</text>` +
+        `<text x="170" y="105" fill="#ffffff">E</text>` +
         `</g>`;
     }
     if (def.modo === 'alarma') {
@@ -264,15 +299,14 @@ export function renderElemento(id, def, estado) {
       const entry = map[key];
       if (!entry) return '';
       return `<g data-el="${escAttr(id)}">` +
-        `<rect x="86" y="12" width="172" height="28" rx="8" fill="#0d0e10" stroke="${entry[1]}" stroke-width="2"/>` +
-        `<text x="172" y="31" text-anchor="middle" fill="${entry[1]}" font-size="13" font-weight="700" font-family="Fira Sans, sans-serif">${escAttr(entry[0])}</text>` +
+        `<rect x="84" y="4" width="172" height="24" rx="7" fill="#0d0e10" stroke="${entry[1]}" stroke-width="2"/>` +
+        `<text x="170" y="20.5" text-anchor="middle" fill="${entry[1]}" font-size="13" font-weight="700" font-family="Fira Sans, sans-serif">${escAttr(entry[0])}</text>` +
         `</g>`;
     }
     return '';
   }
 
-  const map = SYMBOL_BY_TYPE[def.tipo];
-  const symId = map ? (map[key] || map.activo) : null;
+  const symId = resolveSymbolId(def.tipo, key);
   if (!symId) return '';
 
   const x = def.x ?? 0;
@@ -280,6 +314,7 @@ export function renderElemento(id, def, estado) {
   const rot = def.rot ?? 0;
   const escala = def.escala ?? 1;
   const opacity = def.opacity != null ? ` opacity="${def.opacity}"` : '';
+  const colorStyle = ` style="color:${escAttr(def.color || '#b30d0a')}"`;
 
-  return `<use data-el="${escAttr(id)}" href="#${symId}" transform="translate(${x},${y}) rotate(${rot}) scale(${escala})"${opacity}/>`;
+  return `<use data-el="${escAttr(id)}" href="#${symId}" transform="translate(${x},${y}) rotate(${rot}) scale(${escala})"${opacity}${colorStyle}/>`;
 }

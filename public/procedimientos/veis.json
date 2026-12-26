@@ -58,7 +58,7 @@
   "pasos": [
     {
       "titulo": "¿Corresponde usarla?",
-      "texto": "Primero se hace una evaluación 360. Se usa si el acceso principal está bloqueado, se sabe que hay alguien ahí, no hay fenómeno inminente y se puede aislar.",
+      "texto": "Haz primero una evaluación 360. Úsala solo si la entrada está bloqueada, sabes que hay alguien ahí, sin fenómeno inminente y puedes aislar.",
       "rutas": {
         "b1": [[64, 372], [156, 372]],
         "b2": [[34, 372], [126, 372]]
@@ -67,7 +67,7 @@
     },
     {
       "titulo": "Ventilar",
-      "texto": "Se apoya la escala bajo la ventana. Bombero 1 sube y observa si hay víctimas, fuego y cómo está la puerta; luego rompe la ventana y limpia el vidrio.",
+      "texto": "Apoya la escala bajo la ventana. Bombero 1 sube, mira víctimas, fuego y estado de la puerta; rompe la ventana y limpia todo el vidrio.",
       "rutas": {
         "b1": [[156, 372], [170, 372], [170, 298]],
         "b2": [[126, 372], [138, 372]]
@@ -86,7 +86,7 @@
     },
     {
       "titulo": "Entrar",
-      "texto": "Desde la ventana, Bombero 1 barre con el gancho y golpea fuerte el piso para comprobar que resiste; recién ahí entra. Bombero 2 sube con cámara termal.",
+      "texto": "Desde la ventana, Bombero 1 barre con el gancho y golpea el piso para probar que resiste; recién ahí entra. Bombero 2 guía con cámara termal.",
       "rutas": {
         "b1": [[170, 298], [156, 298], [184, 298], [164, 298], [170, 298], [170, 254]],
         "b2": [[138, 372], [170, 372], [170, 300]]
@@ -101,7 +101,7 @@
     },
     {
       "titulo": "Aislar",
-      "texto": "Lo primero es cerrar la puerta, incluso si ya se vio una víctima; si no cierra, se bloquea. Al cerrarla se corta el flujo de humo y calor a la ventana.",
+      "texto": "Lo primero es cerrar la puerta, aun si se vio una víctima; si no cierra, se bloquea. Así se corta el flujo de humo y calor a la ventana.",
       "rutas": {
         "b1": [[170, 254], [170, 124]],
         "b2": [[170, 300]]
@@ -120,7 +120,7 @@
     },
     {
       "titulo": "Buscar",
-      "texto": "Bombero 1 busca en la habitación mientras Bombero 2 lo guía desde la escala con la cámara termal. Al hallar a la víctima, Bombero 2 entra a ayudar.",
+      "texto": "Bombero 1 busca mientras Bombero 2 guía desde la punta de la escala con cámara termal. Al hallar a la víctima, Bombero 2 entra a ayudar.",
       "elementos": {
         "humo_pieza1": "oculto",
         "humo_pieza2": "oculto",

@@ -28,7 +28,7 @@
     ],
     "elementos": {
       "humo1": { "tipo": "humo", "x": 274, "y": 150, "escala": 1.3, "inicial": "activo" },
-      "humo2": { "tipo": "humo", "x": 112, "y": 82, "escala": 1.25, "inicial": "activo" },
+      "humo2": { "tipo": "humo", "x": 84, "y": 82, "escala": 1.25, "inicial": "activo" },
       "cuerda": {
         "tipo": "cuerda",
         "inicial": "oculto",
@@ -57,7 +57,7 @@
           ]
         }
       },
-      "silencio": { "tipo": "escucha", "x": 214, "y": 168, "inicial": "oculto" }
+      "silencio": { "tipo": "escucha", "x": 224, "y": 172, "inicial": "oculto" }
     }
   },
   "actores": [
@@ -97,7 +97,7 @@
   "pasos": [
     {
       "titulo": "Equipo mínimo: 4 bomberos",
-      "texto": "Se requiere un equipo de 4 bomberos: Líder con cámara termal y cuerda de 50 m, Bombero 1 con Halligan, Bombero 2 con hacha y Bombero 3 con bolso ERA.",
+      "texto": "Entran 4 bomberos: Líder con cámara termal y cuerda de 50 m, Bombero 1 con Halligan, Bombero 2 con hacha y Bombero 3 con bolso ERA.",
       "rutas": {
         "lider": [[228, 332]],
         "b1": [[242, 342]],
@@ -133,7 +133,7 @@
     },
     {
       "titulo": "Buscar a ambos lados",
-      "texto": "Bomberos 1 y 2 se ponen a lados distintos sin soltar la cuerda. Para cubrir más área se abren con su cinta: mosquetón a la cuerda y otro extremo en la muñeca.",
+      "texto": "Bomberos 1 y 2 van a lados distintos sin soltar la cuerda. Se abren con su cinta: mosquetón a la cuerda y el otro extremo a la muñeca.",
       "rutas": {
         "lider": [[232, 172], [214, 136]],
         "b1": [[232, 200], [180, 168]],
@@ -175,7 +175,7 @@
     },
     {
       "titulo": "Salir",
-      "texto": "Giran 180° y siguen la cuerda en orden inverso, buscando al salir. El líder sale último y la recoge; si entra otro equipo, queda tensa y anclada adentro.",
+      "texto": "Giran 180° y salen en orden inverso buscando. El líder sale último y recoge la cuerda; si entra otro equipo, queda tensa y anclada.",
       "rutas": {
         "b3": [[226, 114], [236, 362]],
         "b2": [[144, 92], [236, 92], [236, 348]],

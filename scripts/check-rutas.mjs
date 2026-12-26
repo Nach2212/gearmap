@@ -1,9 +1,52 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { CUSTOM_ELEMENT_TYPES, getDefinedSymbolIds, resolveSymbolId } from '../src/simbolos.js';
 
 const DIR = path.resolve(process.cwd(), 'public/procedimientos');
 const MAX_TEXT_LEN = 160;
+const MAX_LINES_390 = 4;
+const MAX_LINE_PX = 334; // 390px - 20px (#procVisor) - 28px (#procPaso) - 8px holgura
 const EPS = 1e-9;
+
+const SPECIAL_STATES = new Set(['oculto', 'disipando', 'disipando-arriba', 'entrando']);
+const definedSymbols = getDefinedSymbolIds();
+
+function charWidthPx(ch) {
+  if (ch === ' ') return 4.0;
+  if ('iljtfr1.,:;\'!|()'.includes(ch)) return 4.3;
+  if ('mw'.includes(ch)) return 12.3;
+  if ('MW'.includes(ch)) return 13.5;
+  if (/[A-ZÁÉÍÓÚÑÜ]/.test(ch)) return 10.2;
+  if (/[bdhkpqy]/.test(ch)) return 8.3;
+  if (/[0-9]/.test(ch)) return 8.3;
+  return 7.9;
+}
+
+function wordWidthPx(word) {
+  let sum = 0;
+  for (const ch of word) sum += charWidthPx(ch);
+  return sum;
+}
+
+function countLinesAt390(text, maxLinePx = MAX_LINE_PX) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return 0;
+  let lines = 1;
+  let lineW = 0;
+  const sp = charWidthPx(' ');
+  for (const w of words) {
+    const ww = wordWidthPx(w);
+    if (lineW === 0) {
+      lineW = ww;
+    } else if (lineW + sp + ww <= maxLinePx) {
+      lineW += sp + ww;
+    } else {
+      lines++;
+      lineW = ww;
+    }
+  }
+  return lines;
+}
 
 function cross(ax, ay, bx, by) {
   return ax * by - ay * bx;
@@ -89,6 +132,75 @@ function checkVariant(file, pasos, muros, key, errors) {
   }
 }
 
+function checkTextLimits(file, label, txt, errors) {
+  if (!txt) return;
+  if (txt.length > MAX_TEXT_LEN) {
+    errors.push(`${file} · ${label}: texto de ${txt.length} caracteres (máximo ${MAX_TEXT_LEN})`);
+  }
+  const lines = countLinesAt390(txt);
+  if (lines > MAX_LINES_390) {
+    errors.push(`${file} · ${label}: texto ocupa ${lines} líneas estimadas a 390 px (máximo ${MAX_LINES_390}): "${txt}"`);
+  }
+}
+
+function checkElementState(file, label, elId, def, state, errors) {
+  if (!def) {
+    errors.push(`${file} · ${label}: elemento "${elId}" no está definido en plano.elementos`);
+    return;
+  }
+  if (CUSTOM_ELEMENT_TYPES.has(def.tipo)) return;
+  if (!state || state === false || SPECIAL_STATES.has(state)) return;
+  const st = typeof state === 'string' ? state : 'activo';
+  const sid = resolveSymbolId(def.tipo, st);
+  if (!sid || !definedSymbols.has(sid)) {
+    errors.push(`${file} · ${label}: elemento "${elId}" (tipo "${def.tipo}", estado "${st}") no tiene símbolo definido en src/simbolos.js`);
+  }
+}
+
+function checkSymbols(file, data, errors) {
+  for (const actor of data.actores || []) {
+    if (!actor.simbolo) continue;
+    const sid = resolveSymbolId(actor.simbolo);
+    if (!sid || !definedSymbols.has(sid)) {
+      errors.push(`${file} · actor "${actor.id}": simbolo "${actor.simbolo}" no existe en src/simbolos.js`);
+    }
+  }
+  const elems = data.plano?.elementos || {};
+  for (const [elId, def] of Object.entries(elems)) {
+    if (!CUSTOM_ELEMENT_TYPES.has(def.tipo)) {
+      const sid = resolveSymbolId(def.tipo);
+      if (!sid || !definedSymbols.has(sid)) {
+        errors.push(`${file} · elemento "${elId}": tipo "${def.tipo}" no existe en src/simbolos.js`);
+      }
+      if (def.inicial != null) {
+        checkElementState(file, `inicial`, elId, def, def.inicial, errors);
+      }
+    }
+  }
+  const pasos = data.pasos || [];
+  for (let i = 0; i < pasos.length; i++) {
+    const step = pasos[i];
+    for (const [elId, st] of Object.entries(step.elementos || {})) {
+      checkElementState(file, `paso ${i + 1}`, elId, elems[elId], st, errors);
+    }
+    if (step.cambio?.elementos) {
+      for (const [elId, st] of Object.entries(step.cambio.elementos)) {
+        checkElementState(file, `paso ${i + 1} (cambio)`, elId, elems[elId], st, errors);
+      }
+    }
+    for (const c of step.cambios || []) {
+      for (const [elId, st] of Object.entries(c.elementos || {})) {
+        checkElementState(file, `paso ${i + 1} (cambios)`, elId, elems[elId], st, errors);
+      }
+    }
+    if (step.alternativa?.elementos) {
+      for (const [elId, st] of Object.entries(step.alternativa.elementos)) {
+        checkElementState(file, `paso ${i + 1} (alternativa)`, elId, elems[elId], st, errors);
+      }
+    }
+  }
+}
+
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith('.json') && f !== 'index.json').sort();
 const errors = [];
 let checkedScenes = 0;
@@ -99,11 +211,12 @@ for (const file of files) {
   const pasos = data.pasos || [];
   for (let i = 0; i < pasos.length; i++) {
     checkedSteps++;
-    const txt = pasos[i].texto || '';
-    if (txt.length > MAX_TEXT_LEN) {
-      errors.push(`${file} · paso ${i + 1}: texto de ${txt.length} caracteres (máximo ${MAX_TEXT_LEN})`);
+    checkTextLimits(file, `paso ${i + 1}`, pasos[i].texto || '', errors);
+    if (pasos[i].alternativa?.texto) {
+      checkTextLimits(file, `paso ${i + 1} (alternativa)`, pasos[i].alternativa.texto, errors);
     }
   }
+  checkSymbols(file, data, errors);
   if (data.tipo === 'escena') {
     checkedScenes++;
     const muros = data.plano?.muros || [];
@@ -120,4 +233,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`OK check:rutas · ${checkedScenes} escena(s), ${checkedSteps} paso(s), 0 cruces de muros y textos <= ${MAX_TEXT_LEN} caracteres.`);
+console.log(`OK check:rutas · ${checkedScenes} escena(s), ${checkedSteps} paso(s), 0 cruces de muros, símbolos válidos y textos <= ${MAX_LINES_390} líneas a 390 px.`);

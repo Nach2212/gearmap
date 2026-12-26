@@ -9,40 +9,40 @@
   "plano": {
     "viewBox": "0 0 340 400",
     "fondo": [
-      { "x": 10, "y": 196, "w": 320, "h": 72, "fill": "rgba(255,255,255,0.045)" },
-      { "x": 14, "y": 268, "w": 56, "h": 122, "fill": "rgba(255,255,255,0.045)" },
-      { "x": 70, "y": 348, "w": 260, "h": 42, "fill": "rgba(255,255,255,0.03)" },
-      { "x": 116, "y": 56, "w": 112, "h": 104, "fill": "rgba(217,56,30,0.09)" }
+      { "x": 10, "y": 208, "w": 320, "h": 74, "fill": "rgba(255,255,255,0.045)" },
+      { "x": 16, "y": 282, "w": 64, "h": 110, "fill": "rgba(255,255,255,0.045)" },
+      { "x": 80, "y": 352, "w": 250, "h": 40, "fill": "rgba(255,255,255,0.03)" },
+      { "x": 96, "y": 34, "w": 148, "h": 132, "fill": "rgba(217,56,30,0.09)" }
     ],
     "muros": [
-      [116, 56, 228, 56],
-      [116, 56, 116, 160],
-      [228, 56, 228, 160],
-      [116, 160, 158, 160],
-      [186, 160, 228, 160]
+      [96, 34, 244, 34],
+      [96, 34, 96, 166],
+      [244, 34, 244, 166],
+      [96, 166, 154, 166],
+      [186, 166, 244, 166]
     ],
     "etiquetas": [
-      { "texto": "Calle principal →", "x": 172, "y": 236, "size": 12 },
-      { "texto": "Esquina", "x": 42, "y": 278, "size": 11 },
-      { "texto": "Grifo", "x": 26, "y": 318, "size": 11 },
-      { "texto": "A 1 cuadra", "x": 114, "y": 373, "size": 11.5 }
+      { "texto": "Calle principal →", "x": 176, "y": 232, "size": 12 },
+      { "texto": "Esquina", "x": 112, "y": 300, "size": 11.5 },
+      { "texto": "Grifo", "x": 26, "y": 362, "size": 11.5 },
+      { "texto": "A 1 cuadra", "x": 118, "y": 376, "size": 11.5 }
     ],
     "zonas": {
-      "casa": { "x": 116, "y": 56, "w": 112, "h": 104 },
-      "q8_zona": { "x": 30, "y": 228, "w": 76, "h": 40, "rx": 6 }
+      "casa": { "x": 96, "y": 34, "w": 148, "h": 132 },
+      "q8_zona": { "x": 18, "y": 236, "w": 72, "h": 40, "rx": 6 }
     },
     "elementos": {
-      "grifo": { "tipo": "grifo", "x": 24, "y": 298, "inicial": "activo" },
-      "fuego_l1": { "tipo": "fuego", "x": 172, "y": 146, "escala": 1.0, "inicial": "activo" },
-      "fuego_l2": { "tipo": "fuego", "x": 134, "y": 108, "escala": 0.95, "inicial": "oculto" },
-      "fuego_l3": { "tipo": "fuego", "x": 172, "y": 72, "escala": 0.95, "inicial": "oculto" },
-      "fuego_l4": { "tipo": "fuego", "x": 210, "y": 108, "escala": 0.95, "inicial": "oculto" },
-      "humo_casa": { "tipo": "humo", "x": 172, "y": 102, "escala": 1.35, "inicial": "activo" },
-      "cota_b1": { "tipo": "cota", "x1": 228, "y1": 182, "x2": 286, "y2": 182, "texto": "15 m", "inicial": "oculto" },
-      "cota_q8": { "tipo": "cota", "x1": 68, "y1": 182, "x2": 116, "y2": 182, "texto": "15 m", "inicial": "oculto" },
-      "linea_ataque": { "tipo": "manguera", "color": "#f5c33b", "grosor": 2.6, "dash": "5 3", "puntos": [[286, 204], [250, 174], [184, 174], [176, 150]], "inicial": "oculto" },
-      "linea_q8": { "tipo": "manguera", "color": "#b30d0a", "grosor": 2.2, "dash": "3 3", "puntos": [[86, 236], [136, 176], [168, 176], [168, 152]], "inicial": "oculto" },
-      "manguera_grifo": { "tipo": "manguera", "color": "#4f8ed1", "grosor": 3, "puntos": [[24, 298], [48, 322], [48, 260], [286, 260], [286, 224]], "inicial": "oculto" },
+      "grifo": { "tipo": "grifo", "x": 24, "y": 336, "inicial": "activo" },
+      "fuego_l1": { "tipo": "fuego", "x": 170, "y": 148, "escala": 1.0, "inicial": "activo" },
+      "fuego_l2": { "tipo": "fuego", "x": 120, "y": 100, "escala": 0.95, "inicial": "oculto" },
+      "fuego_l3": { "tipo": "fuego", "x": 170, "y": 56, "escala": 0.95, "inicial": "oculto" },
+      "fuego_l4": { "tipo": "fuego", "x": 220, "y": 100, "escala": 0.95, "inicial": "oculto" },
+      "humo_casa": { "tipo": "humo", "x": 170, "y": 100, "escala": 1.35, "inicial": "activo" },
+      "cota_q8": { "tipo": "cota", "x1": 52, "y1": 194, "x2": 96, "y2": 194, "texto": "15 m", "inicial": "oculto" },
+      "cota_b1": { "tipo": "cota", "x1": 244, "y1": 194, "x2": 296, "y2": 194, "texto": "15 m", "inicial": "oculto" },
+      "linea_ataque": { "tipo": "manguera", "color": "#f5c33b", "grosor": 2.6, "dash": "5 3", "puntos": [[312, 214], [312, 176], [182, 176], [182, 154]], "inicial": "oculto" },
+      "linea_q8": { "tipo": "manguera", "color": "#b30d0a", "grosor": 2.2, "dash": "3 3", "puntos": [[83, 248], [116, 248], [116, 176], [158, 176], [158, 154]], "inicial": "oculto" },
+      "manguera_grifo": { "tipo": "manguera", "color": "#4f8ed1", "grosor": 3, "puntos": [[24, 336], [48, 336], [58, 312], [98, 278], [296, 278], [296, 234]], "inicial": "oculto" },
       "sectores_ext": { "tipo": "sectores", "modo": "exterior", "inicial": "oculto" },
       "sectores_int": { "tipo": "sectores", "modo": "interior", "inicial": "oculto" },
       "alarma": { "tipo": "sectores", "modo": "alarma", "inicial": "oculto" }
@@ -57,9 +57,9 @@
   "pasos": [
     {
       "titulo": "EPP completo",
-      "texto": "Sin EPP completo no se trabaja: chaqueta, pantalón, casco, botas, guantes, esclavina, cinta tubular, radio, y ERA si se entra a la zona siniestrada.",
+      "texto": "Sin EPP completo no se trabaja: chaqueta, pantalón, casco, botas, guantes, esclavina, cinta, radio, y ERA en la zona siniestrada.",
       "rutas": {
-        "q8": [[36, 248]]
+        "q8": [[28, 256]]
       },
       "resaltar": "casa"
     },
@@ -67,8 +67,8 @@
       "titulo": "Primera bomba",
       "texto": "La primera bomba se ubica 15 metros pasada la estructura siniestrada y hace el ataque.",
       "rutas": {
-        "q8": [[36, 248]],
-        "b1": [[24, 214], [286, 214]]
+        "q8": [[28, 256]],
+        "b1": [[24, 224], [296, 224]]
       },
       "elementos": {
         "cota_b1": "activo",
@@ -77,10 +77,10 @@
     },
     {
       "titulo": "Portaescala (Q8)",
-      "texto": "El Q8 va 15 m antes sin bloquear el paso. Primero hace búsqueda y rescate primaria; luego entradas forzadas, ventilación, iluminación y salvataje si ordenan.",
+      "texto": "El Q8 va 15 m antes sin bloquear. Primero hace búsqueda primaria; luego entradas forzadas, ventilación, iluminación y salvataje.",
       "rutas": {
-        "q8": [[36, 248], [68, 248]],
-        "b1": [[286, 214]]
+        "q8": [[28, 256], [52, 256]],
+        "b1": [[296, 224]]
       },
       "elementos": {
         "cota_q8": "activo",
@@ -92,9 +92,9 @@
       "titulo": "Segunda bomba",
       "texto": "La segunda bomba se ubica a una manguera del grifo y asegura alimentación constante para la primera.",
       "rutas": {
-        "q8": [[68, 248]],
-        "b1": [[286, 214]],
-        "b2": [[48, 366], [48, 322]]
+        "q8": [[52, 256]],
+        "b1": [[296, 224]],
+        "b2": [[58, 372], [58, 336]]
       },
       "elementos": {
         "manguera_grifo": "activo"
@@ -104,20 +104,20 @@
       "titulo": "Equipo RIT",
       "texto": "El equipo RIT se ubica en espera al menos a una cuadra de la emergencia.",
       "rutas": {
-        "q8": [[68, 248]],
-        "b1": [[286, 214]],
-        "b2": [[48, 322]],
-        "rit": [[164, 368], [224, 368]]
+        "q8": [[52, 256]],
+        "b1": [[296, 224]],
+        "b2": [[58, 336]],
+        "rit": [[168, 372], [236, 372]]
       }
     },
     {
       "titulo": "Sectores por fuera",
       "texto": "El frente es el Lado 1 y sigue en sentido del reloj: con el frente abajo quedan 1 abajo, 2 izquierda, 3 arriba y 4 derecha.",
       "rutas": {
-        "q8": [[68, 248]],
-        "b1": [[286, 214]],
-        "b2": [[48, 322]],
-        "rit": [[224, 368]]
+        "q8": [[52, 256]],
+        "b1": [[296, 224]],
+        "b2": [[58, 336]],
+        "rit": [[236, 372]]
       },
       "elementos": {
         "cota_b1": "oculto",
@@ -127,12 +127,12 @@
     },
     {
       "titulo": "Sectores por dentro",
-      "texto": "Cuadrantes en sentido del reloj desde la unión de los lados 1 y 2: A abajo izquierda, B arriba izquierda, C arriba derecha, D abajo derecha y E al centro.",
+      "texto": "En sentido del reloj desde la unión de lados 1 y 2: A abajo izquierda, B arriba izquierda, C arriba derecha, D abajo derecha y E centro.",
       "rutas": {
-        "q8": [[68, 248]],
-        "b1": [[286, 214]],
-        "b2": [[48, 322]],
-        "rit": [[224, 368]]
+        "q8": [[52, 256]],
+        "b1": [[296, 224]],
+        "b2": [[58, 336]],
+        "rit": [[236, 372]]
       },
       "elementos": {
         "sectores_ext": "oculto",
@@ -145,10 +145,10 @@
       "titulo": "Alarmas de incendio",
       "texto": "1ª alarma: fuego en 2 lados; 2ª: en 3 lados; 3ª: en 4 lados. El comandante del incidente puede subir la alarma antes si necesita más recursos.",
       "rutas": {
-        "q8": [[68, 248]],
-        "b1": [[286, 214]],
-        "b2": [[48, 322]],
-        "rit": [[224, 368]]
+        "q8": [[52, 256]],
+        "b1": [[296, 224]],
+        "b2": [[58, 336]],
+        "rit": [[236, 372]]
       },
       "elementos": {
         "sectores_int": "oculto",

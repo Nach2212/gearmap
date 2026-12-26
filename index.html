@@ -175,21 +175,22 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 @keyframes humoSale{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(0,82px) scale(.85)}}
 #procPlano .humo-disipa{animation:humoSale 1.6s ease-out forwards}
 @media (prefers-reduced-motion:reduce){#procPlano .veis-stream{animation:none}#procPlano .humo-disipa{animation:none;opacity:0}}
-#procPaso{flex:none;height:252px;display:flex;flex-direction:column;background:var(--dark);border-radius:18px;border-top:2px solid rgba(245,195,59,.45);padding:11px 14px 10px}
-@media (max-height:720px){#procPaso{height:228px}}
-#procPaso .pv-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:8px;flex:none}
+#procPaso{flex:none;height:236px;display:flex;flex-direction:column;background:var(--dark);border-radius:18px;border-top:2px solid rgba(245,195,59,.45);padding:10px 14px 12px}
+@media (max-height:700px){#procPaso{height:226px}}
+#procPaso .pv-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:7px;flex:none}
 #procPaso .pv-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
 @media (prefers-reduced-motion:reduce){#procPaso .pv-bar i{transition:none}}
-#procPaso .pv-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;margin-bottom:4px;flex:none}
+#procPaso .pv-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px;font-size:15px;margin-bottom:4px;flex:none}
 #procPaso .pv-num{opacity:.75;font-weight:600}
 #procPaso .pv-tec{color:var(--gold);font-weight:600;text-align:right;font-size:13px}
-#procPaso h3{margin:0 0 5px;font-family:'EB Garamond',serif;font-size:23px;font-weight:700;line-height:1.12;flex:none}
-#procPaso p{flex:1;margin:0 0 8px;font-size:15px;line-height:1.38;opacity:.92;overflow-y:auto}
+#procPaso h3{margin:0 0 4px;font-family:'EB Garamond',serif;font-size:22px;font-weight:700;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+#procPaso p{flex:1;margin:0 0 8px;font-size:15px;line-height:1.36;opacity:.92;overflow:hidden}
 #procPaso .pv-acc{display:flex;align-items:center;gap:6px;flex:none}
 #procPaso .pv-acc button{flex:1 1 auto;min-height:44px;padding:10px 8px;border-radius:12px;font-size:15px;font-weight:600;background:rgba(255,255,255,.12);white-space:nowrap}
 #procPaso .pv-acc button:disabled{opacity:.35}
 #procPaso .pv-acc button.pri{background:var(--red)}
-#procPaso .pv-pdf{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-size:15px;color:rgba(255,255,255,.72);text-decoration:underline;flex:none}
+#procPaso .pv-pdf{position:relative;font-size:15px;color:rgba(255,255,255,.76);text-decoration:underline;margin-left:auto}
+#procPaso .pv-pdf::after{content:"";position:absolute;top:-11px;right:-6px;bottom:-11px;left:-6px}
 #resultado{position:absolute;z-index:8;top:0;right:0;bottom:0;left:0;display:none;place-items:center;background:rgba(0,0,0,.55);padding:20px}
 #resultado .box{width:100%;background:var(--dark);border-radius:20px;padding:24px 20px;text-align:center}
 #resultado .big{font-size:56px;font-weight:700;line-height:1}
@@ -312,7 +313,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   <div id="procPlano"></div>
   <div id="procPaso">
     <div class="pv-bar"><i id="pvBar"></i></div>
-    <div class="pv-meta"><span class="pv-num" id="pvNum">Paso 1/5</span><span class="pv-tec" id="pvTec"></span></div>
+    <div class="pv-meta"><span class="pv-num" id="pvNum">Paso 1/5</span><span class="pv-tec" id="pvTec"></span><a class="pv-pdf" id="pvPdf" href="#" target="_blank" rel="noopener">Ver PDF completo</a></div>
     <h3 id="pvPasoTit"></h3>
     <p id="pvTxt"></p>
     <div class="pv-acc">
@@ -320,7 +321,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
       <button type="button" id="pvRepeat" class="press">Repetir paso</button>
       <button type="button" id="pvNext" class="pri press">Siguiente</button>
     </div>
-    <a class="pv-pdf" id="pvPdf" href="#" target="_blank" rel="noopener">Ver PDF completo</a>
   </div>
 </section>
 
