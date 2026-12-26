@@ -1,0 +1,168 @@
+{
+  "id": "incendios",
+  "titulo": "Incendios estructurales",
+  "subtitulo": "Quién se ubica dónde",
+  "fuente": "POC-008",
+  "estado": "por-validar",
+  "tipo": "escena",
+  "video": null,
+  "plano": {
+    "viewBox": "0 0 340 400",
+    "fondo": [
+      { "x": 10, "y": 196, "w": 320, "h": 72, "fill": "rgba(255,255,255,0.045)" },
+      { "x": 14, "y": 268, "w": 56, "h": 122, "fill": "rgba(255,255,255,0.045)" },
+      { "x": 70, "y": 348, "w": 260, "h": 42, "fill": "rgba(255,255,255,0.03)" },
+      { "x": 116, "y": 56, "w": 112, "h": 104, "fill": "rgba(217,56,30,0.09)" }
+    ],
+    "muros": [
+      [116, 56, 228, 56],
+      [116, 56, 116, 160],
+      [228, 56, 228, 160],
+      [116, 160, 158, 160],
+      [186, 160, 228, 160]
+    ],
+    "etiquetas": [
+      { "texto": "Calle principal →", "x": 172, "y": 236, "size": 12 },
+      { "texto": "Esquina", "x": 42, "y": 278, "size": 11 },
+      { "texto": "Grifo", "x": 26, "y": 318, "size": 11 },
+      { "texto": "A 1 cuadra", "x": 114, "y": 373, "size": 11.5 }
+    ],
+    "zonas": {
+      "casa": { "x": 116, "y": 56, "w": 112, "h": 104 },
+      "q8_zona": { "x": 30, "y": 228, "w": 76, "h": 40, "rx": 6 }
+    },
+    "elementos": {
+      "grifo": { "tipo": "grifo", "x": 24, "y": 298, "inicial": "activo" },
+      "fuego_l1": { "tipo": "fuego", "x": 172, "y": 146, "escala": 1.0, "inicial": "activo" },
+      "fuego_l2": { "tipo": "fuego", "x": 134, "y": 108, "escala": 0.95, "inicial": "oculto" },
+      "fuego_l3": { "tipo": "fuego", "x": 172, "y": 72, "escala": 0.95, "inicial": "oculto" },
+      "fuego_l4": { "tipo": "fuego", "x": 210, "y": 108, "escala": 0.95, "inicial": "oculto" },
+      "humo_casa": { "tipo": "humo", "x": 172, "y": 102, "escala": 1.35, "inicial": "activo" },
+      "cota_b1": { "tipo": "cota", "x1": 228, "y1": 182, "x2": 286, "y2": 182, "texto": "15 m", "inicial": "oculto" },
+      "cota_q8": { "tipo": "cota", "x1": 68, "y1": 182, "x2": 116, "y2": 182, "texto": "15 m", "inicial": "oculto" },
+      "linea_ataque": { "tipo": "manguera", "color": "#f5c33b", "grosor": 2.6, "dash": "5 3", "puntos": [[286, 204], [250, 174], [184, 174], [176, 150]], "inicial": "oculto" },
+      "linea_q8": { "tipo": "manguera", "color": "#b30d0a", "grosor": 2.2, "dash": "3 3", "puntos": [[86, 236], [136, 176], [168, 176], [168, 152]], "inicial": "oculto" },
+      "manguera_grifo": { "tipo": "manguera", "color": "#4f8ed1", "grosor": 3, "puntos": [[24, 298], [48, 322], [48, 260], [286, 260], [286, 224]], "inicial": "oculto" },
+      "sectores_ext": { "tipo": "sectores", "modo": "exterior", "inicial": "oculto" },
+      "sectores_int": { "tipo": "sectores", "modo": "interior", "inicial": "oculto" },
+      "alarma": { "tipo": "sectores", "modo": "alarma", "inicial": "oculto" }
+    }
+  },
+  "actores": [
+    { "id": "q8", "numero": "Q8", "nombre": "Q8 Portaescala", "color": "#b30d0a", "simbolo": "q8" },
+    { "id": "b1", "numero": "B1", "nombre": "1ª Bomba", "color": "#c4881b", "simbolo": "bomba" },
+    { "id": "b2", "numero": "B2", "nombre": "2ª Bomba", "color": "#3b82c4", "simbolo": "bomba", "rot": -90 },
+    { "id": "rit", "numero": "RIT", "nombre": "Equipo RIT", "color": "#4f9a65", "simbolo": "rit" }
+  ],
+  "pasos": [
+    {
+      "titulo": "EPP completo",
+      "texto": "Sin EPP completo no se trabaja: chaqueta, pantalón, casco, botas, guantes, esclavina, cinta tubular, radio, y ERA si se entra a la zona siniestrada.",
+      "rutas": {
+        "q8": [[36, 248]]
+      },
+      "resaltar": "casa"
+    },
+    {
+      "titulo": "Primera bomba",
+      "texto": "La primera bomba se ubica 15 metros pasada la estructura siniestrada y hace el ataque.",
+      "rutas": {
+        "q8": [[36, 248]],
+        "b1": [[24, 214], [286, 214]]
+      },
+      "elementos": {
+        "cota_b1": "activo",
+        "linea_ataque": "activo"
+      }
+    },
+    {
+      "titulo": "Portaescala (Q8)",
+      "texto": "El Q8 va 15 m antes sin bloquear el paso. Primero hace búsqueda y rescate primaria; luego entradas forzadas, ventilación, iluminación y salvataje si ordenan.",
+      "rutas": {
+        "q8": [[36, 248], [68, 248]],
+        "b1": [[286, 214]]
+      },
+      "elementos": {
+        "cota_q8": "activo",
+        "linea_q8": "activo"
+      },
+      "resaltar": "q8_zona"
+    },
+    {
+      "titulo": "Segunda bomba",
+      "texto": "La segunda bomba se ubica a una manguera del grifo y asegura alimentación constante para la primera.",
+      "rutas": {
+        "q8": [[68, 248]],
+        "b1": [[286, 214]],
+        "b2": [[48, 366], [48, 322]]
+      },
+      "elementos": {
+        "manguera_grifo": "activo"
+      }
+    },
+    {
+      "titulo": "Equipo RIT",
+      "texto": "El equipo RIT se ubica en espera al menos a una cuadra de la emergencia.",
+      "rutas": {
+        "q8": [[68, 248]],
+        "b1": [[286, 214]],
+        "b2": [[48, 322]],
+        "rit": [[164, 368], [224, 368]]
+      }
+    },
+    {
+      "titulo": "Sectores por fuera",
+      "texto": "El frente es el Lado 1 y sigue en sentido del reloj: con el frente abajo quedan 1 abajo, 2 izquierda, 3 arriba y 4 derecha.",
+      "rutas": {
+        "q8": [[68, 248]],
+        "b1": [[286, 214]],
+        "b2": [[48, 322]],
+        "rit": [[224, 368]]
+      },
+      "elementos": {
+        "cota_b1": "oculto",
+        "cota_q8": "oculto",
+        "sectores_ext": "activo"
+      }
+    },
+    {
+      "titulo": "Sectores por dentro",
+      "texto": "Cuadrantes en sentido del reloj desde la unión de los lados 1 y 2: A abajo izquierda, B arriba izquierda, C arriba derecha, D abajo derecha y E al centro.",
+      "rutas": {
+        "q8": [[68, 248]],
+        "b1": [[286, 214]],
+        "b2": [[48, 322]],
+        "rit": [[224, 368]]
+      },
+      "elementos": {
+        "sectores_ext": "oculto",
+        "sectores_int": "activo",
+        "humo_casa": "oculto",
+        "fuego_l1": "oculto"
+      }
+    },
+    {
+      "titulo": "Alarmas de incendio",
+      "texto": "1ª alarma: fuego en 2 lados; 2ª: en 3 lados; 3ª: en 4 lados. El comandante del incidente puede subir la alarma antes si necesita más recursos.",
+      "rutas": {
+        "q8": [[68, 248]],
+        "b1": [[286, 214]],
+        "b2": [[48, 322]],
+        "rit": [[224, 368]]
+      },
+      "elementos": {
+        "sectores_int": "oculto",
+        "humo_casa": "activo",
+        "fuego_l1": "activo",
+        "fuego_l2": "activo",
+        "fuego_l3": "oculto",
+        "fuego_l4": "oculto",
+        "alarma": "primera"
+      },
+      "cambios": [
+        { "en": 0.38, "elementos": { "fuego_l3": "activo", "alarma": "segunda" } },
+        { "en": 0.74, "elementos": { "fuego_l4": "activo", "alarma": "tercera" } }
+      ]
+    }
+  ]
+}
