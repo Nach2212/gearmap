@@ -1,0 +1,103 @@
+{
+  "simulaciones": [
+    {
+      "id": "busqueda-primaria",
+      "titulo": "Búsqueda primaria",
+      "resumen": "Casa con humo, no se sabe si hay gente",
+      "despacho": "Casa de un piso con humo saliendo por la puerta. Los vecinos no saben si hay alguien adentro. Entras en pareja.",
+      "fuente": "ITOC-006",
+      "estado": "ejemplo",
+      "nota": "El ITOC-006 no dice qué herramienta corta lleva cada uno en esta búsqueda.",
+      "guia": "busqueda-primaria",
+      "equipo": [
+        { "num": "2", "quien": "Los dos", "color": "#4f9a65", "pide": "Protección para respirar", "vale": ["ERA"], "porque": "En la zona siniestrada se trabaja con ERA (POC-008)." },
+        { "num": "1", "quien": "Bombero 1", "color": "#b30d0a", "pide": "Tu herramienta corta", "vale": ["Halligan", "TNT", "Hacha bomberil", "Palanca"], "porque": "Una herramienta corta de C2 sirve para tantear, abrir y hacer palanca." },
+        { "num": "2", "quien": "Bombero 2", "color": "#c4881b", "pide": "Su herramienta corta", "vale": ["Halligan", "TNT", "Hacha bomberil", "Palanca"], "porque": "Una herramienta corta de C2 sirve para tantear, abrir y hacer palanca." }
+      ],
+      "decisiones": [
+        { "paso": 2, "pregunta": "Nadie sabe si hay gente adentro. ¿Qué haces?", "opciones": ["Buscar igual, como si hubiera víctimas", "Esperar a que alguien lo confirme", "Buscar cuando el fuego esté apagado"], "porque": "Ante la duda se procede como si hubiera víctimas en el interior." },
+        { "paso": 3, "pregunta": "No se ve nada. ¿Cómo se orientan?", "opciones": ["Toman un muro como eje y no lo sueltan", "Avanzan por el centro del pasillo", "Cada uno revisa una pieza por su cuenta"], "porque": "El eje no se mueve: se entra por un lado y se sale por el otro, sin dejar zonas sin revisar." },
+        { "paso": 1, "pregunta": "¿Qué piezas se revisan primero?", "opciones": ["Las más afectadas por fuego o humo", "Las de bajo riesgo", "Las que estén más cerca de la salida"], "porque": "Primero lo más afectado, después donde alguien pudo refugiarse y al final las zonas de bajo riesgo." }
+      ]
+    },
+    {
+      "id": "veis",
+      "titulo": "V.E.I.S.",
+      "resumen": "Alguien atrapado en un segundo piso",
+      "despacho": "La escalera está tomada por el humo. Una madre indica la ventana: su hija está en esa pieza, en el segundo piso.",
+      "fuente": "ITOC-006",
+      "estado": "por-validar",
+      "guia": "veis",
+      "equipo": [
+        { "num": "2", "quien": "Los dos", "color": "#4f9a65", "pide": "Protección para respirar", "vale": ["ERA"], "porque": "En la zona siniestrada se trabaja con ERA (POC-008)." },
+        { "num": "E", "quien": "El equipo", "color": "#3b82c4", "pide": "Para llegar a la ventana", "vale": ["Escalas"], "porque": "En segundo piso la escala va justo debajo de la ventana. En un primer piso no hace falta." },
+        { "num": "1", "quien": "Bombero 1", "color": "#b30d0a", "pide": "Para romper la ventana y barrer", "vale": ["Bichero (gancho)"], "porque": "El Bombero 1 usa un gancho: rompe, limpia el vidrio, barre y golpea el piso." },
+        { "num": "2", "quien": "Bombero 2", "color": "#c4881b", "lleva": "Cámara termal", "porque": "Guía desde la punta de la escala, siempre con cámara termal." }
+      ],
+      "decisiones": [
+        { "paso": 0, "pregunta": "¿Qué se hace antes de partir con V.E.I.S.?", "opciones": ["Una evaluación 360 y preguntar por los ocupantes", "Subir altiro por la ventana", "Abrir todas las ventanas de la casa"], "porque": "Siempre va primero la evaluación 360, con toda la información que se pueda juntar." },
+        { "paso": 1, "pregunta": "Rompiste la ventana. ¿Qué falta antes de mirar con la cámara termal?", "opciones": ["Sacar todo el vidrio", "Entrar y mirar desde adentro", "Cerrar la puerta de la casa"], "porque": "El vidrio que queda produce efecto espejo en la cámara termal." },
+        { "paso": 3, "pregunta": "Entraste y ves a la víctima. ¿Qué va primero?", "opciones": ["Cerrar la puerta de la pieza", "Sacarla por la ventana", "Pedirle al Bombero 2 que entre"], "porque": "Cerrar la puerta corta el flujo de fuego y humo hacia la ventana. Va antes, incluso con la víctima a la vista." }
+      ]
+    },
+    {
+      "id": "busqueda-cuerda",
+      "titulo": "Búsqueda con cuerda",
+      "resumen": "Galpón grande, equipo de cuatro",
+      "despacho": "Galpón extenso lleno de humo y falta un trabajador. Entran cuatro: líder y tres bomberos. Arma a cada uno.",
+      "fuente": "ITOC-006",
+      "estado": "por-validar",
+      "guia": "busqueda-cuerda",
+      "equipo": [
+        { "num": "4", "quien": "Los cuatro", "color": "#6b7280", "pide": "Protección para respirar", "vale": ["ERA"], "porque": "En la zona siniestrada se trabaja con ERA (POC-008)." },
+        { "num": "L", "quien": "Líder", "color": "#b30d0a", "lleva": "Cámara termal y cuerda de 50 m", "porque": "El líder dirige y despliega la cuerda." },
+        { "num": "1", "quien": "Bombero 1", "color": "#c4881b", "pide": "Su herramienta corta", "vale": ["Halligan"], "porque": "El ITOC-006 le asigna la Halligan al Bombero 1." },
+        { "num": "2", "quien": "Bombero 2", "color": "#3b82c4", "pide": "Su herramienta corta", "vale": ["Hacha bomberil"], "porque": "El ITOC-006 le asigna el hacha al Bombero 2." },
+        { "num": "3", "quien": "Bombero 3", "color": "#4f9a65", "pide": "Lo que va en el bolso", "vale": ["ERA"], "porque": "El Bombero 3 lleva el bolso con ERA." },
+        { "num": "3", "quien": "Bombero 3", "color": "#4f9a65", "pide": "Apoyo para entrada forzada", "vale": ["TNT", "Palanca", "Napoleón", "Halligan", "Hacha bomberil"], "porque": "También lleva herramientas de apoyo para entrada forzada." }
+      ],
+      "decisiones": [
+        { "paso": 1, "pregunta": "¿Dónde ancla la cuerda el líder?", "opciones": ["Afuera, en un punto firme, antes de entrar", "En lo primero firme que encuentre adentro", "No se ancla, la sostiene el Bombero 3"], "porque": "Se ancla en el exterior, en un lugar firme y seguro, y se mantiene siempre tensa." },
+        { "paso": 2, "pregunta": "¿Cómo avanza el equipo?", "opciones": ["En hilera, por el mismo lado, a 1 m o más", "En hilera y tomados del hombro", "Separados, uno por cada muro"], "porque": "Todos por el mismo lado de la cuerda, con un metro como mínimo entre cada uno." },
+        { "paso": 5, "pregunta": "Hay que doblar en una esquina. ¿Qué se hace?", "opciones": ["Un anclaje, para que la cuerda siga tensa", "Soltar la cuerda y tensarla después", "Volver a la entrada y partir de nuevo"], "porque": "Puede ser humano, con el Bombero 2 o 3, o a una estructura fija o una herramienta." },
+        { "paso": 6, "pregunta": "Hora de salir. ¿Quién sale último?", "opciones": ["El líder, recogiendo la cuerda", "El Bombero 1", "El Bombero 3 con el bolso"], "porque": "Salen en orden inverso y el líder va recogiendo la cuerda." }
+      ]
+    },
+    {
+      "id": "ventilacion-positiva",
+      "titulo": "Ventilación con presión positiva",
+      "resumen": "Sacar el humo de una casa",
+      "despacho": "El equipo de ataque ya ubicó el fuego. El comandante del incidente ordena ventilar con presión positiva.",
+      "fuente": "ANB, Guía N° 7",
+      "estado": "por-validar",
+      "guia": "ventilacion-positiva",
+      "equipo": [
+        { "num": "2", "quien": "El equipo", "color": "#4f9a65", "pide": "Protección para respirar", "vale": ["ERA"], "porque": "En la zona siniestrada se trabaja con ERA (POC-008)." },
+        { "num": "1", "quien": "Bombero 1", "color": "#b30d0a", "pide": "Para empujar el humo hacia afuera", "vale": ["Ventilador"], "porque": "El ventilador del Q8 va en P4." }
+      ],
+      "decisiones": [
+        { "paso": 1, "pregunta": "¿Qué tiene que estar listo antes de ventilar?", "opciones": ["Una línea de agua cargada", "Todas las ventanas abiertas", "El corte de luz de la cuadra"], "porque": "Meter aire sin ataque coordinado acelera el fuego." },
+        { "paso": 2, "pregunta": "¿Qué va antes de encender el ventilador?", "opciones": ["Abrir la salida, cerca del fuego", "Abrir todas las puertas interiores", "Entrar a buscar el foco"], "porque": "La salida va siempre antes de encender. Sin salida, el humo se reparte por la casa." },
+        { "paso": 3, "pregunta": "¿A qué distancia de la entrada va el ventilador?", "opciones": ["Entre 1,3 y 1,8 m", "Pegado a la puerta", "A más de 5 m"], "porque": "Afuera de la entrada, a favor del viento y a esa distancia." }
+      ]
+    },
+    {
+      "id": "entrada-forzada",
+      "titulo": "Entrada forzada",
+      "resumen": "Puerta metálica con candado",
+      "despacho": "Local con puerta metálica cerrada y candado. Hay que abrir el paso para la línea de ataque.",
+      "fuente": null,
+      "estado": "ejemplo",
+      "nota": "No encontramos un procedimiento de entrada forzada de la compañía.",
+      "guia": "incendios",
+      "equipo": [
+        { "num": "2", "quien": "Los dos", "color": "#4f9a65", "pide": "Protección para respirar", "vale": ["ERA"], "porque": "En la zona siniestrada se trabaja con ERA (POC-008)." },
+        { "num": "1", "quien": "Bombero 1", "color": "#b30d0a", "pide": "Para cortar el candado", "vale": ["Napoleón", "Tronzadora"], "porque": "El Napoleón corta candados. La tronzadora corta metal más grueso." },
+        { "num": "2", "quien": "Bombero 2", "color": "#c4881b", "pide": "Para hacer palanca en la puerta", "vale": ["Halligan", "TNT", "Palanca"], "porque": "Se separa la hoja del marco haciendo palanca." }
+      ],
+      "decisiones": [
+        { "paso": 2, "pregunta": "El Q8 es la primera unidad de escala. ¿Qué hace primero al llegar?", "opciones": ["Búsqueda y rescate primaria", "Entrada forzada", "Iluminación"], "porque": "Según el POC-008, después vienen entradas forzadas, ventilación, iluminación y salvataje." }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,26 @@
  "fuente": "Escena Assets/Scenes/OctavaCcp/CarroQ8.unity del proyecto Unity del 21-05-2026 (E:\\trabajos\\Unity\\CarroBombaAR), exportada el 19-12-2026 con glTFast 6.14.1.",
  "compartimentos": [
   {
+   "id": "CAB",
+   "nombre": "Cabina",
+   "lado": "cabina",
+   "tipo": "cabina",
+   "armazon": "CarroRotate/CarroQ8",
+   "corte": {
+    "desdeX": 1.0,
+    "y": 1.72,
+    "z": 1.45
+   },
+   "dentro": [
+    "asientoTrasero",
+    "ruedas",
+    "volante",
+    "pCube20",
+    "barrabaja",
+    "CubreRueda"
+   ]
+  },
+  {
    "id": "P1",
    "nombre": "P1",
    "lado": "piloto",
@@ -114,6 +134,35 @@
  ],
  "herramientas": [
   {
+   "id": "era-cabina",
+   "nombre": "ERA",
+   "comp": "CAB",
+   "usos": "Protección respiratoria / Incendios estructurales y espacios confinados",
+   "descripcion": "Permite al bombero respirar en ambientes con humo, gases tóxicos o poco oxígeno. Incluye máscara, válvula, arnés y bombona. Es clave en incendios estructurales y espacios confinados.",
+   "video": "https://www.youtube.com/watch?v=l9PyRcfuwC4",
+   "ruta": "CarroRotate/carro/Cabina/ERA",
+   "pendiente": false,
+   "proc": null,
+   "estado": "ejemplo",
+   "etiqueta": "ERA de los asientos",
+   "saca": "CarroRotate/carro/Cabina/ERA/ERA (11)",
+   "ancla": "CarroRotate/carro/Cabina/ERA/ERA (9)"
+  },
+  {
+   "id": "mascaras",
+   "nombre": "Máscaras de ERA",
+   "comp": "CAB",
+   "usos": "Protección respiratoria",
+   "descripcion": "Máscaras de los equipos de respiración. Van en la cabina, a mano de quienes viajan en los asientos.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/mascaras",
+   "pendiente": false,
+   "proc": null,
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/mascaras/mascaras (1)/mascara (4)",
+   "ancla": "CarroRotate/Herramientas/mascaras/mascaras (1)/mascara (3)"
+  },
+  {
    "id": "era-p1",
    "nombre": "ERA",
    "comp": "P1",
@@ -129,7 +178,8 @@
    ],
    "pendiente": false,
    "proc": null,
-   "estado": "ejemplo"
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/P1/ERA_IZQ/ERA (1)"
   },
   {
    "id": "extintor-de-agua-foco",
@@ -217,7 +267,8 @@
    ],
    "pendiente": false,
    "proc": null,
-   "estado": "ejemplo"
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/P2/Carrete eléctrico /Carrete (1)"
   },
   {
    "id": "aire-comprimido-p2",
@@ -235,7 +286,8 @@
    ],
    "pendiente": false,
    "proc": null,
-   "estado": "ejemplo"
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/P2/AireComprimidoIzq/aireComprimido (9)"
   },
   {
    "id": "herramientas-electricas",
@@ -253,7 +305,8 @@
    ],
    "pendiente": false,
    "proc": null,
-   "estado": "ejemplo"
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/P2/Herramientas Electricas/Caja (1)"
   },
   {
    "id": "generador-p3",
@@ -289,7 +342,8 @@
    ],
    "pendiente": false,
    "proc": null,
-   "estado": "ejemplo"
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/P4/Ventilador/default"
   },
   {
    "id": "bolso-de-rescate",
@@ -323,7 +377,8 @@
     -0.1748
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "saca": "CarroRotate/Herramientas/C1/Tronzadora/Tronzadora"
   },
   {
    "id": "era-c1",
@@ -339,6 +394,19 @@
     0.2809,
     -0.4942
    ],
+   "pendiente": false,
+   "proc": null,
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/C1/ERA_Der/ERA (1)"
+  },
+  {
+   "id": "tabla-rescate",
+   "nombre": "Tabla de rescate",
+   "comp": "C1",
+   "usos": "Traslado de víctimas",
+   "descripcion": "Tabla rígida para inmovilizar y trasladar a una persona lesionada.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/C1/TablaRescate",
    "pendiente": false,
    "proc": null,
    "estado": "ejemplo"
@@ -358,24 +426,73 @@
     -1.7258
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "corta": true,
+   "saca": "CarroRotate/Herramientas/C2/Hachas/fire_axe"
   },
   {
-   "id": "herramientas-de-entrada-forzada",
-   "nombre": "Herramientas de entrada forzada",
+   "id": "halligan",
+   "nombre": "Halligan",
    "comp": "C2",
-   "usos": "Entrada Forzada / Corte / Palanca",
-   "descripcion": "Arsenal manual completo para vencer resistencias. Incluye corte de candados (Napoleón), herramientas multipropósito (TNT) y palancas de alto torque.",
+   "usos": "Entrada forzada / Palanca",
+   "descripcion": "Barra de una pieza con horquilla en un extremo, y cuña y punta en el otro. Sirve para abrir puertas haciendo palanca, enganchar y golpear.",
    "video": "",
-   "ruta": "CarroRotate/Herramientas/C2/HerramientasCortas",
-   "cam": "CarroRotate/Herramientas/C2/HerramientasCortas/Camera",
-   "mira": [
-    -0.3194,
-    -0.2237,
-    -1.6985
+   "rutas": [
+    "CarroRotate/Herramientas/C2/HerramientasCortas/Halligan",
+    "CarroRotate/Herramientas/C2/HerramientasCortas/Halligan (2)"
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "corta": true,
+   "estado": "ejemplo",
+   "ancla": "CarroRotate/Herramientas/C2/HerramientasCortas/Halligan (2)"
+  },
+  {
+   "id": "tnt",
+   "nombre": "TNT",
+   "comp": "C2",
+   "usos": "Entrada forzada / Multipropósito",
+   "descripcion": "Herramienta multipropósito: corta, golpea, engancha y hace palanca con un solo mango.",
+   "video": "",
+   "rutas": [
+    "CarroRotate/Herramientas/C2/HerramientasCortas/TNT",
+    "CarroRotate/Herramientas/C2/HerramientasCortas/TNT (1)"
+   ],
+   "pendiente": false,
+   "proc": null,
+   "corta": true,
+   "estado": "ejemplo",
+   "ancla": "CarroRotate/Herramientas/C2/HerramientasCortas/TNT (1)"
+  },
+  {
+   "id": "palanca",
+   "nombre": "Palanca",
+   "comp": "C2",
+   "usos": "Entrada forzada / Palanca",
+   "descripcion": "Barra de acero para separar, levantar y vencer cierres.",
+   "video": "",
+   "rutas": [
+    "CarroRotate/Herramientas/C2/HerramientasCortas/palanca"
+   ],
+   "pendiente": false,
+   "proc": null,
+   "corta": true,
+   "estado": "ejemplo"
+  },
+  {
+   "id": "napoleon",
+   "nombre": "Napoleón",
+   "comp": "C2",
+   "usos": "Entrada forzada / Corte",
+   "descripcion": "Cortapernos manual. Corta candados, cadenas y barras delgadas.",
+   "video": "",
+   "rutas": [
+    "CarroRotate/Herramientas/C2/HerramientasCortas/napoleon"
+   ],
+   "pendiente": false,
+   "proc": null,
+   "corta": true,
+   "estado": "ejemplo"
   },
   {
    "id": "motosierra",
@@ -392,7 +509,8 @@
     -0.956
    ],
    "pendiente": false,
-   "proc": null
+   "proc": null,
+   "saca": "CarroRotate/Herramientas/C2/Motosierra/Cube"
   },
   {
    "id": "bolsauniforme",
@@ -410,7 +528,8 @@
    ],
    "pendiente": false,
    "proc": null,
-   "estado": "ejemplo"
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/C3/BolsaUniforme/BolsaUniforme"
   },
   {
    "id": "aire-comprimido-c3",
@@ -428,7 +547,8 @@
    ],
    "pendiente": false,
    "proc": null,
-   "estado": "ejemplo"
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/C3/AireComprimidoDer/aireComprimido (1)"
   },
   {
    "id": "generador-c4",
@@ -464,7 +584,8 @@
    ],
    "pendiente": false,
    "proc": null,
-   "estado": "ejemplo"
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/C4/CajasIzq/Caja"
   },
   {
    "id": "escala",
@@ -482,7 +603,21 @@
    ],
    "pendiente": false,
    "proc": null,
-   "estado": "ejemplo"
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/Trasera/escala/Escala (4)"
+  },
+  {
+   "id": "bichero",
+   "nombre": "Bichero (gancho)",
+   "comp": "T",
+   "usos": "Romper y barrer a distancia",
+   "descripcion": "Vara larga con gancho. En V.E.I.S. se usa para romper la ventana, limpiar el vidrio, barrer el piso y probar que resiste antes de entrar.",
+   "video": "",
+   "ruta": "CarroRotate/Herramientas/Trasera/Bichero",
+   "pendiente": false,
+   "proc": null,
+   "estado": "ejemplo",
+   "saca": "CarroRotate/Herramientas/Trasera/Bichero/Bichero (1)"
   }
  ]
 }

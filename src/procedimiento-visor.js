@@ -577,5 +577,27 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     await open(fallbackId);
   }
 
-  return { open, ensureOpen, stopAnim };
+  // plano quieto del comienzo de un paso, para las simulaciones
+  async function mapa(procId, stepIdx) {
+    const proc = await loadProcById(procId);
+    const { plano, pasos } = proc;
+    const estados = resolveElementStates(plano, pasos, stepIdx, 0);
+    const muros = (plano.muros || [])
+      .map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cfd3d8" stroke-width="3" stroke-linecap="square"/>`)
+      .join('');
+    const gente = getActors(proc)
+      .map((a) => {
+        let pt = null;
+        for (let i = 0; i <= stepIdx; i++) {
+          const ruta = routeForActor(pasos[i], a.id, 'der', pt);
+          if (ruta.length) pt = i < stepIdx ? ruta[ruta.length - 1] : ruta[0];
+        }
+        if (!pt || a.simbolo) return '';
+        return `<g transform="translate(${pt[0]},${pt[1]})"><circle r="8.5" fill="${esc(a.color || '#b30d0a')}" stroke="#fff" stroke-width="1.8"/><text y="0.5" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="9.5" font-weight="700">${esc(a.numero || '')}</text></g>`;
+      })
+      .join('');
+    return `<svg viewBox="${esc(plano.viewBox)}" aria-hidden="true">${renderSimbolosDefs()}${renderFondo(plano.fondo)}${renderElementosMap(plano, estados)}${muros}${gente}</svg>`;
+  }
+
+  return { open, ensureOpen, stopAnim, mapa };
 }

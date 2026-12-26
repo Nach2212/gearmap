@@ -3,7 +3,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { createMissionController } from './mision.js';
+import { createSimController } from './simulacion.js';
+import { createTestController } from './test.js';
 import { createProcViewer, loadProcIndex } from './procedimiento-visor.js';
 
 const $ = (id) => document.getElementById(id);
@@ -35,7 +36,7 @@ const PROC = Object.fromEntries(PROCS.map((p) => [p.id, p]));
 let procIndex = [];
 function renderProcList(items) {
   procIndex = items;
-  $('listaProc').innerHTML = items.map((item) => {
+  const tarjeta = (item) => {
     const cover = item.portada
       ? `<img loading="lazy" src="img/${esc(item.portada)}.webp" alt="${esc(item.titulo)}">`
       : `<span class="proc-cover" style="background-image:url(${esc(item.fondo || 'img/fondo-proc.webp')})"><span>${esc(item.titulo)}</span></span>`;
@@ -46,7 +47,11 @@ function renderProcList(items) {
       return `<button type="button" class="proc-card press" data-proc-open="${esc(item.guia)}">${cover}</button>`;
     }
     return `<a class="proc-card press" href="${esc(item.pdf)}" target="_blank" rel="noopener">${cover}</a>`;
-  }).join('');
+  };
+  const interactivo = (item) => Boolean(item.guia || (item.guias && item.guias.length));
+  $('listaProc').innerHTML =
+    '<div class="grupo">Paso a paso</div>' + items.filter(interactivo).map(tarjeta).join('') +
+    '<div class="grupo">Documentos PDF</div>' + items.filter((x) => !interactivo(x)).map(tarjeta).join('');
 }
 loadProcIndex().then(renderProcList).catch(console.error);
 
@@ -207,19 +212,24 @@ bi.onclick = () => {
 };
 
 $('carroAtras').onclick = () => {
-  if (state.open) closeComp();
+  if ($('buscar').classList.contains('on')) cerrarBuscador();
+  else if (state.open && state.mode === 'exp') closeComp();
+  else if (state.mode !== 'exp') setMode('exp');
   else if (history.length > 1 && location.hash === '#carro') history.back();
   else go('octava');
 };
 
 // ---------- 3D ----------
 const visor = $('visor');
+// la versión de prueba privada entrega el modelo como texto
+const MODELO = import.meta.env.VITE_MODELO || 'carro-q8.glb';
 let renderer;
 let scene;
 let camera;
 let controls;
 let floor;
-const state = { mode: 'exp', open: null, sel: null, cam: null, test: null };
+const state = { mode: 'exp', open: null, sel: null, cam: null, off: 0, offTo: 0 };
+const cortes = [];
 let DATA = null;
 const comps = {};
 const tools = [];
@@ -230,27 +240,78 @@ let started = false;
 let ready = false;
 const TRUCK = {};
 let tagEls = [];
-let selectedNames = new Set();
 const v3 = new THREE.Vector3();
 const clock = new THREE.Clock();
 
-const missionCtrl = createMissionController({
+// ventana única para menús, preguntas y resultados
+function modal(html, alTocar) {
+  const box = $('modalBox');
+  box.innerHTML = html;
+  box.scrollTop = 0;
+  box.onclick = alTocar;
+  $('modal').classList.add('on');
+  $('carro').classList.add('con-modal');
+}
+
+function cerrarModal() {
+  $('modal').classList.remove('on');
+  $('carro').classList.remove('con-modal');
+  $('modalBox').innerHTML = '';
+}
+
+function pintarBrillo(encendida) {
+  for (const x of tools) {
+    const on = encendida(x);
+    for (const m of x.mats) m.emissive.setHex(on ? (state.mode === 'exp' ? 0x2e2300 : 0x6b5200) : 0x000000);
+  }
+}
+
+const compNombre = (id) => (id === 'T' ? 'Trasera' : comps[id].nombre);
+
+const comun = {
   $,
   esc,
   storage,
-  getComps: () => comps,
   getTools: () => tools,
-  closeComp: () => closeComp(),
-  setSelectedNames: (names) => {
-    selectedNames = new Set(names);
-    for (const x of tools) {
-      const on = selectedNames.has(x.nombre);
-      for (const m of x.mats) m.emissive.setHex(on ? 0x6b5200 : 0x000000);
-    }
+  compNombre,
+  openComp: (id) => openComp(id),
+  closeComp: () => state.open && closeComp(),
+  modal,
+  cerrarModal,
+  layout: () => layout(),
+  onExit: () => setMode('exp')
+};
+
+const testCtrl = createTestController({
+  ...comun,
+  mostrar: (t) => {
+    if (state.open !== t.comp) openComp(t.comp);
+    select(t);
+    layout();
+    enfocar(t);
+  },
+  limpiar: () => select(null),
+  verEnCarro: (t) => {
+    setMode('exp');
+    abrirHerramienta(t);
+  }
+});
+
+const simCtrl = createSimController({
+  ...comun,
+  marcar: (nombres) => {
+    marcadas = new Set(nombres);
+    pintarBrillo((x) => marcadas.has(x.nombre));
     updateTags();
   },
-  onExit: () => setMode('exp')
+  mapa: (id, paso) => procViewer.mapa(id, paso),
+  abrirGuia: (id) => {
+    procViewer.open(id).catch(console.error);
+    go('procVisor');
+  }
 });
+let marcadas = new Set();
+const modo = () => (state.mode === 'test' ? testCtrl : state.mode === 'sim' ? simCtrl : null);
 
 function resize() {
   if (!renderer) return;
@@ -258,7 +319,45 @@ function resize() {
   const h = visor.clientHeight || 1;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  layout(true);
+  if (ready && !state.cam) {
+    if (state.sel && $('info').classList.contains('on')) enfocar(state.sel, true);
+    else if (state.open) {
+      const v = camFor(state.open);
+      fly(v.pos, v.tgt, true);
+    } else overview(true);
+  }
+}
+
+// deja el modelo centrado en el espacio que no tapan los paneles
+function layout(now) {
+  if (!camera) return;
+  const base = visor.getBoundingClientRect();
+  let arriba = 0;
+  let abajo = 0;
+  for (const id of ['barra', 'lugar', 'test', 'simHud']) {
+    if (id === 'lugar' && $('info').classList.contains('on')) continue;
+    const b = $(id).getBoundingClientRect();
+    if (b.height) arriba = Math.max(arriba, b.bottom - base.top);
+  }
+  for (const id of ['comps', 'bandeja', 'opciones', 'info']) {
+    const el = $(id);
+    if (id === 'info' && !el.classList.contains('on')) continue;
+    if (el.offsetHeight) abajo = Math.max(abajo, base.height - (id === 'info' ? base.height - el.offsetHeight : el.getBoundingClientRect().top - base.top));
+  }
+  const h = base.height || 1;
+  state.libre = Math.max(0.3, (h - arriba - abajo) / h);
+  state.arriba = arriba;
+  state.abajo = abajo;
+  state.offTo = (abajo - arriba) / 2;
+  if (now || reduce) state.off = state.offTo;
+  aplicarCentro();
+}
+
+function aplicarCentro() {
+  const w = visor.clientWidth || 1;
+  const h = visor.clientHeight || 1;
+  camera.setViewOffset(w, h, 0, state.off, w, h);
 }
 
 function showGlError(lost) {
@@ -303,6 +402,7 @@ function startModel() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
+  renderer.localClippingEnabled = true;
   visor.prepend(renderer.domElement);
 
   scene = new THREE.Scene();
@@ -311,7 +411,7 @@ function startModel() {
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
-  controls.minDistance = 1.6;
+  controls.minDistance = 0.9;
   controls.maxDistance = 40;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.enablePan = false;
@@ -352,8 +452,12 @@ function startModel() {
   Promise.all([
     fetch('carro-q8.json').then((r) => r.json()),
     (async () => {
-      const r = await fetch('carro-q8.glb');
+      const r = await fetch(MODELO);
       if (!r.ok) throw new Error('modelo ' + r.status);
+      if (MODELO.endsWith('.txt')) {
+        const b64 = atob((await r.text()).trim());
+        return loader.parseAsync(Uint8Array.from(b64, (c) => c.charCodeAt(0)).buffer, '');
+      }
       if (!r.body || !r.body.getReader) {
         return loader.parseAsync(await r.arrayBuffer(), '');
       }
@@ -392,6 +496,7 @@ function startModel() {
 
 function leaveCarro() {
   if (!ready) return;
+  cerrarBuscador();
   if (state.mode !== 'exp') setMode('exp');
   if (state.open) closeComp();
   closeInfo();
@@ -404,20 +509,22 @@ function build(data, gltf) {
   scene.add(root);
   root.updateMatrixWorld(true);
 
+  // los nombres salen del archivo: three los repite mal cuando varias piezas comparten malla
   const json = gltf.parser.json;
-  const assoc = gltf.parser.associations;
-  const nameOf = (o) => {
-    const a = assoc.get(o);
-    return a && a.nodes !== undefined ? json.nodes[a.nodes].name : o.name;
-  };
   const byPath = new Map();
-  (function walk(o, path) {
-    for (const ch of o.children) {
-      const p = path ? path + '/' + nameOf(ch) : nameOf(ch);
+  const nombres = new Map();
+  (function walk(o, hijos, path) {
+    const desde = o.children.length - hijos.length;
+    hijos.forEach((n, i) => {
+      const ch = o.children[desde + i];
+      const def = json.nodes[n];
+      const p = path ? path + '/' + def.name : def.name;
+      nombres.set(ch, def.name);
       if (!byPath.has(p)) byPath.set(p, ch);
-      walk(ch, p);
-    }
-  })(root, '');
+      walk(ch, def.children || [], p);
+    });
+  })(root, json.scenes[json.scene || 0].nodes, '');
+  const nameOf = (o) => nombres.get(o) || o.name;
   const node = (p) => byPath.get(p) || null;
   const carro = node('CarroRotate') || root;
 
@@ -460,25 +567,32 @@ function build(data, gltf) {
   floor.visible = true;
 
   for (const t of data.herramientas) {
-    const g = node(t.ruta);
-    if (!g) continue;
+    const grupos = (t.rutas || [t.ruta]).map(node).filter(Boolean);
+    for (const r of [...(t.rutas || [t.ruta]), t.saca, t.ancla]) if (r && !node(r)) console.warn('falta en el modelo:', r);
+    if (!grupos.length) continue;
     const mats = [];
-    g.traverse((o) => {
-      if (o.isMesh) {
+    const tt = { ...t, grupos, mats, box: new THREE.Box3() };
+    for (const g of grupos) {
+      g.traverse((o) => {
+        if (!o.isMesh) return;
         o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
         [].concat(o.material).forEach((m) => m.emissive && mats.push(m));
-        toolOf.set(o, null);
-      }
-    });
-    const tt = { ...t, g, mats };
-    g.traverse((o) => {
-      if (o.isMesh) toolOf.set(o, tt);
-    });
+        toolOf.set(o, tt);
+        tt.box.expandByObject(o);
+      });
+    }
+    const n = node(t.saca) || grupos[0];
+    const caja = new THREE.Box3().setFromObject(n);
+    tt.saca = { n, caja, base: n.position.clone(), paso: new THREE.Vector3(), ve: new THREE.Vector3(), k: 0, kTo: 0 };
     tools.push(tt);
   }
 
   const M = carro.matrixWorld;
   for (const c of data.compartimentos) {
+    if (c.tipo === 'cabina') {
+      comps[c.id] = armarCabina(c, node(c.armazon), nameOf);
+      continue;
+    }
     const door = node(c.puerta);
     if (!door) continue;
     const b = new THREE.Box3().setFromObject(door);
@@ -502,43 +616,112 @@ function build(data, gltf) {
     });
     const inner = b.clone();
     for (const t of tools) {
-      if (t.comp === c.id) inner.expandByObject(t.g);
+      if (t.comp === c.id) inner.union(t.box);
     }
     comps[c.id] = { ...c, pivot, box: b, inner, ctr, dir, k: 1, kTo: 1 };
   }
 
   root.updateMatrixWorld(true);
+  for (const t of tools) {
+    // cuánto avanza la herramienta para quedar afuera del compartimento, en coordenadas de su padre
+    const c = comps[t.comp];
+    const sc = t.saca;
+    if (c.tipo === 'cabina') sc.ve.set(0.25, 0.75, 0.35);
+    else {
+      const ancho = sc.caja.getSize(new THREE.Vector3());
+      const fondo = Math.abs(c.dir.x) > Math.abs(c.dir.z) ? ancho.x : ancho.z;
+      const borde = c.ctr.clone().addScaledVector(c.dir, 0.25 + fondo / 2);
+      const largo = borde.sub(sc.caja.getCenter(new THREE.Vector3())).dot(c.dir);
+      sc.ve.copy(c.dir).multiplyScalar(largo);
+      sc.ve.y += 0.12;
+    }
+    const m = new THREE.Matrix3().setFromMatrix4(sc.n.parent.matrixWorld).invert();
+    sc.paso.copy(sc.ve).applyMatrix3(m);
+  }
   root.traverseVisible((o) => {
     if (o.isMesh) blockers.push(o);
   });
 
   for (const t of tools) {
-    const bb = new THREE.Box3();
-    t.g.traverseVisible((o) => {
-      if (o.isMesh) bb.expandByObject(o);
-    });
+    const bb = t.ancla ? new THREE.Box3().setFromObject(node(t.ancla)) : t.box;
     t.anchor = new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y + 0.05, (bb.min.z + bb.max.z) / 2);
   }
 
   controls.maxDistance = Math.max(20, TRUCK.size.length() * 3);
+  for (const c of Object.values(comps)) if (c.aplicar) c.aplicar(1);
   buildChips();
   buildTags();
+  ui();
   resize();
   overview(true);
-  ui();
   $('load').style.display = 'none';
   ready = true;
   if (current === 'carro') renderer.setAnimationLoop(tick);
 }
 
+// la cabina no tiene cortina: se corta el techo y el costado para mirar adentro
+function armarCabina(c, armazon, nameOf) {
+  const box = new THREE.Box3();
+  const techo = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+  const costado = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+  const copias = new Map();
+  const cortar = (m) => {
+    if (!copias.has(m)) {
+      const k = m.clone();
+      k.clippingPlanes = [techo, costado];
+      k.side = THREE.DoubleSide;
+      copias.set(m, k);
+    }
+    return copias.get(m);
+  };
+  for (const parte of armazon.children) {
+    if (c.dentro.includes(nameOf(parte))) continue;
+    parte.traverse((o) => {
+      if (!o.isMesh) return;
+      const b = new THREE.Box3().setFromObject(o);
+      if ((b.min.x + b.max.x) / 2 < c.corte.desdeX) return;
+      o.material = Array.isArray(o.material) ? o.material.map(cortar) : cortar(o.material);
+      doorOf.set(o, c.id);
+      box.union(b);
+    });
+  }
+  const inner = new THREE.Box3();
+  for (const t of tools) if (t.comp === c.id) inner.union(t.box);
+  const ctr = box.getCenter(new THREE.Vector3());
+  ctr.y = box.max.y;
+  cortes.push(techo, costado);
+  return {
+    ...c,
+    box,
+    inner,
+    ctr,
+    dir: new THREE.Vector3(0.45, 0, 0.9).normalize(),
+    alto: 1.05,
+    k: 1,
+    kTo: 1,
+    aplicar(k) {
+      const a = Math.min(1, (1 - k) / 0.9);
+      techo.constant = THREE.MathUtils.lerp(box.max.y + 0.05, c.corte.y, a);
+      costado.constant = THREE.MathUtils.lerp(box.max.z + 0.05, c.corte.z, a);
+    }
+  };
+}
+
 // ---------- camera ----------
 function fitDist(halfW, halfH) {
   const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  return Math.max(halfH / t, halfW / (t * camera.aspect));
+  return Math.max(halfH / (t * (state.libre || 1)), halfW / (t * camera.aspect));
 }
 
 function camFor(id) {
   const c = comps[id];
+  if (c.tipo === 'cabina') {
+    const dir = c.dir.clone();
+    dir.y = c.alto;
+    dir.normalize();
+    const { ctr, dist } = cabe(c.inner, dir);
+    return { pos: ctr.clone().addScaledVector(dir, dist * 1.12), tgt: ctr };
+  }
   const s = c.inner.getSize(new THREE.Vector3());
   const ctr = c.inner.getCenter(new THREE.Vector3());
   const across = Math.abs(c.dir.x) > Math.abs(c.dir.z) ? s.z : s.x;
@@ -550,13 +733,45 @@ function camFor(id) {
   return { pos, tgt };
 }
 
+// distancia para que una caja entera quepa en lo que dejan libre los paneles
+function cabe(caja, dir) {
+  const ctr = caja.getCenter(new THREE.Vector3());
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const der = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
+  const arr = dir.clone().cross(der);
+  let dist = 0;
+  for (let i = 0; i < 8; i++) {
+    const p = new THREE.Vector3(
+      i & 1 ? caja.max.x : caja.min.x,
+      i & 2 ? caja.max.y : caja.min.y,
+      i & 4 ? caja.max.z : caja.min.z
+    ).sub(ctr);
+    const cerca = p.dot(dir);
+    dist = Math.max(
+      dist,
+      cerca + Math.abs(p.dot(der)) / (t * camera.aspect),
+      cerca + Math.abs(p.dot(arr)) / (t * (state.libre || 1))
+    );
+  }
+  return { ctr, dist };
+}
+
+// la herramienta sale del compartimento y la cámara se acerca a mirarla
+function enfocar(t, now) {
+  const c = comps[t.comp];
+  const dir = c.dir.clone();
+  dir.y = c.tipo === 'cabina' ? 0.75 : 0.42;
+  dir.normalize();
+  const caja = t.saca.caja.clone().translate(t.saca.ve);
+  const { ctr, dist } = cabe(caja, dir);
+  fly(ctr.clone().addScaledVector(dir, Math.max(1.1, dist * 1.18)), ctr, now);
+}
+
 function overview(now) {
-  const s = TRUCK.size;
-  const ctr = TRUCK.ctr.clone();
-  ctr.y = TRUCK.box.min.y + s.y * 0.42;
-  const dir = new THREE.Vector3(0.62, 0.42, 0.66).normalize();
-  const dist = fitDist(s.length() * 0.44, s.y * 0.8);
-  fly(ctr.clone().addScaledVector(dir, dist), ctr, now);
+  const alto = camera.aspect < 1;
+  const dir = new THREE.Vector3(alto ? 0.85 : 0.6, alto ? 0.55 : 0.4, 0.7).normalize();
+  const { ctr, dist } = cabe(TRUCK.box, dir);
+  fly(ctr.clone().addScaledVector(dir, dist * 0.94), ctr, now);
 }
 
 function fly(pos, tgt, now) {
@@ -571,42 +786,38 @@ function fly(pos, tgt, now) {
 }
 
 // ---------- abrir / cerrar compartimentos ----------
-function openComp(id, keepInfo) {
+function openComp(id) {
   if (state.open && state.open !== id) comps[state.open].kTo = 1;
   state.open = id;
   comps[id].kTo = 0.06;
   controls.autoRotate = false;
+  closeInfo();
+  if (state.mode !== 'sim') select(null);
+  ui();
   const v = camFor(id);
   fly(v.pos, v.tgt);
-  if (!keepInfo) {
-    closeInfo();
-    select(null);
-  }
-  ui();
 }
 
 function closeComp() {
   if (state.open) comps[state.open].kTo = 1;
   state.open = null;
-  select(null);
+  if (state.mode !== 'sim') select(null);
   closeInfo();
-  overview();
   ui();
+  overview();
+}
+
+function abrirHerramienta(t) {
+  if (state.open !== t.comp) openComp(t.comp);
+  select(t);
+  info(t);
 }
 
 // ---------- ficha ----------
 function select(t) {
-  for (const x of tools) {
-    for (const m of x.mats) m.emissive.setHex(0x000000);
-  }
   state.sel = t;
-  if (t) {
-    for (const x of tools) {
-      if (x.id === t.id) {
-        for (const m of x.mats) m.emissive.setHex(0x6b5200);
-      }
-    }
-  }
+  for (const x of tools) x.saca.kTo = x === t ? 1 : 0;
+  pintarBrillo((x) => x === t);
   updateTags();
 }
 
@@ -618,27 +829,86 @@ function isLocalVideo(url) {
 function info(t) {
   const c = comps[t.comp];
   const p = PROC[t.proc];
-  const lado = c.lado === 'atras' ? 'Compartimento trasero' : `Compartimento ${c.nombre} · lado ${c.lado}`;
+  const lado = lugarDe(c);
+  const otras = tools.filter((x) => x.nombre === t.nombre && x.comp !== t.comp);
   const localVid = isLocalVideo(t.video);
   $('info').innerHTML =
     `<div class="k">${esc(lado)}</div><h3>${esc(t.nombre)}</h3>` +
     (t.usos ? `<div class="usos">${esc(t.usos)}</div>` : '') +
     (t.descripcion ? `<p>${esc(t.descripcion)}</p>` : '<p class="pend">Ficha por validar con la compañía.</p>') +
     (localVid ? `<video class="ficha-vid" controls playsinline preload="metadata" src="${esc(t.video)}"></video>` : '') +
+    (otras.length
+      ? `<div class="tambien"><span>También en</span>${otras.map((x) => `<button type="button" class="press" data-t="${esc(x.id)}">${esc(compNombre(x.comp))}</button>`).join('')}</div>`
+      : '') +
     '<div class="acc">' +
     (t.video && !localVid ? `<a class="video press" href="${esc(t.video)}" target="_blank" rel="noopener">Ver video</a>` : '') +
     (p ? `<a class="doc press" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>` : '') +
     '<button class="cerrar press" id="iClose" aria-label="Cerrar ficha">Cerrar</button></div>';
+  $('info').scrollTop = 0;
   $('info').classList.add('on');
+  $('carro').classList.add('con-ficha');
   $('iClose').onclick = () => {
     closeInfo();
     select(null);
+    const v = camFor(t.comp);
+    fly(v.pos, v.tgt);
   };
+  for (const b of $('info').querySelectorAll('[data-t]')) {
+    b.onclick = () => abrirHerramienta(tools.find((x) => x.id === b.dataset.t));
+  }
+  layout();
+  enfocar(t);
+}
+
+function lugarDe(c) {
+  if (c.tipo === 'cabina') return 'Cabina';
+  return c.lado === 'atras' ? 'Compartimento trasero' : `Compartimento ${c.nombre} · lado ${c.lado}`;
 }
 
 function closeInfo() {
+  if (!$('info').classList.contains('on')) return;
   $('info').classList.remove('on');
+  $('carro').classList.remove('con-ficha');
+  layout();
 }
+
+// ---------- buscador ----------
+const plano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function pintarBuscador() {
+  const q = plano($('bTxt').value.trim());
+  const nombres = [...new Set(tools.map((t) => t.nombre))].sort((a, b) => a.localeCompare(b, 'es'));
+  const filas = nombres
+    .map((n) => ({ n, en: tools.filter((t) => t.nombre === n) }))
+    .filter(({ n, en }) => !q || plano(n + ' ' + en.map((t) => `${t.usos} ${compNombre(t.comp)}`).join(' ')).includes(q));
+  $('bLista').innerHTML = filas.length
+    ? filas
+        .map(({ n, en }) => `<li><b>${esc(n)}</b><span>${en.map((t) => `<button type="button" class="press" data-t="${esc(t.id)}" aria-label="${esc(n)} en ${esc(compNombre(t.comp))}">${esc(compNombre(t.comp))}</button>`).join('')}</span></li>`)
+        .join('')
+    : '<li class="nada">No está en el carro con ese nombre.</li>';
+}
+
+function cerrarBuscador() {
+  $('bTxt').blur();
+  $('buscar').classList.remove('on');
+}
+
+$('btnBuscar').onclick = () => {
+  if (!ready) return;
+  $('bTxt').value = '';
+  pintarBuscador();
+  $('bLista').scrollTop = 0;
+  $('buscar').classList.add('on');
+};
+$('bCerrar').onclick = cerrarBuscador;
+$('bTxt').oninput = pintarBuscador;
+$('bLista').onclick = (e) => {
+  const li = e.target.closest('li');
+  const b = e.target.closest('[data-t]') || (li && li.querySelector('[data-t]'));
+  if (!b) return;
+  cerrarBuscador();
+  abrirHerramienta(tools.find((t) => t.id === b.dataset.t));
+};
 
 // ---------- etiquetas sobre el modelo ----------
 function buildTags() {
@@ -647,17 +917,18 @@ function buildTags() {
     kind: 'door',
     id: c.id,
     label: c.nombre,
-    p: c.ctr.clone().addScaledVector(c.dir, 0.12)
+    dir: c.tipo === 'cabina' ? null : c.dir,
+    p: c.ctr.clone().addScaledVector(c.dir, c.tipo === 'cabina' ? 0 : 0.12)
   }));
   const tl = tools.map((t) => ({ kind: 'tool', t, p: t.anchor }));
   tagEls = [...doors, ...tl].map((d) => {
     const el = document.createElement('button');
-    el.className = 'tag' + (d.kind === 'door' ? ' door' : '');
-    el.textContent = d.kind === 'door' ? d.label : d.t.nombre;
+    el.className = 'tag ' + d.kind;
+    el.innerHTML = `${esc(d.kind === 'door' ? d.label : d.t.etiqueta || d.t.nombre)}${d.kind === 'door' ? '' : '<i></i>'}`;
     el.onclick = (e) => {
       e.stopPropagation();
       if (d.kind === 'door') {
-        if (state.open !== d.id) openComp(d.id);
+        tocarPuerta(d.id);
       } else {
         pickTool(d.t);
       }
@@ -671,7 +942,7 @@ function updateTags() {
   for (const d of tagEls) {
     const isSel =
       d.kind === 'tool' &&
-      ((state.sel && state.sel.id === d.t.id) || (state.mode === 'mission' && selectedNames.has(d.t.nombre)));
+      ((state.sel && state.sel.id === d.t.id) || (state.mode === 'sim' && marcadas.has(d.t.nombre)));
     d.el.classList.toggle('sel', Boolean(isSel));
   }
 }
@@ -679,51 +950,90 @@ function updateTags() {
 function placeTags() {
   const w = visor.clientWidth;
   const h = visor.clientHeight;
+  const vistas = [];
   for (const d of tagEls) {
     let show;
     if (d.kind === 'door') {
       show = !state.open && !state.cam;
+      // solo las puertas del lado que se está mirando
+      if (show && d.dir) show = v3.copy(camera.position).sub(d.p).dot(d.dir) > 0;
     } else {
-      show = (state.mode === 'exp' || state.mode === 'mission') && state.open === d.t.comp && !state.cam && comps[d.t.comp].k < 0.2;
+      show = !state.sel && state.open === d.t.comp && !state.cam && comps[d.t.comp].k < 0.2;
     }
     if (show) {
       v3.copy(d.p).project(camera);
       show = v3.z < 1 && Math.abs(v3.x) < 1.02 && Math.abs(v3.y) < 1.02;
     }
-    d.el.style.display = show ? '' : 'none';
-    if (show) {
-      d.el.style.transform = `translate(${((v3.x + 1) / 2) * w}px,${((1 - v3.y) / 2) * h}px) translate(-50%,${d.kind === 'door' ? '-50%' : '-100%'})`;
+    if (d.visible !== show) {
+      d.el.style.display = show ? '' : 'none';
+      d.visible = show;
     }
+    if (!show) continue;
+    if (!d.w) {
+      d.w = d.el.offsetWidth;
+      d.h = d.el.offsetHeight;
+    }
+    const x = Math.min(w - d.w / 2 - 6, Math.max(d.w / 2 + 6, ((v3.x + 1) / 2) * w));
+    const y = ((1 - v3.y) / 2) * h - (d.kind === 'door' ? d.h / 2 : d.h);
+    vistas.push({ d, x, y, y0: y });
+  }
+  // de abajo hacia arriba: la que choca con otra sube hasta quedar libre
+  vistas.sort((a, b) => b.y - a.y);
+  const puestas = [];
+  for (const v of vistas) {
+    for (let i = 0; i < puestas.length; i++) {
+      const p = puestas[i];
+      if (Math.abs(p.x - v.x) < (p.d.w + v.d.w) / 2 + 4 && v.y < p.y + p.d.h + 4 && v.y + v.d.h + 4 > p.y) {
+        v.y = p.y - v.d.h - 4;
+        i = -1;
+      }
+    }
+    puestas.push(v);
+    if (v.d.kind === 'tool') v.d.el.lastChild.style.height = `${Math.round(v.y0 - v.y + 9)}px`;
+    v.d.el.style.transform = `translate(${v.x.toFixed(1)}px,${v.y.toFixed(1)}px) translateX(-50%)`;
   }
 }
 
 // ---------- barra de compartimentos ----------
 function buildChips() {
   $('comps').innerHTML = Object.values(comps)
-    .map((c) => `<button class="press" data-c="${esc(c.id)}">${esc(c.nombre)}</button>`)
+    .map((c) => `<button type="button" class="press" data-c="${esc(c.id)}" style="grid-area:${esc(c.id)}">${esc(c.nombre)}</button>`)
     .join('');
   $('comps').onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    const id = b.dataset.c;
-    state.open === id ? closeComp() : openComp(id);
+    tocarPuerta(b.dataset.c);
   };
+}
+
+function tocarPuerta(id) {
+  if (!ready || $('modal').classList.contains('on')) return;
+  const m = modo();
+  if (m && m.onDoor(id)) return;
+  state.open === id ? closeComp() : openComp(id);
 }
 
 function ui() {
   for (const b of $('comps').children) b.classList.toggle('on', b.dataset.c === state.open);
   const c = state.open && comps[state.open];
   const n = c ? tools.filter((t) => t.comp === c.id).length : 0;
-  $('lugar').style.display = state.mode === 'exp' ? '' : 'none';
+  const libre = state.mode === 'exp';
+  $('lugar').style.display = libre ? '' : 'none';
   $('lugar').innerHTML = c
-    ? esc(c.nombre === 'Trasera' ? 'Compartimento trasero' : 'Compartimento ' + c.nombre) +
-      `<small>${n === 1 ? '1 herramienta' : n + ' herramientas'}</small>`
+    ? `${esc(lugarDe(c))}<small>${n === 1 ? '1 herramienta' : n + ' herramientas'}</small>`
     : 'Carro Q8<small>Unidad portaescalas</small>';
-  $('hint').style.opacity = state.open || state.mode !== 'exp' ? 0 : 1;
-  $('btnMision').setAttribute('aria-pressed', state.mode === 'mission');
-  $('btnMision').textContent = state.mode === 'mission' ? 'Salir de misión' : 'Modo Misión';
-  $('btnTest').setAttribute('aria-pressed', state.mode === 'test');
-  $('btnTest').textContent = state.mode === 'test' ? 'Salir del test' : 'Modo Test';
+  $('hint').classList.toggle('on', libre && !c);
+  // en el test las etiquetas quedan sin nombre: solo marcan dónde tocar
+  const ciegas = state.mode === 'test';
+  if ($('tags').classList.toggle('ciegas', ciegas) !== state.ciegas) {
+    state.ciegas = ciegas;
+    for (const d of tagEls) d.w = 0;
+  }
+  $('btnBuscar').hidden = !libre;
+  $('btnSim').hidden = !libre;
+  $('btnTest').hidden = !libre;
+  $('btnSalir').hidden = libre;
+  layout();
 }
 
 // ---------- toques sobre el modelo ----------
@@ -739,132 +1049,55 @@ function bindPicking() {
     const r = renderer.domElement.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const hit = ray.intersectObjects(blockers, false)[0];
+    const hit = ray
+      .intersectObjects(blockers, false)
+      .find((x) => !cortado(x));
     if (!hit) return;
     const t = toolOf.get(hit.object);
     const d = doorOf.get(hit.object);
     if (t) pickTool(t);
-    else if (d && comps[d].k > 0.5) openComp(d);
+    else if (d && comps[d].k > 0.5) tocarPuerta(d);
   });
 }
 
+// un toque sobre la parte recortada de la cabina no cuenta
+function cortado(hit) {
+  const m = [].concat(hit.object.material)[0];
+  return Boolean(m.clippingPlanes && m.clippingPlanes.some((p) => p.distanceToPoint(hit.point) < 0));
+}
+
 function pickTool(t) {
+  if ($('modal').classList.contains('on')) return;
   if (state.open !== t.comp) {
-    openComp(t.comp);
+    tocarPuerta(t.comp);
     return;
   }
-  if (state.mode === 'test') {
-    answer(t);
-    return;
-  }
-  if (state.mode === 'mission') {
-    missionCtrl.toggleTool(t);
+  const m = modo();
+  if (m) {
+    m.onTool(t);
     return;
   }
   select(t);
   info(t);
 }
 
-// ---------- modo test & modo misión ----------
+// ---------- test y simulación ----------
 function setMode(m) {
   state.mode = m;
+  testCtrl.cleanup();
+  simCtrl.cleanup();
+  cerrarModal();
   closeInfo();
   select(null);
-  missionCtrl.cleanup();
-  $('resultado').style.display = 'none';
-  $('test').style.display = m === 'test' ? 'block' : 'none';
   if (state.open) closeComp();
-  if (m === 'test') startTest();
-  else state.test = null;
-  if (m === 'mission') missionCtrl.openPicker();
-  ui();
+  else ui();
+  const c = modo();
+  if (c) c.openPicker();
 }
 
-$('btnTest').onclick = () => {
-  if (ready) setMode(state.mode === 'test' ? 'exp' : 'test');
-};
-
-$('btnMision').onclick = () => {
-  if (ready) setMode(state.mode === 'mission' ? 'exp' : 'mission');
-};
-
-function startTest() {
-  const pool = [...new Map(tools.filter((t) => !t.pendiente).map((t) => [t.nombre, t])).values()];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  state.test = { q: pool.slice(0, 10), i: 0, ok: 0, log: [], t0: performance.now(), busy: false };
-  showQ();
-}
-
-function showQ() {
-  const T = state.test;
-  const t = T.q[T.i];
-  $('tProg').textContent = `${T.i + 1}/${T.q.length}`;
-  $('tOk').textContent = T.ok + (T.ok === 1 ? ' correcta' : ' correctas');
-  $('tH').textContent = t.nombre;
-  $('tBar').style.width = `${(T.i / T.q.length) * 100}%`;
-  $('tFb').className = 'fb';
-  $('tFb').textContent = 'Abre el compartimento y toca la herramienta.';
-  T.t0 = performance.now();
-  T.busy = false;
-}
-
-function answer(t) {
-  const T = state.test;
-  if (!T || T.busy) return;
-  const q = T.q[T.i];
-  const good = t.nombre === q.nombre;
-  const s = (performance.now() - T.t0) / 1000;
-  T.busy = true;
-  T.log.push({ q, good, s });
-  if (good) T.ok++;
-  select(t);
-  try {
-    navigator.vibrate && navigator.vibrate(good ? 40 : [60, 40, 60]);
-  } catch {}
-  $('tFb').className = 'fb ' + (good ? 'ok' : 'no');
-  $('tFb').textContent = good
-    ? `¡Correcto! ${s.toFixed(1)} s`
-    : `No. ${q.nombre} está en ${comps[q.comp].nombre === 'Trasera' ? 'el compartimento trasero' : comps[q.comp].nombre}`;
-  setTimeout(() => {
-    select(null);
-    if (state.mode !== 'test') return;
-    T.i++;
-    if (state.open) closeComp();
-    if (T.i >= T.q.length) finish();
-    else showQ();
-  }, 1500);
-}
-
-function finish() {
-  const T = state.test;
-  const avg = T.log.reduce((a, x) => a + x.s, 0) / T.log.length;
-  $('tBar').style.width = '100%';
-  let best = null;
-  try {
-    best = JSON.parse(storage.get('gearmap-q8-mejor') || 'null');
-  } catch {}
-  const rec = { ok: T.ok, n: T.q.length, avg };
-  if (!best || rec.ok > best.ok || (rec.ok === best.ok && rec.avg < best.avg)) {
-    storage.set('gearmap-q8-mejor', JSON.stringify(rec));
-  }
-  const miss = T.log.filter((x) => !x.good);
-  $('rBox').innerHTML =
-    `<div class="big">${T.ok}<small>/${T.q.length}</small></div><div class="s">correctas</div>` +
-    `<div class="m">Promedio: ${avg.toFixed(1)} s por herramienta${best ? ` · Mejor anterior: ${best.ok}/${best.n}` : ''}</div>` +
-    (miss.length
-      ? `<ul>${miss.map((x) => `<li><b>${esc(x.q.nombre)}</b> · ${esc(comps[x.q.comp].nombre)}</li>`).join('')}</ul>`
-      : '') +
-    '<div class="acc"><button id="rExp" class="press">Salir</button><button class="pri press" id="rAgain">Repetir</button></div>';
-  $('resultado').style.display = 'grid';
-  $('rAgain').onclick = () => {
-    $('resultado').style.display = 'none';
-    startTest();
-  };
-  $('rExp').onclick = () => setMode('exp');
-}
+$('btnTest').onclick = () => ready && setMode('test');
+$('btnSim').onclick = () => ready && setMode('sim');
+$('btnSalir').onclick = () => setMode('exp');
 
 // ---------- loop ----------
 function tick() {
@@ -880,8 +1113,20 @@ function tick() {
   for (const c of Object.values(comps)) {
     if (Math.abs(c.k - c.kTo) > 0.001) {
       c.k += (c.kTo - c.k) * Math.min(1, dt * (reduce ? 60 : 7));
-      c.pivot.scale.y = c.k;
+      if (c.aplicar) c.aplicar(c.k);
+      else c.pivot.scale.y = c.k;
     }
+  }
+  for (const t of tools) {
+    const x = t.saca;
+    if (Math.abs(x.k - x.kTo) < 0.001) continue;
+    x.k += (x.kTo - x.k) * Math.min(1, dt * (reduce ? 60 : 6));
+    if (Math.abs(x.k - x.kTo) < 0.002) x.k = x.kTo;
+    x.n.position.copy(x.base).addScaledVector(x.paso, x.k);
+  }
+  if (Math.abs(state.off - state.offTo) > 0.3) {
+    state.off += (state.offTo - state.off) * Math.min(1, dt * 9);
+    aplicarCentro();
   }
   controls.update();
   renderer.render(scene, camera);

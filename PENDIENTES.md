@@ -8,7 +8,7 @@
 - **Auditoría de las 21 herramientas (sin herramientas rosadas ni sin material):**
   - **Con textura o colores propios:** ERA (P1, C1), Extintor de agua + foco (P1), Cono (P1), Maleta puesto de comando (P1), Mochila OSI (P1), Herramientas eléctricas (P2), Generador azul (P3), Ventilador (P4), Bolso de rescate (C1), Tronzadora (C1), Hacha bomberil (C2), Herramientas de entrada forzada (C2: Halligan en acero forjado, TNT amarillo/metal, napoleón texturizado), Motosierra (C2), Bolsa de uniforme (C3), Generador (C4), Cajas de herramientas (C4).
   - **Gris/metal de origen en Unity (intencional, sin textura bitmap):** Carrete eléctrico (P2), Cilindros de aire comprimido (P2, C3), Escalas (Trasera). *Consultar si más adelante conviene agregar detalles/etiquetas de color (ej. franjas o manómetros en cilindros, cables amarillos/naranjos en carretes).*
-  - **Objetos visibles sin ficha en `carro-q8.json`:** En P3 hay dos bolsos/cojines azules junto al generador, en P4 hay un carrete en la repisa superior, y en C1 hay una tabla espinal/rescate naranja junto al bolso. *Validar con el maquinista si deben agregarse como herramientas o son parte del mobiliario.*
+  - **Objetos visibles sin ficha en `carro-q8.json`:** En P3 hay dos bolsos/cojines azules junto al generador, en P4 hay un carrete en la repisa superior. *Validar con el maquinista si deben agregarse como herramientas o son parte del mobiliario.*
 
 ## Fase 2 — Fichas de herramientas y videos
 
@@ -20,13 +20,22 @@
   - Canal oficial de Bomberos de Chile / Academia Nacional de Bomberos (ANB): https://www.youtube.com/@BomberosdeChileOFICIAL (buscar: *ERA*, *Escalas*, *Control de incendios*).
   - Canal oficial de IFSTA: https://www.youtube.com/@ifstafpp y catálogo *Essentials of Fire Fighting* en https://www.ifsta.org (demostraciones de entrada forzada, escalas y ventilación).
 
-## Fase 3 — Modo Misión (`public/misiones.json`)
+## Simulaciones (`public/simulaciones.json`)
 
-- **Misiones de ejemplo incluidas (`"estado": "ejemplo"`):**
-  - `entrada-forzada` (*Entrada forzada*): `ERA`, `Herramientas de entrada forzada`, `Hacha bomberil`, `Tronzadora`.
-  - `busqueda-rescate` (*Búsqueda y rescate*): `ERA`, `Hacha bomberil`, `Extintor de agua + foco`, `Bolso de rescate`.
-- **Por validar con la compañía:** Revisar si las listas de herramientas requeridas coinciden con los procedimientos internos de la 8ª Compañía.
-- **Cómo agregar más misiones:** Editar `public/misiones.json` agregando objetos al arreglo `misiones` con `id`, `titulo`, `contexto`, `requeridas` (nombres exactos de herramientas en `carro-q8.json`) y `estado`.
+Reemplaza al Modo Misión. Cada simulación tiene un despacho, el equipo que se saca del carro (`equipo`) y las decisiones (`decisiones`, la primera opción es la correcta y la app las mezcla).
+
+- **Según ITOC-006, por validar:** V.E.I.S. y búsqueda con cuerda (equipo de cada integrante tomado de la tabla del instructivo).
+- **Según ANB Guía N° 7, por validar:** ventilación con presión positiva.
+- **Ejemplo:** búsqueda primaria (el ITOC-006 no dice qué herramienta corta lleva cada uno) y entrada forzada (no hay procedimiento propio).
+- **Ubicación pendiente en el carro:** cámaras térmicas (ahora ancladas a la pared de la cabina) y cuerda de búsqueda de 50 m. En las simulaciones aparecen como ya asignadas.
+
+## Cabina y herramientas nuevas (`public/carro-q8.json`)
+
+- **Cabina (`CAB`):** máscaras y ERA de los asientos. *Validar si cada asiento lleva su máscara: el modelo trae 8 ERA y 7 máscaras.*
+- **C2:** "Herramientas de entrada forzada" quedó separada en Halligan, TNT, Palanca y Napoleón. Fichas de ejemplo.
+- **C1 Tabla de rescate y Trasera Bichero (gancho):** estaban en el modelo sin ficha. Fichas de ejemplo.
+- Siguen sin ficha: bolsos azules de P3, carrete de P4 y carrete de C4.
+- `saca` indica qué pieza sale del compartimento al abrir la ficha y `ancla` dónde apunta la etiqueta.
 
 ## Fase 4 — Procedimientos interactivos (`public/procedimientos-interactivos.json`)
 
