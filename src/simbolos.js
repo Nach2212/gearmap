@@ -163,6 +163,21 @@ export function renderSimbolosDefs() {
       <polyline points="-6,-4 0,-12 6,-4" fill="none" stroke="#6ec1f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
       <text y="32" text-anchor="middle" fill="#6ec1f5" font-size="11" font-weight="700" font-family="Fira Sans, sans-serif">Viento</text>
     </g>
+    <g id="sym-piton">
+      <rect x="-4" y="0" width="8" height="14" rx="2" fill="#cfd3d8" stroke="#0d0e10" stroke-width="1"/>
+      <polygon points="-3.5,0 3.5,0 5.5,-7 -5.5,-7" fill="#f5c33b" stroke="#0d0e10" stroke-width="1"/>
+    </g>
+    <g id="sym-cono-hidraulico">
+      <polygon points="0,0 -35,-54 -46,-126 46,-126 35,-54" fill="rgba(79,142,209,0.26)" stroke="#6ec1f5" stroke-width="1.6" stroke-dasharray="5 3"/>
+      <line x1="0" y1="-4" x2="0" y2="-118" stroke="rgba(255,255,255,0.38)" stroke-width="1.4" stroke-dasharray="6 5"/>
+    </g>
+    <g id="sym-arrastre-humo">
+      <path d="M-86 38 Q-58 18 -34 -22 L-22 -64" fill="none" stroke="rgba(207,211,216,0.75)" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" class="veis-stream"/>
+      <polyline points="-28,-56 -21,-67 -14,-55" fill="none" stroke="#cfd3d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M86 38 Q58 18 34 -22 L22 -64" fill="none" stroke="rgba(207,211,216,0.75)" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" class="veis-stream"/>
+      <polyline points="14,-55 21,-67 28,-56" fill="none" stroke="#cfd3d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="-8,-72 0,-84 8,-72" fill="none" stroke="#6ec1f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </defs>`;
 }
 
@@ -196,7 +211,10 @@ const SYMBOL_BY_TYPE = {
   rit: { activo: 'sym-rit', visible: 'sym-rit' },
   grifo: { activo: 'sym-grifo', visible: 'sym-grifo' },
   ventilador: { apagado: 'sym-ventilador-off', encendido: 'sym-ventilador-on', activo: 'sym-ventilador-on' },
-  viento: { activo: 'sym-viento', visible: 'sym-viento' }
+  viento: { activo: 'sym-viento', visible: 'sym-viento' },
+  piton: { activo: 'sym-piton', visible: 'sym-piton' },
+  'cono-agua': { activo: 'sym-cono-hidraulico', visible: 'sym-cono-hidraulico' },
+  'arrastre-humo': { activo: 'sym-arrastre-humo', visible: 'sym-arrastre-humo' }
 };
 
 export const CUSTOM_ELEMENT_TYPES = new Set(['cuerda', 'cintas', 'manguera', 'cota', 'sectores', 'flujo-aire']);

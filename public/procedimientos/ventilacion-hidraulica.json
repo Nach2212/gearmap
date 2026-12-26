@@ -1,0 +1,108 @@
+{
+  "id": "ventilacion-hidraulica",
+  "titulo": "Ventilación hidráulica",
+  "subtitulo": "Cono de poder hacia el exterior",
+  "fuente": "ANB, Guía N° 7",
+  "estado": "por-validar",
+  "tipo": "escena",
+  "video": null,
+  "plano": {
+    "viewBox": "0 0 340 400",
+    "fondo": [
+      { "x": 32, "y": 114, "w": 276, "h": 210, "fill": "rgba(255,255,255,0.035)" }
+    ],
+    "entrada": { "x": 170, "y": 338, "texto": "ACCESO INTERIOR" },
+    "muros": [
+      [32, 114, 130, 114],
+      [210, 114, 308, 114],
+      [32, 114, 32, 324],
+      [308, 114, 308, 324],
+      [32, 324, 148, 324],
+      [192, 324, 308, 324]
+    ],
+    "etiquetas": [
+      { "texto": "Exterior", "x": 62, "y": 54, "size": 13.5 },
+      { "texto": "Habitación", "x": 86, "y": 276, "size": 13.5 }
+    ],
+    "zonas": {
+      "ventana_zona": { "x": 126, "y": 102, "w": 88, "h": 24, "rx": 4 }
+    },
+    "elementos": {
+      "ventana": { "tipo": "ventana", "x": 170, "y": 114, "escala": 2.4, "inicial": "abierta" },
+      "fuego_reducido": { "tipo": "fuego", "x": 270, "y": 162, "escala": 0.72, "inicial": "activo" },
+      "humo_1": { "tipo": "humo", "x": 96, "y": 196, "escala": 1.35, "inicial": "activo" },
+      "humo_2": { "tipo": "humo", "x": 244, "y": 208, "escala": 1.3, "inicial": "activo" },
+      "humo_3": { "tipo": "humo", "x": 170, "y": 244, "escala": 1.25, "inicial": "activo" },
+      "manguera": { "tipo": "manguera", "color": "#4f8ed1", "grosor": 3, "puntos": [[170, 366], [170, 182]], "inicial": "oculto" },
+      "piton": { "tipo": "piton", "x": 170, "y": 175, "inicial": "oculto" },
+      "cono_agua": { "tipo": "cono-agua", "x": 170, "y": 168, "inicial": "oculto" },
+      "cota_60": { "tipo": "cota", "x1": 120, "y1": 114, "x2": 120, "y2": 168, "dx": -38, "texto": "≥ 60 cm", "inicial": "oculto" },
+      "cota_85": { "tipo": "cota", "x1": 135, "y1": 90, "x2": 205, "y2": 90, "dy": -16, "texto": "85 – 90 %", "color": "#6ec1f5", "inicial": "oculto" },
+      "arrastre": { "tipo": "arrastre-humo", "x": 170, "y": 168, "inicial": "oculto" }
+    }
+  },
+  "actores": [
+    { "id": "b1", "numero": "1", "nombre": "Pitonero", "color": "#b30d0a" },
+    { "id": "b2", "numero": "2", "nombre": "Apoyo", "color": "#c4881b" }
+  ],
+  "pasos": [
+    {
+      "titulo": "Cuándo usarla",
+      "texto": "Se usa con el fuego ya reducido, o cuando no hay otra ventilación forzada disponible.",
+      "rutas": {
+        "b1": [[170, 360], [170, 294]],
+        "b2": [[170, 376], [170, 314]]
+      }
+    },
+    {
+      "titulo": "Pitón en cono de poder",
+      "texto": "El pitón se ubica adentro, apuntando hacia afuera por la ventana, regulado en cono de poder.",
+      "rutas": {
+        "b1": [[170, 294], [170, 198]],
+        "b2": [[170, 314], [170, 224]]
+      },
+      "elementos": {
+        "manguera": "activo"
+      },
+      "cambio": {
+        "en": 0.72,
+        "elementos": {
+          "piton": "activo",
+          "cono_agua": "activo"
+        }
+      },
+      "resaltar": "ventana_zona"
+    },
+    {
+      "titulo": "Distancia y cobertura",
+      "texto": "La punta del pitón va al menos a 60 cm de la abertura, y el chorro cubre entre 85 y 90 % de la ventana.",
+      "rutas": {
+        "b1": [[170, 198]],
+        "b2": [[170, 224]]
+      },
+      "elementos": {
+        "cota_60": "activo",
+        "cota_85": "activo"
+      }
+    },
+    {
+      "titulo": "Arrastre y riesgos",
+      "texto": "El chorro arrastra el humo afuera. Riesgos: aire contaminado, mayor daño por agua y mayor gasto de agua.",
+      "rutas": {
+        "b1": [[170, 198]],
+        "b2": [[170, 224]]
+      },
+      "elementos": {
+        "arrastre": "activo"
+      },
+      "cambio": {
+        "en": 0.28,
+        "elementos": {
+          "humo_1": "disipando-arriba",
+          "humo_2": "disipando-arriba",
+          "humo_3": "disipando-arriba"
+        }
+      }
+    }
+  ]
+}

@@ -44,6 +44,11 @@
           "id": "ventilacion-positiva",
           "titulo": "Presión positiva",
           "subtitulo": "Salida previa · Ventilador Q8 (P4)"
+        },
+        {
+          "id": "ventilacion-hidraulica",
+          "titulo": "Ventilación hidráulica",
+          "subtitulo": "Cono de poder · 85 a 90 % de la abertura"
         }
       ]
     },
