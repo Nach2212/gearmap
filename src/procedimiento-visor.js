@@ -122,7 +122,14 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     return [{ id: 'b1', numero: '1', nombre: 'Bombero 1', color: '#b30d0a' }];
   }
 
-  function resolveElementStates(plano, pasos, stepIdx, includeCurrentCambio = true) {
+  function stepCambios(step) {
+    if (Array.isArray(step?.cambios)) {
+      return [...step.cambios].sort((a, b) => (a.en ?? 0.75) - (b.en ?? 0.75));
+    }
+    return step?.cambio ? [step.cambio] : [];
+  }
+
+  function resolveElementStates(plano, pasos, stepIdx, uptoProgress = 1) {
     const states = {};
     const defs = plano.elementos || {};
     for (const [id, def] of Object.entries(defs)) {
@@ -133,10 +140,9 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
       if (overrides) {
         for (const [id, st] of Object.entries(overrides)) states[id] = st;
       }
-      if (i < stepIdx || includeCurrentCambio) {
-        const cambio = pasos[i]?.cambio?.elementos;
-        if (cambio) {
-          for (const [id, st] of Object.entries(cambio)) states[id] = st;
+      for (const c of stepCambios(pasos[i])) {
+        if (i < stepIdx || (c.en ?? 0.75) <= uptoProgress) {
+          for (const [id, st] of Object.entries(c.elementos || {})) states[id] = st;
         }
       }
     }
@@ -202,14 +208,19 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     const eqEl = $('pvEquipo');
     if (!eqEl || !active) return;
     const actors = getActors(active.proc);
-    const sel = active.actorSel ? actors.find((a) => a.id === active.actorSel) : null;
-    if (!sel || !sel.equipo) {
+    if (!actors.some((a) => a.equipo)) {
       eqEl.hidden = true;
       eqEl.textContent = '';
       return;
     }
+    const sel = active.actorSel ? actors.find((a) => a.id === active.actorSel) : null;
+    if (!sel || !sel.equipo) {
+      eqEl.innerHTML = '<span style="opacity:.75">Toca un integrante para ver su equipo</span>';
+      eqEl.hidden = false;
+      return;
+    }
     const items = Array.isArray(sel.equipo) ? sel.equipo.join(' · ') : String(sel.equipo);
-    eqEl.innerHTML = `<b>${esc(sel.nombre)}:</b> ${esc(items)}`;
+    eqEl.innerHTML = `<span><b>${esc(sel.titulo || sel.nombre)}:</b> ${esc(items)}</span>`;
     eqEl.hidden = false;
   }
 
@@ -244,21 +255,22 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     const fondoSvg = renderFondo(plano.fondo);
 
     const labels = (plano.etiquetas || [])
-      .map((l) => `<text x="${l.x}" y="${l.y}" text-anchor="${esc(l.anchor || 'middle')}" fill="rgba(255,255,255,0.48)" font-size="${l.size || 11}" font-weight="600" font-family="Fira Sans, sans-serif">${esc(l.texto)}</text>`)
+      .map((l) => `<text x="${l.x}" y="${l.y}" text-anchor="${esc(l.anchor || 'middle')}" fill="${esc(l.color || 'rgba(255,255,255,0.78)')}" font-size="${l.size || 13.5}" font-weight="600" font-family="Fira Sans, sans-serif">${esc(l.texto)}</text>`)
       .join('');
 
     const walls = (plano.muros || [])
       .map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cfd3d8" stroke-width="3" stroke-linecap="square"/>`)
       .join('');
 
-    const hasCambio = Boolean(step.cambio && step.cambio.elementos);
-    const statesStart = resolveElementStates(plano, pasos, stepIdx, !hasCambio || reduce);
+    const cambios = stepCambios(step);
+    const hasCambio = cambios.length > 0;
+    const statesStart = resolveElementStates(plano, pasos, stepIdx, !hasCambio || reduce ? 1 : 0);
     const elemsSvg = `<g id="procElems">${renderElementosMap(plano, statesStart)}</g>`;
 
     const resaltarSvg = renderResaltar(plano, step.resaltar);
 
     const ent = plano.entrada
-      ? `<text x="${plano.entrada.x}" y="${plano.entrada.y + 12}" text-anchor="middle" fill="#f5c33b" font-size="9.5" font-weight="700" letter-spacing="1">${esc(plano.entrada.texto || 'ENTRADA')}</text>`
+      ? `<text x="${plano.entrada.x}" y="${plano.entrada.y + 12}" text-anchor="middle" fill="#f5c33b" font-size="11" font-weight="700" letter-spacing="1">${esc(plano.entrada.texto || 'ENTRADA')}</text>`
       : '';
 
     const actorTracks = actors.map((actor) => {
@@ -273,26 +285,37 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
         }
       }
       const curRoute = routeForActor(step, actor.id, hand, lastPt);
+      const visible = curRoute.length > 0 || lastPt !== null;
       const startPt = curRoute[0] || lastPt || [0, 0];
-      return { actor, prevPts, curRoute, startPt };
+      return { actor, prevPts, curRoute, startPt, visible };
     });
 
-    const prevPathsSvg = actorTracks.map(({ actor, prevPts }) => {
+    const visibleTracks = actorTracks.filter((t) => t.visible);
+
+    const prevPathsSvg = visibleTracks.map(({ actor, prevPts }) => {
       if (prevPts.length < 2) return '';
       const isPrimary = actor.id === actors[0].id;
       return `<polyline points="${ptsToStr(prevPts)}" fill="none" stroke="${esc(isPrimary ? 'rgba(245,195,59,0.42)' : 'rgba(255,255,255,0.22)')}" stroke-width="${isPrimary ? 2.5 : 2}" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round"/>`;
     }).join('');
 
-    const curPathsSvg = actorTracks.map(({ actor, startPt }) => {
+    const curPathsSvg = visibleTracks.map(({ actor, startPt }) => {
       const isPrimary = actor.id === actors[0].id;
       return `<polyline id="procPath-${esc(actor.id)}" points="${ptsToStr([startPt])}" fill="none" stroke="${esc(isPrimary ? '#f5c33b' : (actor.color || '#c4881b'))}" stroke-width="${isPrimary ? 3 : 2.2}" stroke-linecap="round" stroke-linejoin="round" opacity="${isPrimary ? 1 : 0.72}"/>`;
     }).join('');
 
-    const dotsSvg = actorTracks.map(({ actor, startPt }) => {
+    const dotsSvg = visibleTracks.map(({ actor, startPt }) => {
       const color = actor.color || '#b30d0a';
       const label = actor.numero ? `<text y="0.5" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Fira Sans, sans-serif">${esc(actor.numero)}</text>` : '';
       const hit = actor.equipo ? `<circle r="22" fill="transparent" style="cursor:pointer" data-actor="${esc(actor.id)}"/>` : '';
-      return `<g id="procDot-${esc(actor.id)}" transform="translate(${startPt[0]},${startPt[1]})"${actor.equipo ? ` data-actor="${esc(actor.id)}" style="cursor:pointer"` : ''}>` +
+      const attrs = `id="procDot-${esc(actor.id)}" transform="translate(${startPt[0]},${startPt[1]})"${actor.equipo ? ` data-actor="${esc(actor.id)}" style="cursor:pointer"` : ''}`;
+      if (actor.simbolo) {
+        return `<g ${attrs}>` +
+          `<use href="#sym-${esc(actor.simbolo)}"${actor.rot ? ` transform="rotate(${actor.rot})"` : ''}/>` +
+          label +
+          hit +
+          `</g>`;
+      }
+      return `<g ${attrs}>` +
         `<circle r="11" fill="${esc(color)}" opacity="0.28"/>` +
         `<circle r="7.5" fill="${esc(color)}" stroke="#ffffff" stroke-width="1.8"/>` +
         label +
@@ -317,7 +340,7 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
     renderActoresLegend(actors);
     stopAnim();
 
-    const animated = actorTracks.map((t) => ({
+    const animated = visibleTracks.map((t) => ({
       ...t,
       len: polyLength(t.curRoute),
       pathEl: $(`procPath-${t.actor.id}`),
@@ -336,29 +359,31 @@ export function createProcViewer({ $, esc, reduce, onBack }) {
       return;
     }
 
-    const afterElemsHtml = hasCambio
-      ? renderElementosMap(plano, resolveElementStates(plano, pasos, stepIdx, true))
-      : '';
-    let cambioApplied = !hasCambio;
-    const cambioAt = step.cambio?.en ?? 0.75;
+    let nextCambioIdx = 0;
     const t0 = performance.now();
-    const minDur = hasCambio ? 2100 : 550;
+    const minDur = cambios.length > 1 ? 3400 : (hasCambio ? 2200 : 550);
     const dur = Math.min(4800, Math.max(minDur, maxLen * 3.4));
     function frame(now) {
       if (!active) return;
       const raw = Math.min(1, (now - t0) / dur);
-      const ease = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
       for (const t of animated) {
         if (!t.curRoute.length) continue;
-        const pos = samplePolyline(t.curRoute, ease);
-        const partial = partialPolyline(t.curRoute, ease);
+        const win = step.ventanas?.[t.actor.id];
+        const localRaw = win
+          ? Math.max(0, Math.min(1, (raw - win[0]) / Math.max(0.001, win[1] - win[0])))
+          : raw;
+        const actorEase = localRaw < 0.5 ? 2 * localRaw * localRaw : 1 - Math.pow(-2 * localRaw + 2, 2) / 2;
+        const pos = samplePolyline(t.curRoute, actorEase);
+        const partial = partialPolyline(t.curRoute, actorEase);
         if (t.pathEl) t.pathEl.setAttribute('points', ptsToStr(partial));
         if (t.dotEl) t.dotEl.setAttribute('transform', `translate(${pos[0].toFixed(1)},${pos[1].toFixed(1)})`);
       }
-      if (!cambioApplied && raw >= cambioAt) {
-        cambioApplied = true;
+      if (nextCambioIdx < cambios.length && raw >= (cambios[nextCambioIdx].en ?? 0.75)) {
+        while (nextCambioIdx < cambios.length && raw >= (cambios[nextCambioIdx].en ?? 0.75)) {
+          nextCambioIdx++;
+        }
         const elGroup = $('procElems');
-        if (elGroup) elGroup.innerHTML = afterElemsHtml;
+        if (elGroup) elGroup.innerHTML = renderElementosMap(plano, resolveElementStates(plano, pasos, stepIdx, raw));
       }
       if (raw < 1) active.animId = requestAnimationFrame(frame);
       else active.animId = null;

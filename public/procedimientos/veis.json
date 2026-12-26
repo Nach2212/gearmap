@@ -7,45 +7,48 @@
   "tipo": "escena",
   "video": null,
   "plano": {
-    "viewBox": "0 0 340 264",
+    "viewBox": "0 0 340 400",
     "fondo": [
-      { "x": 24, "y": 20, "w": 292, "h": 68, "fill": "rgba(217,56,30,0.10)" },
-      { "x": 64, "y": 88, "w": 212, "h": 104, "fill": "rgba(255,255,255,0.035)" }
+      { "x": 12, "y": 14, "w": 316, "h": 94, "fill": "rgba(217,56,30,0.10)" },
+      { "x": 36, "y": 108, "w": 268, "h": 176, "fill": "rgba(255,255,255,0.035)" }
     ],
     "muros": [
-      [24, 20, 316, 20],
-      [24, 20, 24, 88],
-      [316, 20, 316, 88],
-      [24, 88, 152, 88],
-      [188, 88, 316, 88],
-      [64, 88, 64, 192],
-      [276, 88, 276, 192],
-      [64, 192, 152, 192],
-      [188, 192, 276, 192]
+      [12, 14, 328, 14],
+      [12, 14, 12, 108],
+      [328, 14, 328, 108],
+      [12, 108, 148, 108],
+      [192, 108, 328, 108],
+      [36, 108, 36, 284],
+      [304, 108, 304, 284],
+      [36, 284, 148, 284],
+      [192, 284, 304, 284]
     ],
     "etiquetas": [
-      { "texto": "Pasillo con fuego · vía principal bloqueada", "x": 170, "y": 35, "size": 10 },
-      { "texto": "Habitación", "x": 108, "y": 138 },
-      { "texto": "2º piso", "x": 108, "y": 152, "size": 9.5 },
-      { "texto": "Exterior", "x": 64, "y": 216 }
+      { "texto": "Pasillo con fuego · vía principal bloqueada", "x": 170, "y": 36, "size": 12.5 },
+      { "texto": "Habitación", "x": 104, "y": 190, "size": 14.5 },
+      { "texto": "2º piso", "x": 104, "y": 208, "size": 12 },
+      { "texto": "Exterior", "x": 58, "y": 318, "size": 13.5 }
     ],
     "zonas": {
-      "habitacion": { "x": 64, "y": 88, "w": 212, "h": 104 }
+      "habitacion": { "x": 36, "y": 108, "w": 268, "h": 176 }
     },
     "elementos": {
-      "fuego_p1": { "tipo": "fuego", "x": 54, "y": 60, "inicial": "activo" },
-      "fuego_p2": { "tipo": "fuego", "x": 124, "y": 56, "inicial": "activo" },
-      "fuego_p3": { "tipo": "fuego", "x": 244, "y": 58, "inicial": "activo" },
-      "humo_p1": { "tipo": "humo", "x": 88, "y": 62, "inicial": "activo" },
-      "humo_p2": { "tipo": "humo", "x": 170, "y": 56, "inicial": "activo" },
-      "humo_p3": { "tipo": "humo", "x": 280, "y": 60, "inicial": "activo" },
-      "humo_pieza": { "tipo": "humo", "x": 170, "y": 122, "inicial": "activo" },
-      "flujo_humo": { "tipo": "flujo-veis", "x": 170, "y": 140, "inicial": "oculto" },
-      "flujo_cortado": { "tipo": "flujo-cortado", "x": 170, "y": 79, "inicial": "oculto" },
-      "puerta": { "tipo": "puerta", "x": 170, "y": 88, "rot": 180, "radio": 22, "inicial": "abierta" },
-      "ventana": { "tipo": "ventana", "x": 170, "y": 192, "radio": 22, "inicial": "intacta" },
-      "escala": { "tipo": "escala", "x": 170, "y": 222, "inicial": "oculto" },
-      "camara_b2": { "tipo": "camara-termal", "x": 170, "y": 200, "inicial": "oculto" }
+      "fuego_p1": { "tipo": "fuego", "x": 54, "y": 72, "escala": 1.15, "inicial": "activo" },
+      "fuego_p2": { "tipo": "fuego", "x": 120, "y": 68, "escala": 1.1, "inicial": "activo" },
+      "fuego_p3": { "tipo": "fuego", "x": 244, "y": 70, "escala": 1.1, "inicial": "activo" },
+      "humo_p1": { "tipo": "humo", "x": 88, "y": 74, "escala": 1.25, "inicial": "activo" },
+      "humo_p2": { "tipo": "humo", "x": 170, "y": 66, "escala": 1.25, "inicial": "activo" },
+      "humo_p3": { "tipo": "humo", "x": 286, "y": 72, "escala": 1.2, "inicial": "activo" },
+      "humo_pieza1": { "tipo": "humo", "x": 170, "y": 166, "escala": 1.2, "inicial": "activo" },
+      "humo_pieza2": { "tipo": "humo", "x": 204, "y": 214, "escala": 1.15, "inicial": "activo" },
+      "flujo_humo": { "tipo": "flujo-veis", "x": 170, "y": 196, "inicial": "oculto" },
+      "flujo_cortado": { "tipo": "flujo-cortado", "x": 170, "y": 97, "inicial": "oculto" },
+      "puerta": { "tipo": "puerta", "x": 170, "y": 108, "rot": 180, "radio": 26, "inicial": "abierta" },
+      "ventana": { "tipo": "ventana", "x": 170, "y": 284, "radio": 26, "inicial": "intacta" },
+      "escala": { "tipo": "escala", "x": 170, "y": 326, "escala": 1.35, "inicial": "oculto" },
+      "gancho": { "tipo": "gancho", "x": 170, "y": 288, "inicial": "oculto" },
+      "camara_b2": { "tipo": "camara-termal", "x": 170, "y": 294, "escala": 1.25, "inicial": "oculto" },
+      "victima": { "tipo": "victima", "x": 268, "y": 150, "escala": 1.15, "inicial": "oculto" }
     }
   },
   "actores": [
@@ -55,19 +58,19 @@
   "pasos": [
     {
       "titulo": "¿Corresponde usarla?",
-      "texto": "Evaluación 360 previa. Solo si el acceso principal está bloqueado, hay dato concreto de atrapado ahí, sin fenómeno inminente y con puerta para aislar.",
+      "texto": "Primero se hace una evaluación 360. Se usa si el acceso principal está bloqueado, se sabe que hay alguien ahí, no hay fenómeno inminente y se puede aislar.",
       "rutas": {
-        "b1": [[72, 244], [156, 244]],
-        "b2": [[48, 244], [130, 244]]
+        "b1": [[64, 372], [156, 372]],
+        "b2": [[34, 372], [126, 372]]
       },
       "resaltar": "habitacion"
     },
     {
       "titulo": "Ventilar",
-      "texto": "Escala bajo la ventana (2º piso). Bombero 1 sube, mira víctimas, fuego y puerta interior; rompe la ventana con el gancho y limpia todo el vidrio.",
+      "texto": "Se apoya la escala bajo la ventana. Bombero 1 sube y observa si hay víctimas, fuego y cómo está la puerta; luego rompe la ventana y limpia el vidrio.",
       "rutas": {
-        "b1": [[156, 244], [170, 244], [170, 204]],
-        "b2": [[130, 244], [142, 244]]
+        "b1": [[156, 372], [170, 372], [170, 298]],
+        "b2": [[126, 372], [138, 372]]
       },
       "elementos": {
         "escala": "apoyada"
@@ -83,42 +86,59 @@
     },
     {
       "titulo": "Entrar",
-      "texto": "Bombero 1 barre con el gancho bajo la ventana, golpea firme el piso para probar que resiste y entra. Bombero 2 sube a la punta con cámara termal y guía.",
+      "texto": "Desde la ventana, Bombero 1 barre con el gancho y golpea fuerte el piso para comprobar que resiste; recién ahí entra. Bombero 2 sube con cámara termal.",
       "rutas": {
-        "b1": [[170, 204], [170, 174], [154, 174], [186, 174], [170, 174]],
-        "b2": [[142, 244], [170, 244], [170, 206]]
+        "b1": [[170, 298], [156, 298], [184, 298], [164, 298], [170, 298], [170, 254]],
+        "b2": [[138, 372], [170, 372], [170, 300]]
       },
-      "cambio": {
-        "en": 0.75,
-        "elementos": {
-          "camara_b2": "activo"
-        }
-      }
+      "elementos": {
+        "gancho": "activo"
+      },
+      "cambios": [
+        { "en": 0.58, "elementos": { "gancho": "oculto" } },
+        { "en": 0.78, "elementos": { "camara_b2": "activo" } }
+      ]
     },
     {
       "titulo": "Aislar",
-      "texto": "Cerrar la puerta es lo primero, aun si se vio una víctima (si no cierra, bloquearla). Al cerrarla se corta el flujo de humo y calor hacia la ventana.",
+      "texto": "Lo primero es cerrar la puerta, incluso si ya se vio una víctima; si no cierra, se bloquea. Al cerrarla se corta el flujo de humo y calor a la ventana.",
       "rutas": {
-        "b1": [[170, 174], [170, 102]],
-        "b2": [[170, 206]]
+        "b1": [[170, 254], [170, 124]],
+        "b2": [[170, 300]]
       },
       "cambio": {
-        "en": 0.74,
+        "en": 0.52,
         "elementos": {
           "puerta": "cerrada",
           "flujo_humo": "oculto",
-          "humo_pieza": "oculto",
-          "flujo_cortado": "activo"
+          "flujo_cortado": "activo",
+          "humo_pieza1": "disipando",
+          "humo_pieza2": "disipando"
         }
       },
       "resaltar": "puerta"
     },
     {
       "titulo": "Buscar",
-      "texto": "Bombero 1 busca en la pieza. Bombero 2 se queda en la punta de la escala guiando con cámara termal y solo entra si hay una víctima para sacarla.",
+      "texto": "Bombero 1 busca en la habitación mientras Bombero 2 lo guía desde la escala con la cámara termal. Al hallar a la víctima, Bombero 2 entra a ayudar.",
+      "elementos": {
+        "humo_pieza1": "oculto",
+        "humo_pieza2": "oculto",
+        "victima": "activo"
+      },
+      "ventanas": {
+        "b1": [0, 0.66],
+        "b2": [0.66, 1]
+      },
       "rutas": {
-        "b1": [[170, 102], [82, 102], [82, 176], [258, 176], [258, 102], [190, 102]],
-        "b2": [[170, 206]]
+        "b1": [[170, 124], [54, 124], [54, 264], [268, 264], [268, 172]],
+        "b2": [[170, 300], [170, 248], [244, 248], [244, 172]]
+      },
+      "cambio": {
+        "en": 0.66,
+        "elementos": {
+          "camara_b2": "oculto"
+        }
       }
     }
   ]

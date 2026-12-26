@@ -90,20 +90,20 @@ export function renderSimbolosDefs() {
       <circle cx="0" cy="0" r="2" fill="#ffffff"/>
     </g>
     <g id="sym-flujo-veis">
-      <rect x="-15" y="-56" width="30" height="122" rx="6" fill="rgba(217,78,31,0.16)"/>
-      <line class="veis-stream" x1="-9" y1="-54" x2="-9" y2="62" stroke="rgba(245,195,59,0.45)" stroke-width="1.5" stroke-dasharray="5 5"/>
-      <line class="veis-stream" x1="9" y1="-54" x2="9" y2="62" stroke="rgba(245,195,59,0.45)" stroke-width="1.5" stroke-dasharray="5 5"/>
-      <circle cx="-5" cy="-24" r="7" fill="rgba(185,190,198,0.26)"/>
-      <circle cx="6" cy="6" r="8" fill="rgba(185,190,198,0.26)"/>
-      <circle cx="-4" cy="36" r="7" fill="rgba(185,190,198,0.24)"/>
-      <circle cx="4" cy="62" r="8" fill="rgba(185,190,198,0.22)"/>
+      <rect x="-15" y="-88" width="30" height="184" rx="6" fill="rgba(217,78,31,0.16)"/>
+      <line class="veis-stream" x1="-9" y1="-84" x2="-9" y2="92" stroke="rgba(245,195,59,0.45)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <line class="veis-stream" x1="9" y1="-84" x2="9" y2="92" stroke="rgba(245,195,59,0.45)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="-5" cy="-46" r="8" fill="rgba(185,190,198,0.26)"/>
+      <circle cx="6" cy="4" r="9" fill="rgba(185,190,198,0.26)"/>
+      <circle cx="-4" cy="48" r="8" fill="rgba(185,190,198,0.24)"/>
+      <circle cx="4" cy="88" r="9" fill="rgba(185,190,198,0.22)"/>
       <g class="veis-arrows">
-        <line x1="0" y1="-46" x2="0" y2="-28" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round"/>
-        <polyline points="-6,-34 0,-27 6,-34" fill="none" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="0" y1="-10" x2="0" y2="8" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round"/>
-        <polyline points="-6,2 0,9 6,2" fill="none" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="0" y1="26" x2="0" y2="44" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round"/>
-        <polyline points="-6,38 0,45 6,38" fill="none" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="0" y1="-62" x2="0" y2="-40" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round"/>
+        <polyline points="-6,-46 0,-39 6,-46" fill="none" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="0" y1="-6" x2="0" y2="16" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round"/>
+        <polyline points="-6,10 0,17 6,10" fill="none" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="0" y1="50" x2="0" y2="72" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round"/>
+        <polyline points="-6,66 0,73 6,66" fill="none" stroke="#f5c33b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </g>
     <g id="sym-flujo-cortado">
@@ -116,6 +116,11 @@ export function renderSimbolosDefs() {
     <g id="sym-camara-termal">
       <polygon points="0,0 -36,-72 36,-72" fill="rgba(245,195,59,0.08)" stroke="rgba(245,195,59,0.42)" stroke-width="1.3" stroke-dasharray="4 3"/>
       <rect x="-4" y="-3" width="8" height="5" rx="1" fill="#f5c33b"/>
+    </g>
+    <g id="sym-gancho-barrido">
+      <line x1="0" y1="6" x2="0" y2="-28" stroke="#f5c33b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-22 -20 A26 26 0 0 1 22 -20" fill="none" stroke="#f5c33b" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="0" cy="-28" r="7" fill="none" stroke="#f5c33b" stroke-width="1.6"/>
     </g>
   </defs>`;
 }
@@ -140,6 +145,7 @@ const SYMBOL_BY_TYPE = {
   'flujo-veis': { activo: 'sym-flujo-veis', visible: 'sym-flujo-veis' },
   'flujo-cortado': { activo: 'sym-flujo-cortado', visible: 'sym-flujo-cortado' },
   'camara-termal': { activo: 'sym-camara-termal', visible: 'sym-camara-termal' },
+  gancho: { activo: 'sym-gancho-barrido', visible: 'sym-gancho-barrido' },
   victima: { activo: 'sym-victima', visible: 'sym-victima' },
   anclaje: { activo: 'sym-anclaje', visible: 'sym-anclaje' },
   bomba: { activo: 'sym-carro-bomba', visible: 'sym-carro-bomba' },
@@ -151,6 +157,10 @@ export function renderElemento(id, def, estado) {
   if (!def || !estado || estado === 'oculto' || estado === false) return '';
 
   const key = typeof estado === 'string' ? estado : 'activo';
+
+  if (def.tipo === 'humo' && key === 'disipando') {
+    return `<g data-el="${escAttr(id)}" transform="translate(${def.x ?? 0},${def.y ?? 0}) scale(${def.escala ?? 1})"><g class="humo-disipa"><use href="#sym-humo"/></g></g>`;
+  }
 
   if (def.tipo === 'cuerda') {
     const pts = (def.tramos && def.tramos[key]) || def.puntos || [];
